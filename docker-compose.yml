@@ -41,7 +41,7 @@ services:
         volumes:
             - mysql-data:/var/lib/mysql
         healthcheck:
-            test: ["CMD", "mysqladmin", "ping", "localhost"]
+            test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD || exit 1"]            
             interval: 10s
             timeout: 5s
             retries: 5
