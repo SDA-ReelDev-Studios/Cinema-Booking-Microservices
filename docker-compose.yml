@@ -40,6 +40,12 @@ services:
             MYSQL_DATABASE: $ {MYSQL_DATABASE}
         volumes:
             - mysql-data: /var/lib/mysql
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "localhost"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 10s
 volumes:
     kafka-data:
     mysql-data:
