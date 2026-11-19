@@ -1,1 +1,10 @@
+# Local environment files
 .env
+.env.local
+
+# Maven build output
+**/target/
+
+# macOS system files
+.DS_Store
+**/.DS_Store
