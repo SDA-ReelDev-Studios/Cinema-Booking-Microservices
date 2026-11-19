@@ -29,5 +29,17 @@ services:
             KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: cinema-kafka:9092
         depends_on:
             - kafka
+    
+    mysql:
+        image: mysql:8.0
+        container_name: cinema-mysql
+        ports:
+            - "3306:3306"
+        environment:
+            MYSQL_ROOT_PASSWORD: $ {MYSQL_ROOT_PASSWORD}
+            MYSQL_DATABASE: $ {MYSQL_DATABASE}
+        volumes:
+            - mysql-data: /var/lib/mysql
 volumes:
     kafka-data:
+    mysql-data:
