@@ -111,7 +111,22 @@ public class MovieController {
 
         return movieService.filterMoviesByStatus(status);
     }
+    // Check whether a movie is available for showtime scheduling
+    @GetMapping("/{movieId}/availability")
+    public ResponseEntity<Boolean> checkMovieAvailability(
+            @PathVariable Long movieId) {
 
+        Movie movie = movieService.getMovieById(movieId);
+
+        if (movie == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        boolean available =
+                movieService.isMovieAvailableForShowtime(movieId);
+
+        return ResponseEntity.ok(available);
+    }
     // Handle validation errors
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<String> handleIllegalArgument(

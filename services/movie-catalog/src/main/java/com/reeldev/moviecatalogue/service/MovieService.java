@@ -110,7 +110,17 @@ public class MovieService {
                     movie.getStatus().equalsIgnoreCase(status))
                 .toList();
     }
+    // Check whether a movie can be scheduled for a showtime
+    public boolean isMovieAvailableForShowtime(Long movieId) {
 
+        Movie movie = getMovieById(movieId);
+
+        if (movie == null) {
+            return false;
+        }
+
+        return "ACTIVE".equalsIgnoreCase(movie.getStatus());
+    }
     // Reusable movie validation
     private void validateMovie(Movie movie) {
 

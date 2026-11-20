@@ -382,4 +382,36 @@ public class MovieServiceTest {
         assertEquals(1, movieService.getMovies().size());
         assertNotNull(movieService.getMovieById(1L));
     }
+        // Test 15: ACTIVE movie can be scheduled
+    @Test
+    void testActiveMovieAvailableForShowtime() {
+
+        boolean available =
+            movieService.isMovieAvailableForShowtime(1L);
+
+        assertTrue(available);
+    }
+
+    // Test 16: INACTIVE movie cannot be scheduled
+    @Test
+    void testInactiveMovieNotAvailableForShowtime() {
+
+        Movie movie = movieService.getMovieById(1L);
+        movie.setStatus("INACTIVE");
+
+        boolean available =
+            movieService.isMovieAvailableForShowtime(1L);
+
+        assertFalse(available);
+    }
+
+    // Test 17: Nonexistent movie cannot be scheduled
+    @Test
+    void testNonexistentMovieNotAvailableForShowtime() {
+
+        boolean available =
+            movieService.isMovieAvailableForShowtime(999L);
+
+        assertFalse(available);
+    }
 }
