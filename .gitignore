@@ -12,3 +12,7 @@
 # Java temporary files
 *.class
 *.log
+
+# macOS system files
+.DS_Store
+**/.DS_Store
