@@ -98,6 +98,16 @@
                 const card = document.createElement("div");
                 card.className = "card bg-dark text-white h-100";
 
+                // Movie Poster
+                const poster = document.createElement("img");
+                poster.src = "posters/" +
+                movie.title.toLowerCase().replace(/[^a-z0-9]/g, "") +
+                ".jpg";
+                poster.className = "card-img-top";
+                poster.alt = movie.title + " Poster";
+                poster.style.height = "350px";
+                poster.style.objectFit = "cover";
+
                 const body = document.createElement("div");
                 body.className = "card-body";
 
@@ -135,6 +145,7 @@
                 });
 
                 body.append(title, genre, status, button);
+                card.appendChild(poster);
                 card.appendChild(body);
                 column.appendChild(card);
                 movieList.appendChild(column);
@@ -153,7 +164,12 @@
                 }
 
                 allMovies = await response.json();
-                displayMovies(allMovies);
+
+                const activeMovies = allMovies.filter(
+                    movie => movie.status === "ACTIVE"
+                );
+
+                displayMovies(activeMovies);
 
             } catch (error) {
                 console.error(error);
@@ -162,12 +178,13 @@
             }
         }
 
-        // Search movies by title
+        // Search ACTIVE movies by title
         movieSearch.addEventListener("input", function () {
             const searchText = movieSearch.value.toLowerCase();
 
             const filteredMovies = allMovies.filter(function (movie) {
-                return movie.title.toLowerCase().includes(searchText);
+                return movie.status === "ACTIVE" &&
+                    movie.title.toLowerCase().includes(searchText);
             });
 
             displayMovies(filteredMovies);
