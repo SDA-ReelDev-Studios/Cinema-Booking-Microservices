@@ -1,0 +1,1355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Showtime Management</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        /* Main Page */
+        body {
+            background-color: #0b0b0e;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #b71c1c;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        p {
+            color: #cccccc;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        h2 {
+            color: #e03c4b;
+            margin-bottom: 20px;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #210b10;
+            border-bottom: 2px solid #b71c1c;
+            padding: 15px;
+        }
+
+        .navbar-brand {
+            color: #e03c4b;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .navbar-brand:hover {
+            color: #ff6677;
+        }
+
+        .nav-link {
+            color: white;
+            margin-left: 20px;
+        }
+
+        .nav-link:hover {
+            color: #e03c4b;
+        }
+
+        /* Showtime Table */
+        .table {
+            border-color: #6e202c;
+        }
+
+        .table th {
+            background-color: #5c1420;
+            color: white;
+        }
+
+        .table td {
+            background-color: #18181c;
+            color: white;
+        }
+
+        /* Red Buttons */
+        .btn-danger {
+            background-color: #b71c1c;
+            border-color: #b71c1c;
+        }
+
+        .btn-danger:hover {
+            background-color: #e03c4b;
+            border-color: #e03c4b;
+        }
+
+        /* Outline Red Buttons */
+        .btn-outline-danger {
+            color: #e03c4b;
+            border-color: #e03c4b;
+        }
+
+        .btn-outline-danger:hover {
+            background-color: #b71c1c;
+            border-color: #b71c1c;
+            color: white;
+        }
+
+        /* Add / Edit Form */
+        .card {
+            background-color: #18181c;
+            border: 1px solid #6e202c;
+            color: white;
+        }
+
+        .card h3 {
+            color: #e03c4b;
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            background-color: #25252b;
+            border: 1px solid #6e202c;
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: #aaaaaa;
+        }
+
+        .form-control:focus {
+            background-color: #25252b;
+            border-color: #e03c4b;
+            color: white;
+            box-shadow: none;
+        }
+
+        /* Status Dropdown */
+        .form-select {
+            background-color: #25252b;
+            border: 1px solid #6e202c;
+            color: white;
+        }
+
+        .form-select:focus {
+            background-color: #25252b;
+            border-color: #e03c4b;
+            color: white;
+            box-shadow: none;
+        }
+
+        /* Action Buttons */
+        .edit-btn {
+            margin-right: 5px;
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+
+        /* Dashboard */
+        .dashboard-card {
+            background-color: #18181c;
+            border: 1px solid #6e202c;
+            border-radius: 12px;
+        }
+
+        .dashboard-card h5 {
+            color: #cccccc;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-card h2 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 0;
+        }
+
+        #totalShowtimes {
+            color: #e03c4b;
+        }
+
+        #scheduledShowtimes {
+            color: #35ba75;
+        }
+
+        #cancelledShowtimes {
+            color: #fa6471;
+        }
+
+        /* =========================================
+        Mobile Responsive Design
+        ========================================= */
+
+        @media (max-width: 767px) {
+
+            /* Smaller page heading */
+            h1 {
+                font-size: 28px;
+                margin-top: 30px;
+                padding: 0 12px;
+            }
+
+            /* Smaller description */
+            p {
+                font-size: 15px;
+                padding: 0 12px;
+            }
+
+            /* Smaller section headings */
+            h2 {
+                font-size: 23px;
+            }
+
+            /* Responsive navbar */
+            .navbar .container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .navbar-brand {
+                font-size: 21px;
+            }
+
+            /* Reduce card padding */
+            .dashboard-card {
+                padding: 18px !important;
+            }
+
+            .dashboard-card h2 {
+                font-size: 30px;
+            }
+
+            /* Comfortable form fields */
+            .form-control,
+            .form-select {
+                font-size: 16px;
+            }
+
+            /* Make the table scroll horizontally */
+            .table-responsive {
+                overflow-x: auto;
+            }
+
+            /* Prevent table columns from becoming tiny */
+            .table {
+                min-width: 850px;
+                font-size: 13px;
+            }
+
+            .table th,
+            .table td {
+                white-space: nowrap;
+                vertical-align: middle;
+            }
+
+            /* Give action buttons breathing room */
+            .edit-btn,
+            .cancel-btn {
+                margin-bottom: 4px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================= -->
+    <!-- Navigation Bar -->
+    <!-- ========================================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                REELDEV Cinema
+            </a>
+
+            <div class="navbar-nav flex-row flex-wrap gap-3">
+
+                <a class="nav-link m-0" href="#">
+                    Home
+                </a>
+
+                <a
+                    class="nav-link m-0 active"
+                    href="showtimes.html"
+                    aria-current="page"
+                >
+                    Showtimes
+                </a>
+
+                <a class="nav-link m-0" href="#">
+                    Movies
+                </a>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Page Heading -->
+    <h1>Showtime Management</h1>
+
+    <p>
+        Welcome to the Cinema Showtime Management System.
+    </p>
+
+    <div class="container mt-5">
+
+        <!-- ========================================= -->
+        <!-- Dashboard -->
+        <!-- ========================================= -->
+
+        <h2>Showtime Dashboard</h2>
+
+        <div class="row mb-4">
+
+            <!-- Total -->
+            <div class="col-12 col-md-4 mb-3">
+                <div class="card dashboard-card p-4 text-center">
+                    <h5>Total Showtimes</h5>
+                    <h2 id="totalShowtimes">0</h2>
+                </div>
+            </div>
+
+            <!-- Scheduled -->
+            <div class="col-12 col-md-4 mb-3">
+                <div class="card dashboard-card p-4 text-center">
+                    <h5>Scheduled Showtimes</h5>
+                    <h2 id="scheduledShowtimes">0</h2>
+                </div>
+            </div>
+
+            <!-- Cancelled -->
+            <div class="col-12 col-md-4 mb-3">
+                <div class="card dashboard-card p-4 text-center">
+                    <h5>Cancelled Showtimes</h5>
+                    <h2 id="cancelledShowtimes">0</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- Showtime List -->
+        <!-- ========================================= -->
+
+        <h2>Showtime List</h2>
+
+        <!-- Add Button -->
+        <button
+            type="button"
+            id="addShowtimeBtn"
+            class="btn btn-danger mb-3"
+        >
+            + Add Showtime
+        </button>
+
+        <!-- ========================================= -->
+        <!-- Add / Edit Showtime Form -->
+        <!-- ========================================= -->
+
+        <div
+            id="addShowtimeForm"
+            class="card p-4 mb-4"
+            style="display: none;"
+        >
+
+            <h3 id="formTitle">Add New Showtime</h3>
+
+            <form id="showtimeForm">
+
+                <!-- Movie ID -->
+                <div class="mb-3">
+                    <label for="movieId" class="form-label">
+                        Movie ID
+                    </label>
+
+                    <input
+                        type="number"
+                        id="movieId"
+                        class="form-control"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <!-- Hall ID -->
+                <div class="mb-3">
+                    <label for="hallId" class="form-label">
+                        Hall ID
+                    </label>
+
+                    <input
+                        type="number"
+                        id="hallId"
+                        class="form-control"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <!-- Start Time -->
+                <div class="mb-3">
+                    <label for="startTime" class="form-label">
+                        Start Time
+                    </label>
+
+                    <input
+                        type="datetime-local"
+                        id="startTime"
+                        class="form-control"
+                        required
+                    >
+                </div>
+
+                <!-- End Time -->
+                <div class="mb-3">
+                    <label for="endTime" class="form-label">
+                        End Time
+                    </label>
+
+                    <input
+                        type="datetime-local"
+                        id="endTime"
+                        class="form-control"
+                        required
+                    >
+                </div>
+
+                <!-- Ticket Price -->
+                <div class="mb-3">
+                    <label for="ticketPrice" class="form-label">
+                        Ticket Price (RM)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="ticketPrice"
+                        class="form-control"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <!-- Validation / Backend Error -->
+                <div
+                    id="formErrorMessage"
+                    class="alert alert-danger"
+                    role="alert"
+                    style="display: none;"
+                ></div>
+
+                <!-- Save / Update with Spinner -->
+                <button
+                    type="submit"
+                    id="saveShowtimeBtn"
+                    class="btn btn-danger"
+                >
+                    <span
+                        id="saveSpinner"
+                        class="spinner-border spinner-border-sm me-2"
+                        style="display: none;"
+                        role="status"
+                        aria-hidden="true"
+                    ></span>
+
+                    <span id="saveButtonText">
+                        Save Showtime
+                    </span>
+                </button>
+
+                <!-- Close Button -->
+                <button
+                    type="button"
+                    id="closeShowtimeFormBtn"
+                    class="btn btn-outline-secondary ms-2"
+                >
+                    Close
+                </button>
+
+            </form>
+        </div>
+
+        <!-- ========================================= -->
+        <!-- Search and Filter -->
+        <!-- ========================================= -->
+
+        <!-- Search -->
+        <div class="mb-3">
+            <input
+                type="text"
+                id="searchShowtime"
+                class="form-control"
+                placeholder="Search by Showtime ID, Movie ID or Hall ID..."
+            >
+        </div>
+
+        <!-- Status Filter -->
+        <div class="mb-3">
+            <label for="statusFilter" class="form-label">
+                Filter by Status
+            </label>
+
+            <select id="statusFilter" class="form-select">
+                <option value="ALL">All Showtimes</option>
+                <option value="SCHEDULED">Scheduled</option>
+                <option value="CANCELLED">Cancelled</option>
+            </select>
+        </div>
+
+        <!-- Clear Filters -->
+        <button
+            type="button"
+            id="clearFiltersBtn"
+            class="btn btn-outline-danger mb-3"
+        >
+            Clear Filters
+        </button>
+
+        <!-- ========================================= -->
+        <!-- Showtime Table -->
+        <!-- ========================================= -->
+
+        <div class="table-responsive">
+
+            <table class="table table-dark table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Showtime ID</th>
+                        <th>Movie ID</th>
+                        <th>Hall ID</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Ticket Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <!-- Records from API -->
+                <tbody id="showtimeTableBody">
+                </tbody>
+
+                <!-- No Results Message -->
+                <tbody
+                    id="noShowtimesMessage"
+                    style="display: none;"
+                >
+                    <tr>
+                        <td
+                            colspan="8"
+                            class="text-center py-4"
+                        >
+                            No showtimes found.
+                            Try another search or clear your filters.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- JavaScript -->
+    <!-- ========================================= -->
+
+    <script>
+
+        // API Connection
+        const API_URL = "http://localhost:8081/api/showtimes";
+
+        // Store fetched records
+        let allShowtimes = [];
+
+        // null = Add mode; ID = Edit mode
+        let editingShowtimeId = null;
+
+        // Track whether a save request is running
+        let isSavingShowtime = false;
+
+        // Form elements
+        const addButton =
+            document.getElementById("addShowtimeBtn");
+
+        const addForm =
+            document.getElementById("addShowtimeForm");
+
+        const showtimeForm =
+            document.getElementById("showtimeForm");
+
+
+        // =========================================
+        // Format Date and Time
+        // =========================================
+
+        function formatDateTime(dateTimeString) {
+
+            if (!dateTimeString) {
+                return "—";
+            }
+
+            const date = new Date(dateTimeString);
+
+            return date.toLocaleString("en-MY", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            });
+        }
+
+
+        // =========================================
+        // Format Ticket Price
+        // =========================================
+
+        function formatTicketPrice(price) {
+
+            return "RM " + Number(price).toFixed(2);
+
+        }
+
+
+        // =========================================
+        // Validate Form
+        // =========================================
+
+        function validateShowtimeForm(
+            startTime,
+            endTime,
+            ticketPrice
+        ) {
+
+            if (!startTime || !endTime) {
+                return "Please enter both screening times.";
+            }
+
+            if (startTime >= endTime) {
+                return "End Time must be later than Start Time.";
+            }
+
+            if (
+                !Number.isFinite(ticketPrice) ||
+                ticketPrice < 0
+            ) {
+                return "Ticket Price must be zero or greater.";
+            }
+
+            return "";
+        }
+
+
+        // =========================================
+        // Show / Hide Form Error
+        // =========================================
+
+        function clearFormError() {
+
+            const errorBox =
+                document.getElementById("formErrorMessage");
+
+            errorBox.textContent = "";
+            errorBox.style.display = "none";
+
+        }
+
+        function showFormError(message) {
+
+            const errorBox =
+                document.getElementById("formErrorMessage");
+
+            errorBox.textContent = message;
+            errorBox.style.display = "block";
+
+        }
+
+
+        // =========================================
+        // Loading Spinner - Step 24
+        // =========================================
+
+        function setSavingState(isSaving) {
+
+            isSavingShowtime = isSaving;
+
+            const saveButton =
+                document.getElementById("saveShowtimeBtn");
+
+            const spinner =
+                document.getElementById("saveSpinner");
+
+            const buttonText =
+                document.getElementById("saveButtonText");
+
+            const closeButton =
+                document.getElementById("closeShowtimeFormBtn");
+
+            // Prevent repeated submissions
+            saveButton.disabled = isSaving;
+
+            // Avoid closing the form during a request
+            closeButton.disabled = isSaving;
+            addButton.disabled = isSaving;
+
+            // Show or hide spinner
+            spinner.style.display = isSaving
+                ? "inline-block"
+                : "none";
+
+            // Update button label
+            if (isSaving) {
+
+                buttonText.textContent = "Saving...";
+
+            } else {
+
+                buttonText.textContent =
+                    editingShowtimeId !== null
+                        ? "Update Showtime"
+                        : "Save Showtime";
+
+            }
+        }
+
+
+        // =========================================
+        // Dashboard Counts
+        // =========================================
+
+        function updateDashboard(showtimes) {
+
+            const total = showtimes.length;
+
+            const scheduled = showtimes.filter(
+                showtime => showtime.status === "SCHEDULED"
+            ).length;
+
+            const cancelled = showtimes.filter(
+                showtime => showtime.status === "CANCELLED"
+            ).length;
+
+            document.getElementById("totalShowtimes")
+                .textContent = total;
+
+            document.getElementById("scheduledShowtimes")
+                .textContent = scheduled;
+
+            document.getElementById("cancelledShowtimes")
+                .textContent = cancelled;
+
+        }
+
+
+        // =========================================
+        // GET - Load Showtimes
+        // =========================================
+
+        async function loadShowtimes() {
+
+            try {
+
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error("Failed to load showtimes");
+                }
+
+                const showtimes = await response.json();
+
+                allShowtimes = showtimes;
+
+                // Update dashboard
+                updateDashboard(showtimes);
+
+                const tableBody =
+                    document.getElementById("showtimeTableBody");
+
+                // Clear previous rows
+                tableBody.innerHTML = "";
+
+                showtimes.forEach(showtime => {
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+                        <td>${showtime.id}</td>
+
+                        <td>${showtime.movieId}</td>
+
+                        <td>${showtime.hallId}</td>
+
+                        <td>${formatDateTime(showtime.startTime)}</td>
+
+                        <td>${formatDateTime(showtime.endTime)}</td>
+
+                        <td>${formatTicketPrice(showtime.ticketPrice)}</td>
+
+                        <td>
+                            <span class="badge ${
+                                showtime.status === "SCHEDULED"
+                                    ? "bg-success"
+                                    : "bg-danger"
+                            }">
+                                ${showtime.status}
+                            </span>
+                        </td>
+
+                        <td>
+                            ${showtime.status === "SCHEDULED"
+                                ? `
+                                    <button
+                                        type="button"
+                                        class="btn btn-danger btn-sm edit-btn"
+                                        data-id="${showtime.id}"
+                                    >
+                                        Edit
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-danger btn-sm cancel-btn"
+                                        data-id="${showtime.id}"
+                                    >
+                                        Cancel
+                                    </button>
+                                  `
+                                : "—"
+                            }
+                        </td>
+                    `;
+
+                    tableBody.appendChild(row);
+
+                    // Edit Button
+                    const editButton =
+                        row.querySelector(".edit-btn");
+
+                    if (editButton) {
+
+                        editButton.addEventListener(
+                            "click",
+                            function() {
+                                openEditForm(showtime);
+                            }
+                        );
+
+                    }
+
+                    // Cancel Showtime - DELETE
+                    const cancelButton =
+                        row.querySelector(".cancel-btn");
+
+                    if (cancelButton) {
+
+                        cancelButton.addEventListener(
+                            "click",
+                            async function() {
+
+                                const confirmed = confirm(
+                                    "Are you sure you want to cancel Showtime ID " +
+                                    showtime.id + "?"
+                                );
+
+                                if (!confirmed) {
+                                    return;
+                                }
+
+                                try {
+
+                                    cancelButton.disabled = true;
+
+                                    const response = await fetch(
+                                        `${API_URL}/${showtime.id}`,
+                                        {
+                                            method: "DELETE"
+                                        }
+                                    );
+
+                                    if (!response.ok) {
+
+                                        const errorMessage =
+                                            await response.text();
+
+                                        throw new Error(
+                                            `HTTP ${response.status}: ${errorMessage}`
+                                        );
+                                    }
+
+                                    alert(
+                                        "Showtime cancelled successfully!"
+                                    );
+
+                                    await loadShowtimes();
+
+                                } catch (error) {
+
+                                    console.error(
+                                        "Error cancelling showtime:",
+                                        error
+                                    );
+
+                                    alert(
+                                        "Failed to cancel showtime. " +
+                                        "Check the browser Console."
+                                    );
+
+                                    cancelButton.disabled = false;
+                                }
+
+                            }
+                        );
+
+                    }
+
+                });
+
+                // Preserve current search and status filter
+                filterShowtimes();
+
+            } catch (error) {
+
+                console.error(
+                    "Error loading showtimes:",
+                    error
+                );
+
+            }
+        }
+
+
+        // =========================================
+        // Open Edit Form
+        // =========================================
+
+        function openEditForm(showtime) {
+
+            if (isSavingShowtime) {
+                return;
+            }
+
+            editingShowtimeId = showtime.id;
+
+            clearFormError();
+
+            document.getElementById("formTitle")
+                .textContent = "Edit Showtime";
+
+            document.getElementById("saveButtonText")
+                .textContent = "Update Showtime";
+
+            document.getElementById("movieId").value =
+                showtime.movieId;
+
+            document.getElementById("hallId").value =
+                showtime.hallId;
+
+            document.getElementById("startTime").value =
+                showtime.startTime.slice(0, 16);
+
+            document.getElementById("endTime").value =
+                showtime.endTime.slice(0, 16);
+
+            document.getElementById("ticketPrice").value =
+                showtime.ticketPrice;
+
+            addForm.style.display = "block";
+
+            addForm.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+
+        // =========================================
+        // Add Showtime Button
+        // =========================================
+
+        addButton.addEventListener("click", function() {
+
+            if (isSavingShowtime) {
+                return;
+            }
+
+            editingShowtimeId = null;
+
+            showtimeForm.reset();
+
+            clearFormError();
+
+            document.getElementById("formTitle")
+                .textContent = "Add New Showtime";
+
+            document.getElementById("saveButtonText")
+                .textContent = "Save Showtime";
+
+            if (addForm.style.display === "none") {
+                addForm.style.display = "block";
+            } else {
+                addForm.style.display = "none";
+            }
+
+        });
+
+
+        // =========================================
+        // Close Add / Edit Form
+        // =========================================
+
+        document.getElementById("closeShowtimeFormBtn")
+            .addEventListener("click", function() {
+
+                if (isSavingShowtime) {
+                    return;
+                }
+
+                addForm.style.display = "none";
+
+                showtimeForm.reset();
+
+                editingShowtimeId = null;
+
+                document.getElementById("formTitle")
+                    .textContent = "Add New Showtime";
+
+                document.getElementById("saveButtonText")
+                    .textContent = "Save Showtime";
+
+                clearFormError();
+
+            });
+
+
+        // =========================================
+        // POST - Add / PUT - Edit Showtime
+        // =========================================
+
+        showtimeForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+                // Prevent repeated submissions
+                if (isSavingShowtime) {
+                    return;
+                }
+
+                // Read input values
+                const movieId = Number(
+                    document.getElementById("movieId").value
+                );
+
+                const hallId = Number(
+                    document.getElementById("hallId").value
+                );
+
+                const startTime =
+                    document.getElementById("startTime").value;
+
+                const endTime =
+                    document.getElementById("endTime").value;
+
+                const ticketPrice = Number(
+                    document.getElementById("ticketPrice").value
+                );
+
+                // Clear previous errors
+                clearFormError();
+
+                // Validate before sending
+                const validationError = validateShowtimeForm(
+                    startTime,
+                    endTime,
+                    ticketPrice
+                );
+
+                if (validationError !== "") {
+
+                    showFormError(validationError);
+
+                    return;
+                }
+
+                // Prepare JSON
+                const showtimeData = {
+                    movieId: movieId,
+                    hallId: hallId,
+                    startTime: startTime,
+                    endTime: endTime,
+                    ticketPrice: ticketPrice
+                };
+
+                // Choose POST or PUT
+                const isEditing =
+                    editingShowtimeId !== null;
+
+                const requestUrl = isEditing
+                    ? `${API_URL}/${editingShowtimeId}`
+                    : API_URL;
+
+                const requestMethod = isEditing
+                    ? "PUT"
+                    : "POST";
+
+                console.log("Method:", requestMethod);
+                console.log("URL:", requestUrl);
+                console.log("Data:", showtimeData);
+
+                // Activate loading spinner
+                setSavingState(true);
+
+                try {
+
+                    // Send request to Spring Boot
+                    const response = await fetch(
+                        requestUrl,
+                        {
+                            method: requestMethod,
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify(showtimeData)
+                        }
+                    );
+
+                    // Handle backend errors
+                    if (!response.ok) {
+
+                        const errorDetails =
+                            await response.text();
+
+                        console.error(
+                            "Backend response:",
+                            response.status,
+                            errorDetails
+                        );
+
+                        let friendlyMessage;
+
+                        if (response.status === 400) {
+
+                            friendlyMessage =
+                                "Invalid showtime information. " +
+                                "Check the movie ID, dates, and ticket price.";
+
+                        } else if (response.status === 404) {
+
+                            friendlyMessage =
+                                "The requested showtime was not found.";
+
+                        } else if (response.status === 409) {
+
+                            friendlyMessage =
+                                "This hall already has a screening " +
+                                "during the selected time.";
+
+                        } else if (response.status === 503) {
+
+                            friendlyMessage =
+                                "Movie Catalogue is unavailable. " +
+                                "Please try again later.";
+
+                        } else {
+
+                            friendlyMessage =
+                                "Something went wrong while saving.";
+
+                        }
+
+                        throw new Error(friendlyMessage);
+                    }
+
+                    // Success message
+                    if (isEditing) {
+
+                        alert("Showtime updated successfully!");
+
+                    } else {
+
+                        alert("Showtime added successfully!");
+
+                    }
+
+                    // Reset form
+                    showtimeForm.reset();
+
+                    editingShowtimeId = null;
+
+                    document.getElementById("formTitle")
+                        .textContent = "Add New Showtime";
+
+                    document.getElementById("saveButtonText")
+                        .textContent = "Save Showtime";
+
+                    clearFormError();
+
+                    // Close form
+                    addForm.style.display = "none";
+
+                    // Refresh table and dashboard
+                    await loadShowtimes();
+
+                } catch (error) {
+
+                    console.error(
+                        "Error saving showtime:",
+                        error
+                    );
+
+                    showFormError(
+                        "Unable to save showtime. " +
+                        error.message
+                    );
+
+                } finally {
+
+                    // Stop loading spinner on success or failure
+                    setSavingState(false);
+
+                }
+
+            }
+        );
+
+
+        // =========================================
+        // Search + Status Filter
+        // =========================================
+
+        function filterShowtimes() {
+
+            const searchText = document
+                .getElementById("searchShowtime")
+                .value.trim().toLowerCase();
+
+            const selectedStatus = document
+                .getElementById("statusFilter")
+                .value;
+
+            const rows = document.querySelectorAll(
+                "#showtimeTableBody tr"
+            );
+
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+
+                const showtimeId =
+                    row.cells[0].textContent.trim();
+
+                const movieId =
+                    row.cells[1].textContent.trim();
+
+                const hallId =
+                    row.cells[2].textContent.trim();
+
+                const status =
+                    row.cells[6].textContent.trim();
+
+                const matchesSearch =
+                    showtimeId.includes(searchText) ||
+                    movieId.includes(searchText) ||
+                    hallId.includes(searchText);
+
+                const matchesStatus =
+                    selectedStatus === "ALL" ||
+                    status === selectedStatus;
+
+                if (matchesSearch && matchesStatus) {
+
+                    row.style.display = "";
+
+                    visibleCount++;
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+            // No Showtimes Found message
+            const noShowtimesMessage =
+                document.getElementById("noShowtimesMessage");
+
+            if (visibleCount === 0) {
+
+                noShowtimesMessage.style.display = "";
+
+            } else {
+
+                noShowtimesMessage.style.display = "none";
+
+            }
+        }
+
+
+        // Search while typing
+        document.getElementById("searchShowtime")
+            .addEventListener(
+                "input",
+                filterShowtimes
+            );
+
+        // Filter when selecting status
+        document.getElementById("statusFilter")
+            .addEventListener(
+                "change",
+                filterShowtimes
+            );
+
+        // Clear Filters button
+        document.getElementById("clearFiltersBtn")
+            .addEventListener("click", function() {
+
+                document.getElementById("searchShowtime")
+                    .value = "";
+
+                document.getElementById("statusFilter")
+                    .value = "ALL";
+
+                filterShowtimes();
+
+            });
+
+
+        // =========================================
+        // Initial Page Load
+        // =========================================
+
+        loadShowtimes();
+
+    </script>
+
+</body>
+
+</html>
