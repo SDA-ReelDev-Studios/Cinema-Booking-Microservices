@@ -1,4 +1,4 @@
-package com.microservice.booking_ticket;
+package com.reeldev.booking_ticket;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
