@@ -29,7 +29,6 @@ services:
             KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: cinema-kafka:9092
         depends_on:
             - kafka
-    
     mysql:
         image: mysql:8.0
         container_name: cinema-mysql
@@ -41,7 +40,7 @@ services:
         volumes:
             - mysql-data:/var/lib/mysql
         healthcheck:
-            test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD || exit 1"]            
+            test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD || exit 1"]
             interval: 10s
             timeout: 5s
             retries: 5

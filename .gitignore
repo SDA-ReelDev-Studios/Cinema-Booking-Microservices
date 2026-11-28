@@ -1,9 +1,17 @@
-# Local environment files
+# Local environment files and passwords
 .env
-.env.local
+.env.*
+!.env.example
 
 # Maven build output
 **/target/
+
+# VS Code settings
+.vscode/
+
+# Java temporary files
+*.class
+*.log
 
 # macOS system files
 .DS_Store
