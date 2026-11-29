@@ -5,13 +5,13 @@ window.APP_CONFIG = {
   currencyCode: 'MYR',
   holdSeconds: 300,
   pages: {
-    seatSelection: 'payment-frontend/seat-selection.html',
-    checkout: 'payment-frontend/checkout.html',
-    result: 'payment-frontend/payment-result.html',
-    history: 'payment-frontend/payment-history.html',
-    admin: 'payment-frontend/admin-payments.html',
-    confirmation: 'payment-frontend/booking-confirmation.html',
-    login: 'payment-frontend/login.html'
+    seatSelection: 'seat-selection.html',
+    checkout: 'checkout.html',
+    result: 'payment-result.html',
+    history: 'payment-history.html',
+    admin: 'admin-payments.html',
+    confirmation: 'booking-confirmation.html',
+    login: 'login.html'
   },
   api: {
     // no booking serice yet***

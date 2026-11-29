@@ -2,9 +2,11 @@
 (function () {
   const { $, param, money } = App;
   const cfg = APP_CONFIG;
-  // 如果網址沒有帶 bookingRef，就自動產生一個隨機的，避免測試時一直被擋 409
+// If URL x contain a `bookingRef`, 
+// automatically generate a random one to avoid 
+// repeated 409 errors during testing.  
   const bookingRef = param('bookingRef') || ('BKG-TEST-' + Date.now().toString().slice(-6));
-  const demo = false; // 強制關閉 Demo 模式，走真實 API
+  const demo = false; // disable demo mode, use real api
 
   let booking = null;
   let expired = false;
@@ -107,7 +109,7 @@
     setBusy(true);
     const req = buildRequest();
     try {
-      // 直接呼叫真實的 Payment API
+      // call Payment API
       const r = await App.gateway(cfg.api.payments, {
         method: 'POST', 
         headers: { 'Idempotency-Key': key }, 
@@ -115,13 +117,13 @@
       });
       const d = r.data || {};
       
-      // 成功的話跳轉結果頁
+      // if success, jump to result page
       if (r.ok && d.paymentId) {
         location.href = App.pageUrl('result', { paymentId: d.paymentId });
         return;
       }
       
-      // 處理錯誤
+      // handle error
       if (r.status === 409) {
         showError('This booking has already been paid.', 'You can check the payment in', App.link(App.pageUrl('history', { bookingRef: booking.bookingReference }), 'payment history.'));
       } else {
@@ -143,13 +145,13 @@
   }
 
   (async function init() {
-    // 【修改點】因為沒有 Booking 服務，我們直接使用假資料來渲染畫面，但將 bookingReference 替換成我們自動產生的
+    // REMARK
     let raw = Object.assign({}, App.demo.booking, { bookingReference: bookingRef });
     
     const note = $('demoNote');
     if (note) {
       note.hidden = false;
-      note.textContent = '前端測試模式：使用假訂單，但會真實呼叫 Payment API。單號：' + bookingRef;
+      note.textContent = 'Test Mode: Use dummt orders, makes actual calls to Payment api, Booking Reference:' + bookingRef;
     }
 
     booking = App.summary.normalise(raw);

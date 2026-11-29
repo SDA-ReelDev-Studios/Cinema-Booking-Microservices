@@ -45,6 +45,26 @@ services:
             timeout: 5s
             retries: 5
             start_period: 10s
+
+        # === payment service === #
+        payment-service:
+            build:
+                context: ./services/payment
+            container_name: payment-service
+            ports:
+                - "8086:8086"
+            environment:
+                #spring boot settings, connect to MySQL in docker and Kafka
+                - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+                - SPRING_DATASOURCE_URL=jdbc:mysql://cinema-mysql:3306/payment_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+                - SPRING_DATASOURCE_USERNAME=root
+                - SPRING_DATASOURCE_PASSWORD=${MYSQL_ROOT_PASSWORD}
+                - SPRING_KAFKA_BOOTSTRAP_SERVERS=cinema-kafka:9092
+            depends_on:
+                mysql:
+                    condition: service_healthy
+                kafka: 
+                    condition: service_started
 volumes:
     kafka-data:
     mysql-data:

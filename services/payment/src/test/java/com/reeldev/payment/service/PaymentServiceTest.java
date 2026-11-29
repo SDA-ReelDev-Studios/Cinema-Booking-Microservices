@@ -22,6 +22,8 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -62,7 +64,6 @@ class PaymentServiceTest {
         GatewayResult successResult = new GatewayResult(true, "TXN-123", null);
         when(paymentGateway.charge(any())).thenReturn(successResult);
         
-        // 模擬儲存時回傳傳入的 Payment 物件
         when(paymentRepository.save(any(Payment.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         // Act
@@ -73,7 +74,7 @@ class PaymentServiceTest {
         assertEquals(PaymentStatus.SUCCESS, result.getStatus());
         assertEquals("BKG-12345", result.getBookingReference());
         
-        // 驗證有呼叫儲存和發送成功事件
+        // verify event for strage and sending are called
         verify(paymentRepository, times(1)).save(any(Payment.class));
         verify(eventPublisher, times(1)).publishSucceeded(any());
         verify(eventPublisher, never()).publishFailed(any());
@@ -110,7 +111,7 @@ class PaymentServiceTest {
         // Act & Assert
         assertThrows(BookingAlreadyPaidException.class, () -> paymentService.pay("key-003", validRequest));
         
-        // 驗證沒有呼叫閘道和儲存
+        // verify gateway and storage are not called
         verify(paymentGateway, never()).charge(any());
         verify(paymentRepository, never()).save(any());
     }
@@ -131,7 +132,7 @@ class PaymentServiceTest {
         assertNotNull(result);
         assertEquals("PAY-EXISTING", result.getPaymentId());
         
-        // 驗證沒有重新呼叫閘道和儲存
+        // verify gateway and storage are not called
         verify(paymentGateway, never()).charge(any());
         verify(paymentRepository, never()).save(any());
     }
@@ -145,10 +146,10 @@ class PaymentServiceTest {
         );
         when(paymentRepository.findByIdempotencyKey("key-005")).thenReturn(Optional.of(existingPayment));
 
-        // 準備一個金額不同的請求
+        // request with diff amount
         PaymentRequest differentRequest = new PaymentRequest(
                 "BKG-12345",
-                new BigDecimal("600.00"), // 金額不同
+                new BigDecimal("600.00"), // diff amount
                 PaymentType.CARD,
                 "test@example.com",
                 "0123456789",
