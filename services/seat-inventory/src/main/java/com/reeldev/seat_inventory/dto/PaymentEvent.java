@@ -2,6 +2,10 @@ package com.reeldev.seat_inventory.dto;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; // testing
+
+@JsonIgnoreProperties(ignoreUnknown = true) // testing
+
 public class PaymentEvent {
     private String bookingRef;
     private Long showtimeId;

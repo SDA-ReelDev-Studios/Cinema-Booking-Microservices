@@ -14,6 +14,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/seats")
+@CrossOrigin(origins = {"http://localhost:5500", "http://127.0.0.1:5500"}) // testing
 public class SeatController {
 
     private final SeatService seatService;

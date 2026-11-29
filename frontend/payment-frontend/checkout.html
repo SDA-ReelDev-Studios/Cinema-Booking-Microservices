@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/pay-styles.css">
+<link rel="stylesheet" href="css/checkout.css">
+<title>Checkout | Cinema Booking</title>
+<meta name="description" content="Pay for your cinema booking. Your seats are held while you check out.">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to payment details</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="back-link" id="backLink" href="seat-selection.html">&larr; Back to Seat Selection</a>
+    <span class="wordmark centre">Cinema Booking</span>
+    <div class="hold" id="holdBox">Seats held for <span class="timer num" id="holdTimer">05:00</span></div>
+  </div>
+</header>
+
+<main class="page" id="main">
+  <h1>Checkout</h1>
+  <p class="lede">Check your booking, then pay to confirm your seats.</p>
+
+  <div class="demo-note" id="demoNote" hidden></div>
+  <div class="notice" id="pageNotice" role="status" hidden></div>
+
+  <div class="checkout-grid">
+
+    <form id="payForm" novalidate autocomplete="on">
+
+      <section class="panel" aria-labelledby="deliveryHead">
+        <h2 id="deliveryHead">Ticket delivery</h2>
+        <p class="hint">Your QR tickets will be sent here immediately after payment.</p>
+        <div class="mb-3">
+          <label class="form-label" for="email">Email address</label>
+          <input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="emailErr" required>
+          <div class="invalid-feedback" id="emailErr">Enter a valid email address.</div>
+        </div>
+        <div>
+          <label class="form-label" for="phone">Mobile number</label>
+          <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+60 12 345 6789" aria-describedby="phoneErr" required>
+          <div class="invalid-feedback" id="phoneErr">Enter a mobile number with 8 to 15 digits.</div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="methodHead">
+        <h2 id="methodHead">Payment method</h2>
+        <p class="hint">Choose one. Only the selected method asks for details.</p>
+
+        <div class="methods" role="radiogroup" aria-labelledby="methodHead">
+
+          <div class="method active" data-method="CARD">
+            <label class="method-head">
+              <input type="radio" name="method" value="CARD" checked>
+              <span class="method-title">Credit or debit card</span>
+            </label>
+            <div class="method-body">
+              <div class="mb-3">
+                <label class="form-label" for="cardName">Cardholder name</label>
+                <input class="form-control" id="cardName" type="text" autocomplete="cc-name" placeholder="Name as shown on the card" aria-describedby="cardNameErr">
+                <div class="invalid-feedback" id="cardNameErr">Enter the name on the card.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="cardNumber">Card number</label>
+                <input class="form-control num" id="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="23" aria-describedby="cardNumberErr">
+                <div class="invalid-feedback" id="cardNumberErr">Enter a valid card number.</div>
+              </div>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="form-label" for="cardExpiry">Expiry (MM/YY)</label>
+                  <input class="form-control num" id="cardExpiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" aria-describedby="cardExpiryErr">
+                  <div class="invalid-feedback" id="cardExpiryErr">Enter a future date as MM/YY.</div>
+                </div>
+                <div class="col-6">
+                  <label class="form-label" for="cardCvc">CVC</label>
+                  <input class="form-control num" id="cardCvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4" aria-describedby="cardCvcErr">
+                  <div class="invalid-feedback" id="cardCvcErr">Enter the 3 or 4 digit code.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="method" data-method="E_WALLET">
+            <label class="method-head">
+              <input type="radio" name="method" value="E_WALLET">
+              <span class="method-title">E-wallet</span>
+            </label>
+            <div class="method-body" hidden>
+              <label class="form-label" for="walletProvider">Wallet</label>
+              <select class="form-select" id="walletProvider" aria-describedby="walletProviderErr">
+                <option value="">Select a wallet</option>
+                <option>Touch 'n Go eWallet</option>
+                <option>GrabPay</option>
+                <option>Boost</option>
+                <option>ShopeePay</option>
+              </select>
+              <div class="invalid-feedback" id="walletProviderErr">Select a wallet.</div>
+            </div>
+          </div>
+
+          <div class="method" data-method="ONLINE_BANKING">
+            <label class="method-head">
+              <input type="radio" name="method" value="ONLINE_BANKING">
+              <span class="method-title">Online banking</span>
+            </label>
+            <div class="method-body" hidden>
+              <label class="form-label" for="bankName">Bank</label>
+              <select class="form-select" id="bankName" aria-describedby="bankNameErr">
+                <option value="">Select a bank</option>
+                <option>Maybank2u</option>
+                <option>CIMB Clicks</option>
+                <option>Public Bank</option>
+                <option>RHB Now</option>
+                <option>Hong Leong Connect</option>
+              </select>
+              <div class="invalid-feedback" id="bankNameErr">Select a bank.</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Confirm payment">
+        <div class="notice is-error" id="payError" role="alert" hidden></div>
+        <button type="submit" class="btn-pay btn-block" id="payBtn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
+          <span id="payLabel">Pay</span>
+        </button>
+        <p class="policy">Tickets are non-refundable within 2 hours of showtime.</p>
+      </section>
+    </form>
+
+    <aside class="summary-col" aria-label="Order summary">
+      <div class="panel">
+        <div class="movie">
+          <div class="poster" id="poster" aria-hidden="true"></div>
+          <div>
+            <h2 class="movie-title" id="movieTitle">Loading booking</h2>
+            <div class="badge-line" id="badgeLine"></div>
+            <dl class="details">
+              <div><dt>Cinema</dt><dd id="mCinema">-</dd></div>
+              <div><dt>Auditorium</dt><dd id="mHall">-</dd></div>
+              <div><dt>Date</dt><dd id="mDate" class="num">-</dd></div>
+              <div><dt>Showtime</dt><dd id="mTime" class="num">-</dd></div>
+              <div><dt>Booking reference</dt><dd id="mRef" class="num">-</dd></div>
+            </dl>
+          </div>
+        </div>
+        <hr class="divider">
+        <div id="seatList"></div>
+        <hr class="divider">
+        <dl class="details receipt">
+          <div><dt>Ticket subtotal</dt><dd class="num" id="rSubtotal">-</dd></div>
+          <div><dt>Booking fee</dt><dd class="num" id="rFee">-</dd></div>
+          <div><dt>Tax</dt><dd class="num" id="rTax">-</dd></div>
+          <div class="total"><dt>Total</dt><dd class="num" id="rTotal">-</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/demo-data.js"></script>
+<script src="js/validators.js"></script>
+<script src="js/checkout-summary.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
