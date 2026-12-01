@@ -46,8 +46,7 @@ services:
             retries: 5
             start_period: 10s
 
-        # === payment service === #
-        payment-service:
+    payment-service:
             build:
                 context: ./services/payment
             container_name: payment-service
@@ -65,6 +64,30 @@ services:
                     condition: service_healthy
                 kafka: 
                     condition: service_started
+        
+    
+    # === seat-inventory service === #
+    seat-inventory-service:
+        build:
+            context: ./services/seat-inventory
+        container_name: seat-inventory-service
+        ports:
+            - "8084:8084"
+        environment:
+            #spring boot settings, connect to MySQL in docker and Kafka
+            - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+            - SPRING_DATASOURCE_URL=jdbc:mysql://cinema-mysql:3306/seat_inventory_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+            - SPRING_DATASOURCE_USERNAME=root
+            - SPRING_DATASOURCE_PASSWORD=${MYSQL_ROOT_PASSWORD}
+            - SPRING_KAFKA_BOOTSTRAP_SERVERS=cinema-kafka:9092
+        depends_on:
+            mysql:
+                condition: service_healthy
+            kafka: 
+                condition: service_started
+
+
+    
 volumes:
     kafka-data:
     mysql-data:
