@@ -85,9 +85,22 @@ services:
                 condition: service_healthy
             kafka: 
                 condition: service_started
-
-
     
+    # === Showtime Management Service === #
+    showtime-service:
+        build:
+            context: ./services/showtime
+        container_name: showtime-service
+        ports:
+            - "8081:8081"
+        environment:
+            - SPRING_DATASOURCE_URL=jdbc:mysql://cinema-mysql:3306/showtime_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+            - SPRING_DATASOURCE_USERNAME=root
+            - SPRING_DATASOURCE_PASSWORD=${MYSQL_ROOT_PASSWORD}
+            - MOVIE_CATALOG_BASE_URL=http://host.docker.internal:8082
+        depends_on:
+            mysql:
+                condition: service_healthy
 volumes:
     kafka-data:
     mysql-data:
