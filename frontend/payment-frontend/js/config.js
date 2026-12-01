@@ -5,7 +5,7 @@ window.APP_CONFIG = {
   currencyCode: 'MYR',
   holdSeconds: 300,
   pages: {
-    seatSelection: 'seat-selection.html',
+    seatSelection: '../seat-selection.html',
     checkout: 'checkout.html',
     result: 'payment-result.html',
     history: 'payment-history.html',
