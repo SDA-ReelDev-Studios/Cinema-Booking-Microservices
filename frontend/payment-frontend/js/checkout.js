@@ -144,18 +144,40 @@
     App.message($('pageNotice'), 'Your seat hold has ended.', 'The seats were released for other customers. Go back to seat selection to choose seats again.', true);
   }
 
-  (async function init() {
-    // REMARK
-    let raw = Object.assign({}, App.demo.booking, { bookingReference: bookingRef });
+    (async function init() {
+    let raw;
     
-    const note = $('demoNote');
-    if (note) {
-      note.hidden = false;
-      note.textContent = 'Test Mode: Use dummt orders, makes actual calls to Payment api, Booking Reference:' + bookingRef;
+    // If the URL does not contain a bookingRef, block it 
+    if (!bookingRef) {
+      $('movieTitle').textContent = 'Booking not available';
+      $('payBtn').disabled = true;
+      App.message($('pageNotice'), 'No booking reference found.', 'Please go back to seat selection and start a new booking.', true);
+      return;
+    }
+
+    try {
+      // retrive booking data from Booking service (8085)
+      const r = await App.gateway(cfg.api.booking(bookingRef));
+      if (!r.ok || !r.data) {
+        throw new Error('Status: ' + r.status);
+      }
+      raw = r.data; 
+      
+      // demo mode: if the booking is not found, generate a fake one for testing
+      const note = $('demoNote');
+      if (note) note.hidden = true;
+
+    } catch (err) {
+      console.error(err);
+      $('movieTitle').textContent = 'Booking not available';
+      $('payBtn').disabled = true;
+      App.message($('pageNotice'), 'The booking could not be loaded.', 'Check the booking reference or ensure the Booking service is running.', true);
+      return;
     }
 
     booking = App.summary.normalise(raw);
     App.summary.render(booking);
+    
     if (raw.email && !$('email').value) $('email').value = raw.email;
     
     const fromServer = raw.holdExpiresAt ? Date.parse(raw.holdExpiresAt) : NaN;
