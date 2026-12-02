@@ -144,14 +144,98 @@
                     );
                 });
 
-                body.append(title, genre, status, button);
+                // Select Showtime Button
+                const showtimeButton = document.createElement("button");
+                showtimeButton.className = "btn btn-success ms-2";
+                showtimeButton.textContent = "Select Showtime";
+                if (movie.status === "INACTIVE") {
+                showtimeButton.disabled = true;
+                showtimeButton.textContent = "Not Available";
+                }
+
+                showtimeButton.addEventListener("click", function () {
+                    selectShowtime(movie.movieId);
+                });
+
+                body.append(title, genre, status, button, showtimeButton);
                 card.appendChild(poster);
                 card.appendChild(body);
                 column.appendChild(card);
                 movieList.appendChild(column);
             });
         }
+        // Retrieve available showtimes for the selected movie
+        async function selectShowtime(movieId) {
+            try {
+                const response = await fetch(
+                    "http://localhost:8081/api/showtimes"
+                );
 
+                if (!response.ok) {
+                    throw new Error("Failed to retrieve showtimes");
+                }
+
+                const showtimes = await response.json();
+
+                // Only show future scheduled screenings for this movie
+                const availableShowtimes = showtimes.filter(function (showtime) {
+                    return Number(showtime.movieId) === Number(movieId) &&
+                        showtime.status === "SCHEDULED" &&
+                        new Date(showtime.startTime) > new Date();
+                });
+
+                if (availableShowtimes.length === 0) {
+                    alert("No upcoming showtimes available for this movie.");
+                    return;
+                }
+
+                // Sort showtimes by starting time
+                availableShowtimes.sort(function (a, b) {
+                    return new Date(a.startTime) - new Date(b.startTime);
+                });
+
+                // Build a list of available showtimes
+                const options = availableShowtimes.map(function (showtime, index) {
+                    const date = new Date(showtime.startTime);
+
+                    return (index + 1) + ". " +
+                        date.toLocaleString("en-MY") +
+                        " | Hall " + showtime.hallId +
+                        " | RM " + Number(showtime.ticketPrice).toFixed(2);
+                });
+
+                const choice = prompt(
+                    "Select a showtime by entering its number:\n\n" +
+                    options.join("\n")
+                );
+
+                if (choice === null) {
+                    return;
+                }
+
+                const selectedIndex = Number(choice) - 1;
+
+                if (
+                    !Number.isInteger(selectedIndex) ||
+                    selectedIndex < 0 ||
+                    selectedIndex >= availableShowtimes.length
+                ) {
+                    alert("Invalid showtime selection.");
+                    return;
+                }
+
+                const selectedShowtime = availableShowtimes[selectedIndex];
+
+                // Navigate to Seat Selection using the actual showtime ID
+                window.location.href =
+                    "seat-selection.html?showtimeId=" +
+                    encodeURIComponent(selectedShowtime.id);
+
+            } catch (error) {
+                console.error("Showtime error:", error);
+                alert("Unable to load showtimes. Please check the Showtime Service.");
+            }
+        }
         // Get movies from Spring Boot REST API
         async function loadMovies() {
             try {
@@ -164,12 +248,7 @@
                 }
 
                 allMovies = await response.json();
-
-                const activeMovies = allMovies.filter(
-                    movie => movie.status === "ACTIVE"
-                );
-
-                displayMovies(activeMovies);
+                displayMovies(allMovies);
 
             } catch (error) {
                 console.error(error);
@@ -183,8 +262,7 @@
             const searchText = movieSearch.value.toLowerCase();
 
             const filteredMovies = allMovies.filter(function (movie) {
-                return movie.status === "ACTIVE" &&
-                    movie.title.toLowerCase().includes(searchText);
+                return movie.title.toLowerCase().includes(searchText);
             });
 
             displayMovies(filteredMovies);
