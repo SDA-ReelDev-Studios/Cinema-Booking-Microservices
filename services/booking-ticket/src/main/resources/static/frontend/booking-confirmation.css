@@ -1,0 +1,1087 @@
+.element-booking {
+    display: flex;
+    flex-direction: column;
+    height: 1024px;
+    align-items: flex-start;
+    position: relative;
+    background-color: #101010;
+}
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+.element-booking .navbar {
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    height: 88px;
+}
+
+.element-booking .cinema-booking {
+    position: absolute;
+    top: 31px;
+    left: 64px;
+    width: 29px;
+    height: 29px;
+}
+
+.element-booking .group {
+    position: relative;
+    width: 75%;
+    height: 50%;
+    top: 25%;
+    left: 12.5%;
+}
+
+.element-booking .vector {
+    position: absolute;
+    width: 103.91%;
+    height: 105.86%;
+    top: -5.86%;
+    left: -3.91%;
+}
+
+.element-booking .img {
+    position: absolute;
+    width: 37.24%;
+    height: 105.86%;
+    top: -5.86%;
+    left: 62.76%;
+}
+
+.element-booking .text-wrapper {
+    position: absolute;
+    top: 30px;
+    left: 105px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #f7f5f0;
+    font-size: 23px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .div {
+    left: 638px;
+    color: #d4af37;
+    position: absolute;
+    top: 37px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: normal;
+    text-decoration: none;
+}
+
+.element-booking .active-navigation {
+    position: absolute;
+    top: 84px;
+    left: 638px;
+    width: 88px;
+    height: 3px;
+    background-color: #d4af37;
+    border-radius: 1px;
+}
+
+.element-booking .text-wrapper-2 {
+    left: 789px;
+    color: #adadad;
+    position: absolute;
+    top: 37px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: normal;
+    text-decoration: none;
+}
+
+.element-booking .notifications {
+    position: absolute;
+    top: 32px;
+    left: 966px;
+    width: 21px;
+    height: 21px;
+}
+
+.element-booking .vector-wrapper {
+    position: relative;
+    width: 75%;
+    height: 79.17%;
+    top: 8.33%;
+    left: 12.5%;
+    display: flex;
+}
+
+.element-booking .vector-2 {
+    flex: 1;
+    width: 17.45px;
+}
+
+.element-booking .text-wrapper-3 {
+    left: 1000px;
+    color: #adadad;
+    position: absolute;
+    top: 37px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .element-unread {
+    position: absolute;
+    top: 26px;
+    left: 1094px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    background-color: #8b0000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.element-booking .text-wrapper-4 {
+    margin-top: 3px;
+    width: 6px;
+    height: 11px;
+    margin-left: 5px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #f7f5f0;
+    font-size: 9px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .account-separator {
+    position: absolute;
+    top: 26px;
+    left: 1140px;
+    width: 1px;
+    height: 36px;
+    background-color: #303030;
+}
+
+.element-booking .profile {
+    position: absolute;
+    top: 32px;
+    left: 1180px;
+    width: 22px;
+    height: 22px;
+}
+
+.element-booking .group-2 {
+    position: relative;
+    width: 66.67%;
+    height: 70.83%;
+    top: 16.67%;
+    left: 16.67%;
+}
+
+.element-booking .vector-3 {
+    position: absolute;
+    width: 80.8%;
+    height: 105.45%;
+    top: -5.45%;
+    left: 19.2%;
+}
+
+.element-booking .vector-4 {
+    position: absolute;
+    width: 105.8%;
+    height: 64.28%;
+    top: 35.72%;
+    left: -5.8%;
+}
+
+.element-booking .text-wrapper-5 {
+    left: 1215px;
+    color: #f7f5f0;
+    position: absolute;
+    top: 37px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .profile-options {
+    position: absolute;
+    top: 37px;
+    left: 1338px;
+    width: 15px;
+    height: 15px;
+}
+
+.element-booking .img-wrapper {
+    position: relative;
+    width: 50%;
+    height: 25%;
+    top: 37.5%;
+    left: 25%;
+    display: flex;
+}
+
+.element-booking .vector-5 {
+    flex: 1;
+    width: 9.2px;
+}
+
+.element-booking .navigation-border {
+    position: absolute;
+    top: 87px;
+    left: 0;
+    width: 1440px;
+    height: 1px;
+    background-color: #303030;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.element-booking .page-heading {
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    height: 136px;
+}
+
+.element-booking .my-bookings {
+    position: absolute;
+    top: 20px;
+    left: 64px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: #adadad;
+    font-size: 10px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.element-booking .text-wrapper-6 {
+    position: absolute;
+    top: 48px;
+    left: 64px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #f7f5f0;
+    font-size: 32px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .p {
+    position: absolute;
+    top: 94px;
+    left: 65px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #adadad;
+    font-size: 13px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .review-progress {
+    position: absolute;
+    top: 57px;
+    left: 925px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #d4af37;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.element-booking .text-wrapper-7 {
+    margin: 0;
+    width: auto;
+    height: auto;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    font-size: 11px;
+    color: #101010;
+    letter-spacing: 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.element-booking .text-wrapper-8 {
+    position: absolute;
+    top: 62px;
+    left: 958px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: #adadad;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.element-booking .progress-connector {
+    position: absolute;
+    top: 68px;
+    left: 1048px;
+    width: 22px;
+    height: 1px;
+    background-color: #303030;
+}
+
+.element-booking .confirmation {
+    position: absolute;
+    top: 57px;
+    left: 1078px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #d4af37;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.element-booking .text-wrapper-9 {
+    width: auto;
+    color: #101010;
+    margin: 0;
+    height: auto;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.element-booking .text-wrapper-10 {
+    position: absolute;
+    top: 62px;
+    left: 1111px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: #f7f5f0;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.element-booking .progress-connector-2 {
+    position: absolute;
+    top: 68px;
+    left: 1201px;
+    width: 22px;
+    height: 1px;
+    background-color: #303030;
+}
+
+.element-booking .ticket-progress {
+    position: absolute;
+    top: 57px;
+    left: 1231px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #191919;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.element-booking .text-wrapper-11 {
+    width: auto;
+    color: #adadad;
+    margin: 0;
+    height: auto;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.element-booking .text-wrapper-12 {
+    position: absolute;
+    top: 62px;
+    left: 1264px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: #adadad;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+/* =========================================
+   MAIN WORKSPACE
+========================================= */
+
+.element-booking .main-workspace {
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    height: 704px;
+}
+
+/* Confirmation banner */
+
+.element-booking .booking-confirmed {
+    position: absolute;
+    top: 0;
+    left: 168px;
+    width: 1104px;
+    height: 132px;
+    box-sizing: border-box;
+    background-color: #281414;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid;
+    border-color: #542121;
+}
+
+.element-booking .confirmed-checkmark {
+    position: absolute;
+    top: 39px;
+    left: 28px;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.element-booking .vector-6 {
+    position: absolute;
+    width: 97.6%;
+    height: 97.6%;
+    top: 2.4%;
+    left: 2.4%;
+}
+
+.element-booking .vector-7 {
+    position: absolute;
+    width: 71.63%;
+    height: 67.79%;
+    top: 32.21%;
+    left: 28.37%;
+}
+
+.element-booking .text-wrapper-13 {
+    position: absolute;
+    top: 33px;
+    left: 104px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #f7f5f0;
+    font-size: 27px;
+    letter-spacing: 0;
+    line-height: 1.3;
+}
+
+.element-booking .text-wrapper-14 {
+    position: absolute;
+    top: 80px;
+    left: 105px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #cfbaba;
+    font-size: 13px;
+    letter-spacing: 0;
+    line-height: 1.5;
+}
+
+.element-booking .confirmed-booking {
+    top: 47px;
+    left: 912px;
+    width: 160px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #382d15;
+    border-radius: 18px;
+    position: absolute;
+    overflow: hidden;
+}
+
+.element-booking .CONFIRMED {
+    margin: 0;
+    width: auto;
+    height: auto;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #d4af37;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* =========================================
+   BOOKING DETAILS CARD
+========================================= */
+
+.element-booking .confirmed-booking-2 {
+    top: 156px;
+    left: 168px;
+    width: 728px;
+    height: 456px;
+    box-sizing: border-box;
+    background-color: #191919;
+    border-radius: 16px;
+    border: 1px solid;
+    border-color: #333333;
+    position: absolute;
+    overflow: hidden;
+}
+
+.element-booking .text-wrapper-15 {
+    position: absolute;
+    top: 29px;
+    left: 180px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #d4af37;
+    font-size: 10px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.element-booking .interstellar {
+    position: absolute;
+    top: 60px;
+    left: 180px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #f7f5f0;
+    font-size: 30px;
+    letter-spacing: 0;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.element-booking .text-wrapper-16 {
+    position: absolute;
+    top: 107px;
+    left: 181px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: #f7f5f0;
+    font-size: 15px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.element-booking .hall-english {
+    position: absolute;
+    top: 138px;
+    left: 181px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #adadad;
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .two-seats-reserved {
+    position: absolute;
+    top: 174px;
+    left: 181px;
+    width: 154px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    background-color: #2b2518;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.element-booking .text-wrapper-17 {
+    margin: 0 0 0 16px;
+    width: auto;
+    height: auto;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #d4af37;
+    font-size: 10px;
+    letter-spacing: 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.element-booking .booking-detail {
+    position: absolute;
+    top: 232px;
+    left: 24px;
+    width: 680px;
+    height: 1px;
+    background-color: #333333;
+}
+
+.element-booking .text-wrapper-18 {
+    position: absolute;
+    top: 257px;
+    left: 24px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #adadad;
+    font-size: 10px;
+    white-space: nowrap;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .text-wrapper-19 {
+    position: absolute;
+    top: 284px;
+    left: 24px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: #f7f5f0;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .text-wrapper-20 {
+    position: absolute;
+    top: 257px;
+    left: 380px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #adadad;
+    font-size: 10px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.element-booking .text-wrapper-21 {
+    top: 284px;
+    position: absolute;
+    left: 380px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: #f7f5f0;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .text-wrapper-22 {
+    position: absolute;
+    top: 342px;
+    left: 24px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #adadad;
+    font-size: 10px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.element-booking .text-wrapper-23 {
+    position: absolute;
+    top: 369px;
+    left: 24px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: #f7f5f0;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .text-wrapper-24 {
+    position: absolute;
+    top: 342px;
+    left: 380px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #adadad;
+    font-size: 10px;
+    white-space: nowrap;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .text-wrapper-25 {
+    top: 369px;
+    position: absolute;
+    left: 380px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: #f7f5f0;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+/* =========================================
+   TICKET NEXT STEPS CARD
+========================================= */
+
+.element-booking .ticket-next-steps {
+    position: absolute;
+    top: 156px;
+    left: 920px;
+    width: 352px;
+    height: 456px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background-color: #191919;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid;
+    border-color: #333333;
+}
+
+.element-booking .text-wrapper-26 {
+    margin-left: 24px;
+    width: 211px;
+    height: auto;
+    min-height: 24px;
+    margin-top: 27px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #f7f5f0;
+    font-size: 20px;
+    letter-spacing: 0;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.element-booking .two-seats-two {
+    margin-left: 24px;
+    width: 260px;
+    height: auto;
+    min-height: 30px;
+    margin-top: 21px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #adadad;
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 1.6;
+}
+
+.element-booking .next-step-divider {
+    margin-left: 24px;
+    width: 304px;
+    height: 1px;
+    flex-shrink: 0;
+    margin-top: 33px;
+    background-color: #333333;
+}
+
+.element-booking .text-wrapper-27 {
+    margin-left: 24px;
+    width: 81px;
+    height: auto;
+    margin-top: 24px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #adadad;
+    font-size: 13px;
+    letter-spacing: 0;
+    line-height: 1.4;
+}
+
+.element-booking .text-wrapper-28 {
+    margin-left: 24px;
+    width: auto;
+    height: auto;
+    margin-top: 14px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #d4af37;
+    font-size: 29px;
+    letter-spacing: 0;
+    line-height: 1.3;
+}
+
+.element-booking .text-wrapper-29 {
+    margin-left: 24px;
+    width: 270px;
+    height: auto;
+    margin-top: 20px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #adadad;
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 1.5;
+}
+
+/* View Ticket Button */
+
+.element-booking .view-digital-ticket {
+    box-sizing: border-box;
+    margin-left: 24px;
+    width: 304px;
+    min-height: 48px;
+    height: 48px;
+    margin-top: 30px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-shrink: 0;
+    background-color: #d4af37;
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.element-booking .view-digital-ticket .text-wrapper-30 {
+    width: auto;
+    height: auto;
+    margin: 0;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #101010;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+.element-booking .view-digital-ticket .text-wrapper-31 {
+    width: auto;
+    height: auto;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: #101010;
+    letter-spacing: 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* View My Bookings Button */
+
+.element-booking .go-to-my-bookings {
+    margin-left: 24px;
+    width: 304px;
+    min-height: 45px;
+    height: 45px;
+    margin-top: 12px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid;
+    border-color: #333333;
+    text-decoration: none;
+}
+
+.element-booking .text-wrapper-32 {
+    width: auto;
+    height: auto;
+    margin: 0;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: #f7f5f0;
+    font-size: 13px;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+/* Supporting Note */
+
+.element-booking .text-wrapper-33 {
+    position: absolute;
+    top: 644px;
+    left: 168px;
+    max-width: 700px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #adadad;
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 1.6;
+}
+
+/* Movie Poster */
+
+.element-booking .image {
+    position: absolute;
+    top: 195px;
+    left: 198px;
+    width: 116px;
+    height: 171px;
+    aspect-ratio: 0.68;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.element-booking .account-footer {
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    height: 96px;
+}
+
+.element-booking .footer-divider {
+    position: absolute;
+    top: 20px;
+    left: 64px;
+    width: 1312px;
+    height: 1px;
+    background-color: #303030;
+}
+
+.element-booking .text-wrapper-34 {
+    position: absolute;
+    top: 43px;
+    left: 64px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: #f7f5f0;
+    font-size: 14px;
+    letter-spacing: 0;
+    line-height: normal;
+}
+
+.element-booking .booking-ticket {
+    position: absolute;
+    top: 46px;
+    left: 213px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #adadad;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.element-booking .help-support {
+    position: absolute;
+    top: 46px;
+    left: 1062px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #adadad;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.element-booking .text-wrapper-35 {
+    position: absolute;
+    top: 46px;
+    left: 1181px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #adadad;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.element-booking .text-wrapper-36 {
+    position: absolute;
+    top: 46px;
+    left: 1246px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #adadad;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+/* =========================================
+   RESPONSIVE ADJUSTMENT
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .element-booking {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .element-booking .main-workspace {
+        height: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 16px 40px;
+        box-sizing: border-box;
+    }
+
+    .element-booking .booking-confirmed,
+    .element-booking .confirmed-booking-2,
+    .element-booking .ticket-next-steps {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: min(100%, 728px);
+        flex-shrink: 0;
+    }
+
+    .element-booking .booking-confirmed {
+        min-height: 132px;
+    }
+
+    .element-booking .confirmed-booking-2 {
+        min-height: 456px;
+    }
+
+    .element-booking .ticket-next-steps {
+        min-height: 456px;
+    }
+
+    .element-booking .text-wrapper-33 {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: min(100%, 728px);
+        margin: 0;
+    }
+
+    .element-booking .image {
+        display: none;
+    }
+
+    .element-booking .account-footer {
+        min-height: 96px;
+    }
+}

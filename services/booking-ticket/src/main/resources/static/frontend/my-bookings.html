@@ -1,0 +1,445 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta charset="utf-8"/>
+    <title>My Bookings | Cinema Booking</title>
+
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="my-booking.css">
+</head>
+
+<body>
+<div class="element-my-bookings">
+
+    <!-- Navigation -->
+    <div class="navbar">
+
+        <div class="cinema-booking">
+            <span class="brand-icon">▣</span>
+        </div>
+
+        <div class="text-wrapper">Cinema Booking</div>
+
+        <a href="my-bookings.html" class="div nav-link" aria-current="page">
+            My Bookings
+        </a>
+
+        <div class="active-navigation"></div>
+
+        <a href="my-tickets.html" class="text-wrapper-2">
+            My Tickets
+        </a>
+
+        <div class="notifications">
+            <span class="bell-icon">♧</span>
+        </div>
+
+        <div class="text-wrapper-3">Notifications</div>
+
+        <div class="element-unread">
+            <div class="text-wrapper-4">2</div>
+        </div>
+
+        <div class="account-separator"></div>
+
+        <div class="profile">
+            <span class="profile-icon">♙</span>
+        </div>
+
+        <div class="text-wrapper-5">Profile</div>
+
+        <div class="profile-options">
+            <span class="dropdown-icon">⌄</span>
+        </div>
+
+        <div class="navigation-border"></div>
+    </div>
+
+    <!-- Page heading -->
+    <div class="page-heading">
+
+        <div class="text-wrapper-6">YOUR CINEMA ACCOUNT</div>
+
+        <div class="text-wrapper-7">My Bookings</div>
+
+        <p class="p">
+            Review your reservations, check their status, and manage your plans.
+        </p>
+
+        <div class="booking-count">
+            <div class="text-wrapper-8">0 bookings</div>
+        </div>
+    </div>
+
+    <!-- Main workspace -->
+    <div class="main-workspace">
+
+        <!-- Booking statistics -->
+        <div class="total-bookings">
+            <div class="text-wrapper-9">Total bookings</div>
+            <div class="text-wrapper-10">00</div>
+            <div class="text-wrapper-11">All your cinema plans</div>
+        </div>
+
+        <div class="confirmed-metric">
+            <div class="text-wrapper-9">Confirmed</div>
+            <div class="text-wrapper-12">00</div>
+            <div class="text-wrapper-11">Ready for movie night</div>
+        </div>
+
+        <div class="pending-metric">
+            <div class="text-wrapper-9">Pending</div>
+            <div class="text-wrapper-10">00</div>
+            <div class="text-wrapper-11">Awaiting confirmation</div>
+        </div>
+
+        <div class="cancelled-metric">
+            <div class="text-wrapper-9">Cancelled</div>
+            <div class="text-wrapper-10">00</div>
+            <div class="text-wrapper-11">No longer reserved</div>
+        </div>
+
+            <p class="text-wrapper-17">Search movie or booking ID</p>
+        </div>
+
+        <!-- Booking records -->
+        <div class="booking-records">
+            <div class="table-header"></div>
+
+            <div class="text-wrapper-18">MOVIE / BOOKING ID</div>
+            <div class="text-wrapper-19">BOOKED ON</div>
+            <div class="text-wrapper-20">SHOWTIME</div>
+            <div class="text-wrapper-21">SEATS</div>
+            <div class="text-wrapper-22">STATUS</div>
+            <div class="text-wrapper-23">ACTIONS</div>
+        </div>
+
+        <p class="text-wrapper-57">Showing 0 of 0 bookings</p>
+
+        <div class="latest-bookings">All booking statuses</div>
+
+        <div class="cancellation">
+            <p class="text-wrapper-58">
+                Only upcoming bookings can be cancelled. Tickets linked to a
+                cancelled booking are no longer valid.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="account-footer">
+        <div class="footer-divider"></div>
+
+        <div class="text-wrapper-59">Cinema Booking</div>
+
+        <div class="booking-ticket">
+            Booking &amp; Ticket Management
+        </div>
+
+        <div class="help-support">Help &amp; support</div>
+
+        <div class="text-wrapper-60">Privacy</div>
+
+        <div class="text-wrapper-61">© 2026 Cinema Booking</div>
+    </div>
+
+</div>
+
+<style>
+#live-bookings {
+    position: relative;
+    z-index: 5;
+    margin: 12px 0;
+    padding: 16px;
+    background: #171717;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    color: #eee;
+    overflow: auto;
+}
+
+#live-bookings table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+#live-bookings th,
+#live-bookings td {
+    text-align: left;
+    padding: 13px 10px;
+    border-bottom: 1px solid #333;
+    font-size: 13px;
+}
+
+#live-bookings th {
+    color: #aaa;
+}
+
+#live-bookings button {
+    background: #d8b436;
+    border: 0;
+    border-radius: 7px;
+    padding: 9px 13px;
+    cursor: pointer;
+    margin-right: 6px;
+}
+
+#live-bookings button.danger {
+    background: #401b1b;
+    color: #f3b1b1;
+}
+
+#live-bookings .status {
+    font-weight: bold;
+    color: #d8b436;
+}
+</style>
+
+<script>
+const BOOKING_API_BASE = "http://localhost:8085/api";
+
+async function bookingApi(path, options = {}) {
+    const response = await fetch(`${BOOKING_API_BASE}${path}`, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {})
+        }
+    });
+
+    if (!response.ok) {
+        const message = await response.text();
+        throw new Error(message || `Request failed: ${response.status}`);
+    }
+
+    if (response.status === 204) {
+        return null;
+    }
+
+    const responseText = await response.text();
+
+    return responseText ? JSON.parse(responseText) : null;
+}
+
+function escapeBookingHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function formatBookingDate(value) {
+    if (!value) return "-";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return escapeBookingHtml(value);
+    }
+
+    return date.toLocaleString("en-MY", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+    });
+}
+
+function getBookingStatus(booking) {
+    return String(
+        booking.bookingStatus ||
+        booking.bStatus ||
+        booking.status ||
+        "PENDING"
+    ).toUpperCase();
+}
+
+function getBookingSeats(booking) {
+    if (Array.isArray(booking.seatNumbers)) {
+        return booking.seatNumbers.join(", ");
+    }
+
+    if (booking.seatNumber) {
+        return booking.seatNumber;
+    }
+
+    return "-";
+}
+
+function updateBookingMetric(selector, value) {
+    const element = document.querySelector(selector);
+
+    if (element) {
+        element.textContent = String(value).padStart(2, "0");
+    }
+}
+
+async function loadBookings() {
+    const root = document.querySelector(".booking-records");
+
+    if (!root) return;
+
+    root.innerHTML = '<div id="live-bookings">Loading bookings...</div>';
+
+    const box = root.querySelector("#live-bookings");
+
+    try {
+        const result = await bookingApi("/bookings");
+
+        const bookings = Array.isArray(result) ? result : [];
+
+        const counts = {
+            CONFIRMED: 0,
+            PENDING: 0,
+            CANCELLED: 0
+        };
+
+        bookings.forEach(booking => {
+            const status = getBookingStatus(booking);
+
+            if (counts[status] !== undefined) {
+                counts[status]++;
+            }
+        });
+
+        updateBookingMetric(".total-bookings .text-wrapper-10", bookings.length);
+        updateBookingMetric(".confirmed-metric .text-wrapper-12", counts.CONFIRMED);
+        updateBookingMetric(".pending-metric .text-wrapper-10", counts.PENDING);
+        updateBookingMetric(".cancelled-metric .text-wrapper-10", counts.CANCELLED);
+
+        const bookingCount = document.querySelector(".booking-count .text-wrapper-8");
+
+        if (bookingCount) {
+            bookingCount.textContent =
+                `${bookings.length} ${bookings.length === 1 ? "booking" : "bookings"}`;
+        }
+
+        const showingText = document.querySelector(".text-wrapper-57");
+
+        if (showingText) {
+            showingText.textContent =
+                `Showing ${bookings.length} of ${bookings.length} bookings`;
+        }
+
+        if (bookings.length === 0) {
+            box.textContent = "No bookings yet.";
+            return;
+        }
+
+        box.innerHTML = `
+            <table>
+                <thead>
+                    <tr>
+                        <th>MOVIE / BOOKING ID</th>
+                        <th>BOOKED ON</th>
+                        <th>SHOWTIME</th>
+                        <th>SEATS</th>
+                        <th>STATUS</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${bookings.map(booking => {
+                        const status = getBookingStatus(booking);
+                        const bookingId = booking.bookingId;
+                        const bookingReference =
+                            booking.bookingRef || bookingId || "-";
+
+                        const movieTitle =
+                            booking.movieTitle || "Movie";
+
+                        const seats = getBookingSeats(booking);
+
+                        return `
+                            <tr>
+                                <td>
+                                    <b>${escapeBookingHtml(movieTitle)}</b>
+                                    <br>
+                                    ${escapeBookingHtml(bookingReference)}
+                                </td>
+
+                                <td>
+                                    ${formatBookingDate(booking.bookingTime)}
+                                </td>
+
+                                <td>
+                                    ${formatBookingDate(booking.showTime)}
+                                </td>
+
+                                <td>
+                                    ${escapeBookingHtml(seats)}
+                                </td>
+
+                                <td class="status">
+                                    ${escapeBookingHtml(status)}
+                                </td>
+
+                                <td>
+                                    <button
+                                        onclick="viewBooking('${encodeURIComponent(bookingId)}')">
+                                        View Details
+                                    </button>
+
+                                    ${status !== "CANCELLED" ? `
+                                        <button
+                                            class="danger"
+                                            onclick="cancelBooking('${encodeURIComponent(bookingId)}')">
+                                            Cancel Booking
+                                        </button>
+                                    ` : ""}
+                                </td>
+                            </tr>
+                        `;
+                    }).join("")}
+                </tbody>
+            </table>
+        `;
+
+    } catch (error) {
+        box.textContent = "Could not load bookings: " + error.message;
+    }
+}
+
+function viewBooking(id) {
+    const bookingId = decodeURIComponent(id);
+
+    window.location.href =
+        `booking-confirmation.html?bookingId=${encodeURIComponent(bookingId)}`;
+}
+
+async function cancelBooking(id) {
+    const bookingId = decodeURIComponent(id);
+
+    if (!confirm("Cancel this booking?")) {
+        return;
+    }
+
+    try {
+        await bookingApi(`/bookings/${encodeURIComponent(bookingId)}/cancel`, {
+            method: "PUT"
+        });
+
+        alert("Booking cancelled successfully.");
+        await loadBookings();
+
+    } catch (error) {
+        alert("Could not cancel booking: " + error.message);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadBookings);
+</script>
+
+<script src="notification.js"></script>
+
+</body>
+</html>
