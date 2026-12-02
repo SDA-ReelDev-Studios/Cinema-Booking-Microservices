@@ -1,80 +1,140 @@
-    package com.reeldev.booking_ticket.controller;
-    import java.util.List;
+ 
+package com.reeldev.booking_ticket.controller;
 
-    import org.springframework.web.bind.annotation.GetMapping;
-    import org.springframework.web.bind.annotation.PostMapping;
-    import org.springframework.web.bind.annotation.PutMapping;
-    import org.springframework.http.HttpStatus;
-    import org.springframework.http.ResponseEntity;
-    import org.springframework.web.bind.annotation.DeleteMapping;
-    import org.springframework.web.bind.annotation.ExceptionHandler;
-    import org.springframework.web.bind.annotation.PathVariable;
-    import org.springframework.web.bind.annotation.RequestBody;
-    import org.springframework.web.bind.annotation.RequestMapping;
-    import org.springframework.web.bind.annotation.RestController;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
-    import com.reeldev.booking_ticket.model.Booking;
-    import com.reeldev.booking_ticket.service.BookingService;
-    import com.reeldev.booking_ticket.model.BookingStatus;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
+import com.reeldev.booking_ticket.dto.BookingRequest;
+import com.reeldev.booking_ticket.dto.PaymentRequest;
+import com.reeldev.booking_ticket.model.Booking;
+import com.reeldev.booking_ticket.model.BookingStatus;
+import com.reeldev.booking_ticket.service.BookingService;
 
-    @RestController
-    @RequestMapping("/api/bookings")
-    public class BookingController {
-        private final BookingService bookingService;
+@RestController
+@RequestMapping("/api/bookings")
+public class BookingController {
 
-        public BookingController(BookingService bookingService){
-            this.bookingService = bookingService;
-        }
+    private final BookingService bookingService;
 
-        //Get All bookings
-        @GetMapping
-        public List<Booking> getAllBooking(){
-            return bookingService.getAllBookings();
-        }
-        
-        // Get a booking by ID
-        @GetMapping("/{bookingId}")
-        public Booking getBookingByID(@PathVariable Long bookingId){
-            return bookingService.getBookingById(bookingId);
-        }
+    public BookingController(BookingService bookingService) {
+        this.bookingService = bookingService;
+    }
 
-        //Create a booking
-        @PostMapping
-        public Booking createBooking(@RequestBody Booking booking){
-            return bookingService.createBooking(booking);
-        }
+    // Get all bookings
+    @GetMapping
+    public List<Booking> getAllBooking() {
+        return bookingService.getAllBookings();
+    }
 
-        //Update a booking
-        @PutMapping("/{bookingId}")
-        public Booking updatedBooking(@PathVariable Long bookingId, @RequestBody Booking booking){
+    // Get booking by ID
+    @GetMapping("/{bookingId}")
+    public Booking getBookingByID(@PathVariable Long bookingId) {
+        return bookingService.getBookingById(bookingId);
+    }
+
+  // Create a booking
+    @PostMapping
+    public Booking createBooking(@RequestBody BookingRequest request) {
+
+    Booking booking = new Booking();
+
+    booking.setUserId(request.getUserId());
+    booking.setMovieId(request.getMovieId());
+    booking.setMovieTitle(request.getMovieTitle());
+
+    Long showtimeId = request.getShowtimeId() == null
+        ? 1L
+        : request.getShowtimeId();
+
+booking.setShowtimeId(showtimeId);
+
+    booking.setShowTime(
+            LocalDateTime.parse(request.getShowTime())
+    );
+
+    List<String> seats = request.getSeatNumbers() == null
+            ? new ArrayList<>()
+            : new ArrayList<>(request.getSeatNumbers());
+
+    booking.setSeatNumbers(seats);
+
+    // Automatically calculate ticket price: RM15 per seat
+    BigDecimal pricePerSeat = new BigDecimal("15.00");
+
+    BigDecimal totalPrice = pricePerSeat.multiply(
+            BigDecimal.valueOf(seats.size())
+    );
+
+    booking.setTotalPrice(totalPrice);
+
+    booking.setBookingTime(LocalDateTime.now());
+    booking.setBookingStatus(BookingStatus.PENDING);
+
+    // Booking Reference is generated inside BookingService
+    return bookingService.createBooking(booking);
+}
+
+    // Update a booking
+    @PutMapping("/{bookingId}")
+    public Booking updatedBooking(
+            @PathVariable Long bookingId,
+            @RequestBody Booking booking) {
+
         return bookingService.updateBooking(bookingId, booking);
-        }
-        
-        //Delete a booking
-        @DeleteMapping("/{bookingId}")
-        public Booking deleteBooking(@PathVariable Long bookingId){
-            return bookingService.cancelBooking(bookingId); 
-        }
+    }
 
-        //Check booking status
-        @GetMapping("/{bookingId}/status")
-        public BookingStatus checkBookingStatus(@PathVariable Long bookingId){
-            return bookingService.checkBookingStatus(bookingId);
-        }
+    // Cancel a booking
+    @DeleteMapping("/{bookingId}")
+    public Booking deleteBooking(@PathVariable Long bookingId) {
+        return bookingService.cancelBooking(bookingId);
+    }
 
-        @PostMapping ("/{bookingId}/confirm")
-        public ResponseEntity<Booking> confirmBooking(@PathVariable Long bookingId) {
-            return ResponseEntity.ok(bookingService.confirmBooking(bookingId));
-        }
+    // Check booking status
+    @GetMapping("/{bookingId}/status")
+    public BookingStatus checkBookingStatus(
+            @PathVariable Long bookingId) {
 
-        @ExceptionHandler(IllegalStateException.class)
-        public ResponseEntity<String> handleIllegalStateException(
-             IllegalStateException exception) {
+        return bookingService.checkBookingStatus(bookingId);
+    }
+
+    // Pay for booking through Payment Service
+    @PostMapping("/{bookingId}/pay")
+    public ResponseEntity<Booking> payForBooking(
+            @PathVariable Long bookingId,
+            @RequestBody PaymentRequest request) {
+
+        Booking paidBooking = bookingService.payForBooking(
+                bookingId,
+                request.getPaymentType(),
+                request.getCustomerEmail(),
+                request.getCustomerPhone(),
+                request.getCardLast4()
+        );
+
+        return ResponseEntity.ok(paidBooking);
+    }
+
+    // Handle booking and payment errors
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<String> handleIllegalStateException(
+            IllegalStateException exception) {
 
         return ResponseEntity
-            .status(HttpStatus.CONFLICT)
-            .body(exception.getMessage());
-         }
-
+                .status(HttpStatus.CONFLICT)
+                .body(exception.getMessage());
     }
+}

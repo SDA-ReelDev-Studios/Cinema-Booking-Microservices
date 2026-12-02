@@ -1,0 +1,243 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Digital Ticket | Cinema Booking</title>
+
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="digital-ticket.css">
+</head>
+
+<body>
+<div class="ticket-page">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">▣</span>
+            <span>Cinema Booking</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="my-tickets.html" class="active">My Tickets</a>
+
+            <a href="#" class="notifications">
+                <span class="bell-icon">♧</span>
+                <span>Notifications</span>
+            </a>
+
+            <span class="nav-divider"></span>
+            <a href="#" class="profile-link">♙ &nbsp; Profile</a>
+        </div>
+    </nav>
+
+    <!-- Page heading -->
+    <header class="page-heading">
+        <div class="breadcrumb">
+            <a href="my-bookings.html">My Bookings</a>
+            <span>/</span>
+            <span>Digital Ticket</span>
+        </div>
+
+        <h1>Your Digital Ticket</h1>
+        <p>Everything you need for a smooth arrival at the cinema.</p>
+
+        <div class="progress">
+            <div class="progress-step completed">
+                <span>✓</span>
+                <small>Review</small>
+            </div>
+
+            <span class="progress-line"></span>
+
+            <div class="progress-step completed">
+                <span>✓</span>
+                <small>Confirmation</small>
+            </div>
+
+            <span class="progress-line"></span>
+
+            <div class="progress-step current">
+                <span>3</span>
+                <small>Ticket</small>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ticket content -->
+    <main class="main-content">
+
+        <a href="my-bookings.html" class="back-link">
+            ← Back to My Bookings
+        </a>
+
+        <section class="ticket-card">
+
+            <div class="ticket-top">
+                <div class="ticket-brand">
+                    <span class="ticket-icon">▣</span>
+                    <span class="text-wrapper-13">CINEMA BOOKING</span>
+                </div>
+
+                <span class="ticket-status">
+                    <span class="status-dot"></span>
+                    CONFIRMED
+                </span>
+            </div>
+
+            <div class="ticket-divider"></div>
+
+            <div class="ticket-body">
+
+                <div class="ticket-main">
+                    <div class="ticket-label">YOUR MOVIE</div>
+
+                    <h2 class="interstellar">Movie Title</h2>
+
+                    <p class="GSC-gurney-plaza">Cinema Name</p>
+
+                    <div class="ticket-details">
+
+                        <div class="detail-item">
+                            <span class="detail-label">SHOWTIME</span>
+                            <strong class="text-wrapper-16">-</strong>
+                        </div>
+
+                        <div class="detail-item seat-detail">
+                            <span class="detail-label">SEAT</span>
+                            <strong class="text-wrapper-18">-</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">BOOKING ID</span>
+                            <strong class="text-wrapper-20">-</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">TICKET ID</span>
+                            <strong class="text-wrapper-23">-</strong>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-label">ISSUED DATE</span>
+                            <strong class="issued-date">-</strong>
+                        </div>
+
+                    </div>
+                </div>
+
+                <aside class="ticket-code-section">
+                    <div class="code-heading">YOUR TICKET CODE</div>
+
+                    <div class="ticket-code text-wrapper-27">-</div>
+
+                    <p class="code-description">
+                        Keep this unique code ready when you arrive at the cinema.
+                    </p>
+
+                    <div class="admission-note">
+                        <span>✓</span>
+                        Valid for one admission
+                    </div>
+                </aside>
+
+            </div>
+
+            <div class="ticket-bottom">
+                <span> CINEMA BOOKING </span>
+                <span> DIGITAL ADMISSION TICKET </span>
+            </div>
+
+        </section>
+
+        <div class="ticket-reminder">
+            <div class="reminder-icon">!</div>
+            <div>
+                <strong>Keep your ticket safe</strong>
+                <p>
+                    Your unique ticket code is for one admission only.
+                    Please keep it private.
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="account-footer">
+        <div class="footer-brand">Cinema Booking</div>
+        <div>Booking &amp; Ticket Management</div>
+        <div class="footer-copyright">© 2026 Cinema Booking</div>
+    </footer>
+
+</div>
+
+<script src="api.js"></script>
+
+<script>
+(async () => {
+    const params = new URLSearchParams(location.search);
+    const id = params.get("ticketId");
+
+    if (!id) {
+        return;
+    }
+
+    try {
+        const ticket = await api(`/tickets/${id}`);
+        const booking = await api(`/bookings/${ticket.bookingId}`);
+
+        const setText = (selector, value) => {
+            const element = document.querySelector(selector);
+            if (element) {
+                element.textContent = value ?? "-";
+            }
+        };
+
+        setText(".interstellar", booking.movieTitle || "Movie");
+        setText(".GSC-gurney-plaza", booking.cinemaPlace || "Cinema");
+        setText(".text-wrapper-16", dateTime(booking.showTime));
+        setText(".text-wrapper-18", ticket.seatNumber);
+        setText(".text-wrapper-20", booking.bookingRef || booking.bookingId);
+        setText(".text-wrapper-23", `TKT-${ticket.ticketId}`);
+        setText(".text-wrapper-27", ticket.ticketCode);
+
+        setText(
+            ".text-wrapper-13",
+            `CINEMA BOOKING · ${(ticket.ticketStatus || "ACTIVE").toUpperCase()}`
+        );
+
+        setText(
+            ".issued-date",
+            ticket.issuedAt ? dateTime(ticket.issuedAt) : "-"
+        );
+
+        const status = document.querySelector(".ticket-status");
+
+        if (status) {
+            const ticketStatus = (ticket.ticketStatus || "ACTIVE").toUpperCase();
+            status.innerHTML = `<span class="status-dot"></span>${ticketStatus}`;
+            status.classList.toggle("cancelled", ticketStatus === "CANCELLED");
+        }
+
+    } catch (error) {
+        console.error("Unable to load ticket:", error);
+
+        const card = document.querySelector(".ticket-card");
+        if (card) {
+            const message = document.createElement("p");
+            message.className = "ticket-error";
+            message.textContent = "Unable to load ticket details. Please try again.";
+            card.appendChild(message);
+        }
+    }
+})();
+</script>
+
+<script src="notification.js"></script>
+
+</body>
+</html>

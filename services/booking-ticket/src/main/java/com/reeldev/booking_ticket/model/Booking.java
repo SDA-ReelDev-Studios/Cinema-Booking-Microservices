@@ -1,44 +1,71 @@
 package com.reeldev.booking_ticket.model;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.persistence.FetchType;
+
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Table;
 
 
 @Entity
 @Table(name = "bookings")
 public class Booking {
-
- 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
+  	@Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long bookingId;
-    private String bookingTime;
-    private Long userId;
+	private String bookingReferences;
+	private Long userId;
     private Long movieId;
-    private String movieTitle;
-    private Long seatId;
-    private String seatNumber;
+	private Long showtimeId;
+	private String movieTitle;
+	private String cinemaPlace;
+	private LocalDateTime showTime;
+	@ElementCollection(fetch = FetchType.EAGER)
+	@CollectionTable(
+    name = "booking_seats",
+    joinColumns = @JoinColumn(name = "booking_id")
+	)
+	@Column(nullable = false, name = "seat_number")
+	private List<String> seatNumbers = new ArrayList<>();
+	@Column(nullable = false, precision = 10, scale = 2) //total allow 10 digits, decimal max 2 digits
+	private BigDecimal totalPrice;
+	private LocalDateTime bookingTime;
+    private LocalDateTime paymentStartedAt;
 	@Enumerated(EnumType.STRING)
-	private BookingStatus bookingStatus;
+	private BookingStatus bookingStatus = BookingStatus.PENDING;
+	
 
-    	public Booking() {
-	    	this.bookingStatus = BookingStatus.PENDING;
-	    }
+	public Booking() {
+    }
 
-	    public Booking(String bookingTime, Long userId, Long movieId, 
-			           String movieTitle, Long seatId, String seatNumber) {
-	        this.bookingTime = bookingTime;
-	        this.userId = userId;
-	        this.movieId = movieId;
-	        this.movieTitle = movieTitle;
-	        this.seatId = seatId;
-	        this.seatNumber = seatNumber;
-			this.bookingStatus = BookingStatus.PENDING;
-	    }
+	public Booking(String bookingReferences, Long userId, Long movieId, 
+			           String movieTitle, String cinemaPlace, 
+					   LocalDateTime showTime, List<String> seatNumbers,
+					   BigDecimal totalPrice) {
+    			this.bookingReferences = bookingReferences;
+    			this.userId = userId;
+   			 	this.movieId = movieId;
+    			this.movieTitle = movieTitle;
+    			this.cinemaPlace = cinemaPlace;
+   				this.showTime = showTime;
+   				this.seatNumbers = new ArrayList<>(seatNumbers);
+    			this.totalPrice = totalPrice;
+   				this.bookingTime = LocalDateTime.now();
+    			this.paymentStartedAt = null;
+				this.bookingStatus = BookingStatus.PENDING;
+	}
 
 	    public Long getBookingId(){
 	        return bookingId;
@@ -47,26 +74,34 @@ public class Booking {
 	        this.bookingId = bookingId;
 	    }
 
-	    public String getBookingTime(){
-	        return bookingTime;
+	    public String getBookingReferences(){
+	        return bookingReferences;
 	    }
-	    public void setBookingTime(String bookingTime){
-	        this.bookingTime = bookingTime;
+	    public void setBookingReferences(String bookingReferences) {
+	        this.bookingReferences = bookingReferences;
 	    }
-	    
-	    public Long getUserId(){
+
+		public Long getUserId(){
 	        return userId;
 	    }
 	    public void setUserId(Long userId) {
 	        this.userId = userId;
 	    }
-	    
-	    public Long getMovieId(){
+
+		public Long getMovieId(){
 	        return movieId;
 	    }
 	    public void setMovieId(Long movieId) {
 	        this.movieId = movieId;
 	    }
+
+		public Long getShowtimeId() {
+    		return showtimeId;
+	}
+
+		public void setShowtimeId(Long showtimeId) {
+    		this.showtimeId = showtimeId;
+		}
 	    
 	    public String getMovieTitle(){
 	        return movieTitle;
@@ -74,20 +109,48 @@ public class Booking {
 	    public void setMovieTitle(String movieTitle){
 	        this.movieTitle = movieTitle;
 	    }
+
+		public String getCinemaPlace(){
+	        return cinemaPlace;
+	    }
+	    public void setCinemaPlace(String cinemaPlace){
+	        this.cinemaPlace = cinemaPlace;
+	    }
+
+		public LocalDateTime getShowTime(){
+	        return showTime;
+	    }
+	    public void setShowTime(LocalDateTime showTime){
+	        this.showTime = showTime;
+	    }
 	    
-	    public Long getSeatId(){
-	        return seatId;
-	    }
-	    public void setSeatId(Long seatId) {
-	        this.seatId = seatId;
-	    }
-	    
-	    public String getSeatNumber(){
-	        return seatNumber;
-	    }
-	    public void setSeatNumber(String seatNumber){
-	        this.seatNumber = seatNumber;
-	    }
+	    public List<String> getSeatNumbers(){
+			return seatNumbers;
+		}
+		public void setSeatNumbers(List<String> seatNumbers){
+			this.seatNumbers = seatNumbers;
+		}
+
+		public BigDecimal getTotalPrice(){
+			return totalPrice;
+		}
+		public void setTotalPrice(BigDecimal totalPrice){
+			this.totalPrice = totalPrice;
+		}
+
+	   public LocalDateTime getBookingTime() {
+        return bookingTime;
+    	}
+    	public void setBookingTime(LocalDateTime bookingTime) {
+        this.bookingTime = bookingTime;
+    	}
+
+	    public LocalDateTime getPaymentStartedAt() {
+        return paymentStartedAt;
+    	}
+    	public void setPaymentStartedAt(LocalDateTime paymentStartedAt) {
+        this.paymentStartedAt = paymentStartedAt;
+    	}
 	    
 	    public BookingStatus getBookingStatus() {
 	    	return bookingStatus;

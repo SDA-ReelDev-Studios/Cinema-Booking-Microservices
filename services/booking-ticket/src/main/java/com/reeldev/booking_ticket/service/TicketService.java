@@ -18,6 +18,9 @@ public class TicketService {
     public List<Ticket> getAllTickets(){
         return ticketRepository.findAll();
     }
+   public List<Ticket> getTicketsByBookingId(Long bookingId) {
+    return ticketRepository.findAllByBookingId(bookingId);
+}
     
     //Generate a ticket
     public Ticket generateTicket(Ticket ticket){
