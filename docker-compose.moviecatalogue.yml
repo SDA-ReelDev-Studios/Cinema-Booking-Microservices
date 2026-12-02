@@ -1,0 +1,30 @@
+services:
+    mysql:
+        image: mysql:8.0
+        container_name: cinema-mysql
+        environment:
+            MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+            MYSQL_DATABASE: ${MYSQL_DATABASE}
+        volumes:
+            - mysql-data:/var/lib/mysql
+        healthcheck:
+            test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD || exit 1"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 10s
+
+    movie-catalogue:
+        build:
+            context: ./services/movie-catalog
+        container_name: cinema-movie-catalogue
+        ports:
+            - "8083:8082"
+        environment:
+            MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+        depends_on:
+            mysql:
+                condition: service_healthy
+
+volumes:
+    mysql-data:
