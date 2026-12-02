@@ -2,11 +2,9 @@
 (function () {
   const { $, param, money } = App;
   const cfg = APP_CONFIG;
-// If URL x contain a `bookingRef`, 
-// automatically generate a random one to avoid 
-// repeated 409 errors during testing.  
-  const bookingRef = param('bookingRef') || ('BKG-TEST-' + Date.now().toString().slice(-6));
-  const demo = false; // disable demo mode, use real api
+
+const bookingRef = param('bookingRef');  
+const demo = false; // disable demo mode, use real api
 
   let booking = null;
   let expired = false;
@@ -131,7 +129,7 @@
         showError('Payment could not be processed.', d.message || 'The payment service returned an error. Try again while your seats are held.');
       }
     } catch (err) {
-      showError('The payment service could not be reached.', 'Check your connection and try again. Confirm that the API Gateway is running at ' + cfg.gatewayUrl + '.');
+      showError('The payment service could not be reached.', 'Check your connection and try again. Confirm that the Payment service (port 8086) is running.');
     }
     setBusy(false);
   });
@@ -149,29 +147,31 @@
     
     // If the URL does not contain a bookingRef, block it 
     if (!bookingRef) {
-      $('movieTitle').textContent = 'Booking not available';
-      $('payBtn').disabled = true;
-      App.message($('pageNotice'), 'No booking reference found.', 'Please go back to seat selection and start a new booking.', true);
-      return;
+        $('movieTitle').textContent = 'No booking found';
+        $('payBtn').disabled = true;
+        App.message($('pageNotice'), 'Missing booking reference.', 'Please select seats first.', true);
+        return;
     }
 
     try {
-      // retrive booking data from Booking service (8085)
-      const r = await App.gateway(cfg.api.booking(bookingRef));
-      if (!r.ok || !r.data) {
-        throw new Error('Status: ' + r.status);
+      // Booking service first; if it has no record, use the seats saved by seat-selection.html
+      const found = await App.bookingSource.load(bookingRef);
+      if (!found) {
+        throw new Error('No booking details found for ' + bookingRef);
       }
-      raw = r.data; 
-      
-      // demo mode: if the booking is not found, generate a fake one for testing
+      raw = found.raw;
+
       const note = $('demoNote');
-      if (note) note.hidden = true;
+      if (note) {
+        note.hidden = found.source !== 'seat-selection';
+        note.textContent = 'These details come from the seats you just locked. The Booking service has no record of this reference yet.';
+      }
 
     } catch (err) {
       console.error(err);
       $('movieTitle').textContent = 'Booking not available';
       $('payBtn').disabled = true;
-      App.message($('pageNotice'), 'The booking could not be loaded.', 'Check the booking reference or ensure the Booking service is running.', true);
+      App.message($('pageNotice'), 'The booking could not be loaded.', 'Open this page from the seat selection page, or check that the Booking service (8085) is running.', true);
       return;
     }
 
