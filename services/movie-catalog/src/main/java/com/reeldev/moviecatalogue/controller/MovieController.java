@@ -21,7 +21,7 @@ import com.reeldev.moviecatalogue.service.MovieService;
 
 @RestController
 @RequestMapping("/api/movies")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = {"http://localhost:5500", "http://127.0.0.1:5500"})
 public class MovieController {
 
     private final MovieService movieService;
