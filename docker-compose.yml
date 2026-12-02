@@ -111,13 +111,15 @@ services:
             context: ./services/movie-catalog
         container_name: cinema-movie-catalogue
         ports:
-            - "8083:8082"
+            - "8082:8082"
         environment:
-            MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+            - SPRING_DATASOURCE_URL=jdbc:mysql://cinema-mysql:3306/movie_catalogue_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+            - SPRING_DATASOURCE_USERNAME=root
+            - SPRING_DATASOURCE_PASSWORD=${MYSQL_ROOT_PASSWORD}
+            - SPRING_KAFKA_BOOTSTRAP_SERVERS=cinema-kafka:9092
         depends_on:
             mysql:
                 condition: service_healthy
-
 volumes:
     kafka-data:
     mysql-data:
