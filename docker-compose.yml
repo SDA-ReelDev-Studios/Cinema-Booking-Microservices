@@ -1,3 +1,4 @@
+
 services:
     kafka:
         image: apache/kafka:latest
@@ -11,7 +12,6 @@ services:
             KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://cinema-kafka:9092
             KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
             KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT, CONTROLLER:PLAINTEXT
-
             KAFKA_CONTROLLER_QUORUM_VOTERS: 1@cinema-kafka:9093
             KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
             KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
@@ -19,6 +19,7 @@ services:
             CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
         volumes:
             - kafka-data:/var/lib/kafka/data
+
     kafka-ui:
         image: provectuslabs/kafka-ui:latest
         container_name: cinema-kafka-ui
@@ -29,6 +30,7 @@ services:
             KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: cinema-kafka:9092
         depends_on:
             - kafka
+
     mysql:
         image: mysql:8.0
         container_name: cinema-mysql
@@ -47,26 +49,25 @@ services:
             start_period: 10s
 
     payment-service:
-            build:
-                context: ./services/payment
-            container_name: payment-service
-            ports:
-                - "8086:8086"
-            environment:
-                #spring boot settings, connect to MySQL in docker and Kafka
-                - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
-                - SPRING_DATASOURCE_URL=jdbc:mysql://cinema-mysql:3306/payment_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
-                - SPRING_DATASOURCE_USERNAME=root
-                - SPRING_DATASOURCE_PASSWORD=${MYSQL_ROOT_PASSWORD}
-                - SPRING_KAFKA_BOOTSTRAP_SERVERS=cinema-kafka:9092
-            depends_on:
-                mysql:
-                    condition: service_healthy
-                kafka: 
-                    condition: service_started
-        
-    
-    # === seat-inventory service === #
+        build:
+            context: ./services/payment
+        container_name: payment-service
+        ports:
+            - "8086:8086"
+        environment:
+            # Spring Boot settings, connect to MySQL in Docker and Kafka
+            - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+            - SPRING_DATASOURCE_URL=jdbc:mysql://cinema-mysql:3306/payment_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+            - SPRING_DATASOURCE_USERNAME=root
+            - SPRING_DATASOURCE_PASSWORD=${MYSQL_ROOT_PASSWORD}
+            - SPRING_KAFKA_BOOTSTRAP_SERVERS=cinema-kafka:9092
+        depends_on:
+            mysql:
+                condition: service_healthy
+            kafka:
+                condition: service_started
+
+    # === Seat Inventory Service === #
     seat-inventory-service:
         build:
             context: ./services/seat-inventory
@@ -74,7 +75,7 @@ services:
         ports:
             - "8084:8084"
         environment:
-            #spring boot settings, connect to MySQL in docker and Kafka
+            # Spring Boot settings, connect to MySQL in Docker and Kafka
             - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
             - SPRING_DATASOURCE_URL=jdbc:mysql://cinema-mysql:3306/seat_inventory_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
             - SPRING_DATASOURCE_USERNAME=root
@@ -83,9 +84,9 @@ services:
         depends_on:
             mysql:
                 condition: service_healthy
-            kafka: 
+            kafka:
                 condition: service_started
-    
+
     # === Showtime Management Service === #
     showtime-service:
         build:
@@ -97,10 +98,26 @@ services:
             - SPRING_DATASOURCE_URL=jdbc:mysql://cinema-mysql:3306/showtime_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
             - SPRING_DATASOURCE_USERNAME=root
             - SPRING_DATASOURCE_PASSWORD=${MYSQL_ROOT_PASSWORD}
-            - MOVIE_CATALOG_BASE_URL=http://host.docker.internal:8082
+            - MOVIE_CATALOG_BASE_URL=http://movie-catalogue:8082
         depends_on:
             mysql:
                 condition: service_healthy
+            movie-catalogue:
+                condition: service_started
+
+    # === Movie Catalogue Service === #
+    movie-catalogue:
+        build:
+            context: ./services/movie-catalog
+        container_name: cinema-movie-catalogue
+        ports:
+            - "8083:8082"
+        environment:
+            MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+        depends_on:
+            mysql:
+                condition: service_healthy
+
 volumes:
     kafka-data:
     mysql-data:
