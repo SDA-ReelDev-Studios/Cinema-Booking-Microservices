@@ -621,6 +621,27 @@
 
                 ticketPrice = Number(showtime.ticketPrice) || 18.00;
                 document.getElementById("movieTitle").textContent = `Movie #${showtime.movieId}`;
+
+                // Fetch actual movie title & metadata from Movie Catalogue Service (Port 8082)
+                if (showtime.movieId) {
+                    try {
+                        const movieRes = await fetch(`${MOVIE_API_BASE}/${showtime.movieId}`);
+                        if (movieRes.ok) {
+                            const movie = await movieRes.json();
+                            if (movie && movie.title) {
+                                const meta = [movie.ageRating, movie.genre, movie.duration ? `${movie.duration} mins` : null]
+                                    .filter(Boolean)
+                                    .join(" · ");
+                                document.getElementById("movieTitle").textContent = meta
+                                    ? `${movie.title} (${meta})`
+                                    : movie.title;
+                            }
+                        }
+                    } catch (e) {
+                        console.warn("Movie Catalogue fetch fallback:", e);
+                    }
+                }
+
                 document.getElementById("hallInfo").textContent = `📍 ReelDev Cinema · Hall ${showtime.hallId}`;
 
                 const start = new Date(showtime.startTime);
