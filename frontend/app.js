@@ -7,6 +7,7 @@ const tabRegister = document.getElementById('tab-register');
 const message = document.getElementById('message');
 
 const TOKEN_KEY = 'movie_token';
+const USER_KEY = 'movie_user'; // {id, fullName, email, role}, read by the booking and notification pages
 const API_BASE_URL = 'http://localhost:8087'; 
 const REDIRECT_URL = 'movieCatalogue.html'; 
 
@@ -92,6 +93,7 @@ loginForm.addEventListener('submit', async (e) => {
       body: JSON.stringify({ email, password }),
     });
     localStorage.setItem(TOKEN_KEY, data.token);
+    localStorage.setItem(USER_KEY, JSON.stringify(data.user));
     loginForm.reset();
     showAccount(data.user);
     
@@ -109,6 +111,7 @@ loginForm.addEventListener('submit', async (e) => {
 
 document.getElementById('logout').addEventListener('click', () => {
   localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
   showAuth();
 });
 
@@ -118,6 +121,7 @@ document.getElementById('logout').addEventListener('click', () => {
   if (!token) return;
   try {
     const user = await api(`${API_BASE_URL}/api/me`, { headers: { Authorization: `Bearer ${token}` } });
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
     showAccount(user);
     
     // after successful login, redirect to the movie catalogue page after 2 seconds
@@ -127,5 +131,6 @@ document.getElementById('logout').addEventListener('click', () => {
 
   } catch {
     localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
   }
 })();

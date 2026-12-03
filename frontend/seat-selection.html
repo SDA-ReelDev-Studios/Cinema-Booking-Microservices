@@ -576,6 +576,15 @@
         const SHOWTIME_API_BASE = "http://localhost:8081/api/showtimes";
         const MAX_SEATS = 8;
 
+        function getCurrentUserId() {
+            try {
+                const user = JSON.parse(localStorage.getItem("movie_user"));
+                return user && user.id ? Number(user.id) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
         const urlParams = new URLSearchParams(window.location.search);
         let currentShowtimeId = Number(urlParams.get("showtimeId")) || 1;
         let ticketPrice = 18.00;
@@ -792,6 +801,12 @@
                 return;
             }
 
+            const currentUserId = getCurrentUserId();
+            if (!currentUserId) {
+                message.textContent = "Please sign in first, then try again.";
+                return;
+            }
+
             const bookingRef = generateBookingRef();
             continueButton.disabled = true;
             continueButton.textContent = "Locking seats...";
@@ -802,7 +817,7 @@
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         showtimeId: currentShowtimeId,
-                        userId: 1,
+                        userId: currentUserId,
                         bookingRef: bookingRef,
                         seatNumbers: selectedSeats
                     })
