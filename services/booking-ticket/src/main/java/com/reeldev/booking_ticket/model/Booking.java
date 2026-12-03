@@ -59,6 +59,10 @@ public class Booking {
     @Enumerated(EnumType.STRING)
     private BookingStatus bookingStatus = BookingStatus.PENDING;
 
+    // true when the seats were locked by the seat-selection page and the payment is made on the
+    // checkout page: such a booking is confirmed by the payment-succeeded event.
+    private Boolean confirmOnPayment = false;
+
     // Default constructor
     public Booking() {
         this.seatNumbers = new ArrayList<>();
@@ -189,6 +193,14 @@ public class Booking {
 
     public void setPaymentStartedAt(LocalDateTime paymentStartedAt) {
         this.paymentStartedAt = paymentStartedAt;
+    }
+
+    public Boolean getConfirmOnPayment() {
+        return confirmOnPayment;
+    }
+
+    public void setConfirmOnPayment(Boolean confirmOnPayment) {
+        this.confirmOnPayment = confirmOnPayment;
     }
 
     public BookingStatus getBookingStatus() {

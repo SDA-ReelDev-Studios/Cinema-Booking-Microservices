@@ -4,6 +4,7 @@ package com.reeldev.booking_ticket.service;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -12,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.reeldev.booking_ticket.client.PaymentClient;
 import com.reeldev.booking_ticket.client.SeatInventoryClient;
+import com.reeldev.booking_ticket.dto.BookingRegisterRequest;
 import com.reeldev.booking_ticket.event.BookingEventProducer;
 import com.reeldev.booking_ticket.model.Booking;
 import com.reeldev.booking_ticket.model.BookingStatus;
@@ -160,6 +162,87 @@ public class BookingService {
     return bookingRepository.findByBookingReferences(bookingReference)
             .orElseThrow(() -> new IllegalArgumentException("Booking not found: " + bookingReference));
 }
+    // Record a booking whose seats were already locked by the seat-selection page.
+    // Seats are NOT locked again here. The booking is confirmed when payment-succeeded arrives.
+    @Transactional
+    public Booking registerSeatLockBooking(BookingRegisterRequest request) {
+
+        if (request == null
+                || request.bookingRef() == null || request.bookingRef().isBlank()) {
+            throw new IllegalArgumentException("Booking reference is required");
+        }
+
+        if (request.userId() == null) {
+            throw new IllegalArgumentException("User ID is required");
+        }
+
+        if (request.movieId() == null) {
+            throw new IllegalArgumentException("Movie ID is required");
+        }
+
+        if (request.showTime() == null || request.showTime().isBlank()) {
+            throw new IllegalArgumentException("Show time is required");
+        }
+
+        if (request.seatNumbers() == null || request.seatNumbers().isEmpty()) {
+            throw new IllegalArgumentException("At least one seat is required");
+        }
+
+        if (request.totalPrice() == null
+                || request.totalPrice().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException(
+                    "Booking total price must be greater than zero");
+        }
+
+        // Calling register twice with the same reference returns the same booking
+        Optional<Booking> existing =
+                bookingRepository.findByBookingReferences(request.bookingRef());
+
+        if (existing.isPresent()) {
+            return existing.get();
+        }
+
+        Booking booking = new Booking();
+        booking.setBookingReferences(request.bookingRef());
+        booking.setUserId(request.userId());
+        booking.setMovieId(request.movieId());
+        booking.setMovieTitle(request.movieTitle());
+        booking.setShowtimeId(request.showtimeId() == null ? 1L : request.showtimeId());
+        booking.setCinemaPlace(request.cinemaPlace());
+        booking.setShowTime(LocalDateTime.parse(request.showTime()));
+        booking.setSeatNumbers(request.seatNumbers());
+        booking.setTotalPrice(request.totalPrice());
+        booking.setBookingTime(LocalDateTime.now());
+        booking.setBookingStatus(BookingStatus.PENDING);
+        booking.setConfirmOnPayment(true);
+
+        return bookingRepository.save(booking);
+    }
+
+    // Called when payment-succeeded arrives: confirm the booking and create its tickets.
+    // Bookings paid through POST /{id}/pay confirm themselves, so they are left alone.
+    @Transactional
+    public void confirmPaidBooking(String bookingReference) {
+
+        Optional<Booking> found =
+                bookingRepository.findByBookingReferences(bookingReference);
+
+        if (found.isEmpty()) {
+            System.out.println("No booking found for " + bookingReference
+                    + ". Nothing to confirm.");
+            return;
+        }
+
+        Booking booking = found.get();
+
+        if (!Boolean.TRUE.equals(booking.getConfirmOnPayment())
+                || booking.getBookingStatus() != BookingStatus.PENDING) {
+            return;
+        }
+
+        confirmBooking(booking.getBookingId());
+    }
+
     // Update a booking
     @Transactional
     public Booking updateBooking(
