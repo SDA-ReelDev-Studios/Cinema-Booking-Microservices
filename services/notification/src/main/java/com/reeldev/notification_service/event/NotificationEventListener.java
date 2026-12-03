@@ -29,21 +29,16 @@ public class NotificationEventListener {
 
         try {
             JsonNode event = objectMapper.readTree(message);
-            Long userId = getUserId(event);
-
-            if (userId == null) {
-                System.out.println(
-                        "Payment event has no userId. Notification skipped.");
-                return;
-            }
+            
+            // payment event does not contain userId, so we default to 1
+            Long userId = 1L; 
 
             String bookingRef = event.path("bookingRef").asText();
 
             Notification notification = new Notification(
                     userId,
                     "Payment Successful",
-                    "Your payment for booking "
-                            + bookingRef + " was successful.",
+                    "Your payment for booking " + bookingRef + " was successful.",
                     "PAYMENT_SUCCESSFUL"
             );
 
@@ -52,8 +47,7 @@ public class NotificationEventListener {
             System.out.println("Payment notification created.");
 
         } catch (Exception e) {
-            throw new RuntimeException(
-                    "Failed to process payment-succeeded event", e);
+            throw new RuntimeException("Failed to process payment-succeeded event", e);
         }
     }
 

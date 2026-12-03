@@ -162,6 +162,23 @@ services:
                 condition: service_started
             seat-inventory-service:
                 condition: service_started
+        # === Notification Service === #
+    notification-service:
+        build:
+            context: ./services/notification
+        container_name: notification-service
+        ports:
+            - "8083:8083"
+        environment:
+            - SPRING_DATASOURCE_URL=jdbc:mysql://cinema-mysql:3306/notification_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+            - SPRING_DATASOURCE_USERNAME=root
+            - SPRING_DATASOURCE_PASSWORD=${MYSQL_ROOT_PASSWORD}
+            - SPRING_KAFKA_BOOTSTRAP_SERVERS=cinema-kafka:9092
+        depends_on:
+            mysql:
+                condition: service_healthy
+            kafka:
+                condition: service_started
 volumes:
     kafka-data:
     mysql-data:
