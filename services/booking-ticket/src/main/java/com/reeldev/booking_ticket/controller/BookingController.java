@@ -1,4 +1,4 @@
- 
+
 package com.reeldev.booking_ticket.controller;
 
 import java.math.BigDecimal;
@@ -36,68 +36,97 @@ public class BookingController {
 
     // Get all bookings
     @GetMapping
-    public List<Booking> getAllBooking() {
+    public List<Booking> getAllBookings() {
         return bookingService.getAllBookings();
     }
 
     // Get booking by ID
     @GetMapping("/{bookingId}")
-    public Booking getBookingByID(@PathVariable Long bookingId) {
+    public Booking getBookingById(@PathVariable Long bookingId) {
         return bookingService.getBookingById(bookingId);
     }
 
-  // Create a booking
+    // Create a booking
     @PostMapping
     public Booking createBooking(@RequestBody BookingRequest request) {
 
-    Booking booking = new Booking();
+        if (request == null) {
+            throw new IllegalArgumentException(
+                    "Booking request cannot be empty");
+        }
 
-    booking.setUserId(request.getUserId());
-    booking.setMovieId(request.getMovieId());
-    booking.setMovieTitle(request.getMovieTitle());
+        if (request.getUserId() == null) {
+            throw new IllegalArgumentException(
+                    "User ID is required");
+        }
 
-    Long showtimeId = request.getShowtimeId() == null
-        ? 1L
-        : request.getShowtimeId();
+        if (request.getMovieId() == null) {
+            throw new IllegalArgumentException(
+                    "Movie ID is required");
+        }
 
-booking.setShowtimeId(showtimeId);
+        if (request.getShowTime() == null
+                || request.getShowTime().isBlank()) {
+            throw new IllegalArgumentException(
+                    "Show time is required");
+        }
 
-    booking.setShowTime(
-            LocalDateTime.parse(request.getShowTime())
-    );
+        if (request.getSeatNumbers() == null
+                || request.getSeatNumbers().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "At least one seat is required");
+        }
 
-    List<String> seats = request.getSeatNumbers() == null
-            ? new ArrayList<>()
-            : new ArrayList<>(request.getSeatNumbers());
+        Booking booking = new Booking();
 
-    booking.setSeatNumbers(seats);
+        booking.setUserId(request.getUserId());
+        booking.setMovieId(request.getMovieId());
+        booking.setMovieTitle(request.getMovieTitle());
 
-    // Automatically calculate ticket price: RM15 per seat
-    BigDecimal pricePerSeat = new BigDecimal("15.00");
+        Long showtimeId = request.getShowtimeId() == null
+                ? 1L
+                : request.getShowtimeId();
 
-    BigDecimal totalPrice = pricePerSeat.multiply(
-            BigDecimal.valueOf(seats.size())
-    );
+        booking.setShowtimeId(showtimeId);
 
-    booking.setTotalPrice(totalPrice);
+        booking.setShowTime(
+                LocalDateTime.parse(request.getShowTime()));
 
-    booking.setBookingTime(LocalDateTime.now());
-    booking.setBookingStatus(BookingStatus.PENDING);
+        List<String> seats = new ArrayList<>(
+                request.getSeatNumbers());
 
-    // Booking Reference is generated inside BookingService
-    return bookingService.createBooking(booking);
-}
+        booking.setSeatNumbers(seats);
+
+        // RM15 per seat
+        BigDecimal pricePerSeat = new BigDecimal("15.00");
+
+        BigDecimal totalPrice = pricePerSeat.multiply(
+                BigDecimal.valueOf(seats.size()));
+
+        booking.setTotalPrice(totalPrice);
+        booking.setBookingTime(LocalDateTime.now());
+        booking.setBookingStatus(BookingStatus.PENDING);
+
+        return bookingService.createBooking(booking);
+    }
 
     // Update a booking
     @PutMapping("/{bookingId}")
-    public Booking updatedBooking(
+    public Booking updateBooking(
             @PathVariable Long bookingId,
             @RequestBody Booking booking) {
 
         return bookingService.updateBooking(bookingId, booking);
     }
 
-    // Cancel a booking
+    // Cancel booking using PUT
+    // Used by the My Bookings frontend
+    @PutMapping("/{bookingId}/cancel")
+    public Booking cancelBooking(@PathVariable Long bookingId) {
+        return bookingService.cancelBooking(bookingId);
+    }
+
+    // Keep DELETE endpoint for compatibility
     @DeleteMapping("/{bookingId}")
     public Booking deleteBooking(@PathVariable Long bookingId) {
         return bookingService.cancelBooking(bookingId);
@@ -117,24 +146,38 @@ booking.setShowtimeId(showtimeId);
             @PathVariable Long bookingId,
             @RequestBody PaymentRequest request) {
 
+        if (request == null) {
+            throw new IllegalArgumentException(
+                    "Payment request cannot be empty");
+        }
+
         Booking paidBooking = bookingService.payForBooking(
                 bookingId,
                 request.getPaymentType(),
                 request.getCustomerEmail(),
                 request.getCustomerPhone(),
-                request.getCardLast4()
-        );
+                request.getCardLast4());
 
         return ResponseEntity.ok(paidBooking);
     }
 
-    // Handle booking and payment errors
+    // Handle booking and payment conflicts
     @ExceptionHandler(IllegalStateException.class)
     public ResponseEntity<String> handleIllegalStateException(
             IllegalStateException exception) {
 
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
+                .body(exception.getMessage());
+    }
+
+    // Handle invalid booking requests
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleIllegalArgumentException(
+            IllegalArgumentException exception) {
+
+        return ResponseEntity
+                .badRequest()
                 .body(exception.getMessage());
     }
 }

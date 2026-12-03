@@ -1070,3 +1070,76 @@
     line-height: 1;
     color: #adadad;
 }
+
+
+/* =========================================
+   FIX: MY TICKETS FILTER ROW
+========================================= */
+
+.element-my-tickets .main-workspace {
+    position: relative !important;
+}
+
+.element-my-tickets .all-tickets-filter,
+.element-my-tickets .active-filter,
+.element-my-tickets .used-filter,
+.element-my-tickets .cancelled-filter {
+    position: absolute !important;
+    top: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 40px !important;
+    box-sizing: border-box !important;
+    border-radius: 8px !important;
+}
+
+.element-my-tickets .all-tickets-filter {
+    left: 64px !important;
+    width: 142px !important;
+}
+
+.element-my-tickets .active-filter {
+    left: 222px !important;
+    width: 117px !important;
+}
+
+.element-my-tickets .used-filter {
+    left: 355px !important;
+    width: 108px !important;
+}
+
+.element-my-tickets .cancelled-filter {
+    left: 479px !important;
+    width: 144px !important;
+}
+
+.element-my-tickets .all-tickets,
+.element-my-tickets .active,
+.element-my-tickets .used,
+.element-my-tickets .cancelled {
+    margin: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    text-align: center !important;
+}
+
+.element-my-tickets .search-ticket-code {
+    position: absolute !important;
+    top: 0 !important;
+    left: 1014px !important;
+    width: 362px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+}
+
+.element-my-tickets .search-tickets {
+    margin-top: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+.element-my-tickets .text-wrapper-9 {
+    margin-top: 0 !important;
+}

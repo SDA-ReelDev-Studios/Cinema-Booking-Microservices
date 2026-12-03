@@ -1,8 +1,11 @@
-﻿<!DOCTYPE html>
-<html>
+﻿
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cinema Booking</title>
 
     <link rel="stylesheet" href="./globals.css">
     <link rel="stylesheet" href="./style.css">
@@ -11,47 +14,57 @@
 <body>
 <div class="element-booking">
 
+    <!-- NAVIGATION BAR -->
     <div class="navbar">
 
         <div class="cinema-booking">
             <div class="group">
-                <img class="vector" src="img/Group-1.svg" />
-                <img class="img" src="img/vector-4.svg" />
+                <img class="vector" src="img/Group-1.svg" alt="Cinema logo">
+                <img class="img" src="img/vector-4.svg" alt="">
             </div>
         </div>
 
-        <!-- Cinema logo title -->
         <div class="text-wrapper">Cinema Booking</div>
 
-        <!-- My Bookings -->
         <a href="my-bookings.html" class="div">
             My Bookings
         </a>
 
-        <!-- Active Navigation -->
         <div class="active-navigation"></div>
 
-        <!-- My Tickets -->
         <a href="my-tickets.html" class="text-wrapper-2">
             My Tickets
         </a>
 
-        <!-- Notifications -->
-        <div class="notifications">
+        <!-- Notifications icon -->
+        <div class="notifications"
+             id="notificationsLink"
+             role="link"
+             tabindex="0"
+             aria-label="Open Notifications">
             <div class="vector-wrapper">
                 <span class="vector-2">♧</span>
             </div>
         </div>
 
-        <div class="text-wrapper-3">Notifications</div>
+        <!-- Notifications text -->
+        <div class="text-wrapper-3"
+             id="notificationsText"
+             role="link"
+             tabindex="0">
+            Notifications
+        </div>
 
-        <div class="element-unread">
+        <!-- Unread badge -->
+        <div class="element-unread"
+             id="notificationsBadge"
+             role="link"
+             tabindex="0">
             <div class="text-wrapper-4">2</div>
         </div>
 
         <div class="account-separator"></div>
 
-        <!-- Profile -->
         <div class="profile">
             <div class="group-2">
                 <span class="vector-3">♙</span>
@@ -60,7 +73,6 @@
 
         <div class="text-wrapper-5">Profile</div>
 
-        <!-- Profile options -->
         <div class="profile-options">
             <div class="img-wrapper">
                 <span class="vector-5">⌄</span>
@@ -71,7 +83,7 @@
 
     </div>
 
-    <!-- Page heading -->
+    <!-- PAGE HEADING -->
     <div class="page-heading">
 
         <div class="my-bookings-new">
@@ -108,9 +120,10 @@
 
     </div>
 
-    <!-- Main workspace -->
+    <!-- MAIN WORKSPACE -->
     <div class="main-workspace">
 
+        <!-- SELECTED MOVIE -->
         <div class="selected-movie">
 
             <div class="text-wrapper-13">YOUR SELECTED MOVIE</div>
@@ -131,7 +144,7 @@
 
         </div>
 
-        <!-- Booking details -->
+        <!-- BOOKING DETAILS -->
         <div class="booking-details-form">
 
             <div class="text-wrapper-15">Booking details</div>
@@ -180,7 +193,7 @@
 
         </div>
 
-        <!-- Booking information -->
+        <!-- BOOKING INFORMATION -->
         <div class="booking-information">
             <div class="text-wrapper-24">ⓘ</div>
 
@@ -189,7 +202,7 @@
             </p>
         </div>
 
-        <!-- Booking summary -->
+        <!-- BOOKING SUMMARY -->
         <div class="booking-summary">
 
             <div class="text-wrapper-26">Booking summary</div>
@@ -231,7 +244,7 @@
 
         </div>
 
-        <!-- Confirmation note -->
+        <!-- CONFIRMATION NOTE -->
         <div class="confirmation-2">
 
             <p class="text-wrapper-39">
@@ -239,17 +252,17 @@
             </p>
 
             <p class="a-separate-digital">
-                A separate digital ticket is issued for each seat<br/>
+                A separate digital ticket is issued for each seat<br>
                 after your booking is confirmed.
             </p>
 
         </div>
 
-        <img class="image" src="img/image-3.svg" />
+        <img class="image" src="img/image-3.svg" alt="">
 
     </div>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <div class="account-footer">
 
         <div class="footer-divider"></div>
@@ -277,6 +290,48 @@
 <script>
 document.addEventListener("DOMContentLoaded", () => {
 
+    /*
+     * NOTIFICATIONS NAVIGATION
+     * 8085 = Booking service
+     * 8087 = Notification service
+     */
+    const notificationsPage =
+        "http://localhost:8087/frontend/index.html";
+
+    function openNotifications() {
+        window.location.href = notificationsPage;
+    }
+
+    const notificationElements = [
+        "notificationsLink",
+        "notificationsText",
+        "notificationsBadge"
+    ];
+
+    notificationElements.forEach(id => {
+
+        const element = document.getElementById(id);
+
+        if (!element) return;
+
+        element.style.cursor = "pointer";
+
+        element.addEventListener("click", openNotifications);
+
+        element.addEventListener("keydown", event => {
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openNotifications();
+            }
+
+        });
+
+    });
+
+    /*
+     * CONFIRM BOOKING / PAYMENT
+     */
     const confirmButton = document.querySelector(".confirm-booking");
 
     if (!confirmButton) return;
@@ -285,19 +340,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
     confirmButton.addEventListener("click", async () => {
 
-        const buttonText = confirmButton.querySelector(".confirm-booking-2");
+        const buttonText =
+            confirmButton.querySelector(".confirm-booking-2");
 
         try {
-            buttonText.textContent = "Processing...";
 
+            buttonText.textContent = "Processing...";
             confirmButton.style.pointerEvents = "none";
 
-            // Get selected movie
             const movieTitle =
                 document.querySelector(".f1")?.textContent.trim()
                 || "F1: The Movie";
 
-            // Get selected seats
             const seatText =
                 document.querySelector(".adult-seats")?.textContent || "";
 
@@ -307,7 +361,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error("Please select at least one seat.");
             }
 
-            // Booking details
             const bookingData = {
                 userId: 1,
                 movieId: 1,
@@ -324,13 +377,17 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             if (!booking || !booking.bookingId) {
-                throw new Error("Booking ID was not returned by the server.");
+                throw new Error(
+                    "Booking ID was not returned by the server."
+                );
             }
 
-            // Save booking ID for confirmation page
-            localStorage.setItem("lastBookingId", booking.bookingId);
+            localStorage.setItem(
+                "lastBookingId",
+                booking.bookingId
+            );
 
-            // 2. Pay using Mock Payment
+            // 2. Mock payment
             const paymentData = {
                 paymentType: "CARD",
                 customerEmail: "test@example.com",
@@ -346,7 +403,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             );
 
-            // 3. Save confirmed booking
+            // 3. Save confirmed booking ID
             localStorage.setItem(
                 "lastBookingId",
                 paidBooking.bookingId
@@ -361,9 +418,10 @@ document.addEventListener("DOMContentLoaded", () => {
             alert("Payment failed: " + error.message);
 
             buttonText.textContent = "Confirm Payment";
-
             confirmButton.style.pointerEvents = "auto";
+
         }
+
     });
 
 });

@@ -1,22 +1,312 @@
 ﻿
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Tickets | Cinema Booking</title>
+
     <link rel="stylesheet" href="globals.css">
     <link rel="stylesheet" href="my-tickets.css">
+
+    <style>
+        /* =====================================
+           PAGE LAYOUT
+        ===================================== */
+
+        .element-my-tickets {
+            min-height: 100vh;
+            height: auto !important;
+            display: flex;
+            flex-direction: column; 
+            background: #101010;
+            overflow-x: hidden;
+        }
+
+        .element-my-tickets .main-workspace {
+            position: relative;
+            width: 100%;
+            height: auto !important;
+            min-height: 650px;
+            padding-bottom: 40px;
+            box-sizing: border-box;
+        }
+
+        /* =====================================
+           NAVBAR LOGO
+        ===================================== */
+
+        .element-my-tickets .cinema-booking {
+            position: absolute;
+            top: 31px;
+            left: 64px;
+            width: 29px;
+            height: 29px;
+        }
+
+        .element-my-tickets .cinema-booking .group {
+            position: relative;
+            width: 75%;
+            height: 50%;
+            top: 25%;
+            left: 12.5%;
+        }
+
+        .element-my-tickets .cinema-booking .vector {
+            position: absolute;
+            width: 103.91%;
+            height: 105.86%;
+            top: -5.86%;
+            left: -3.91%;
+        }
+
+        .element-my-tickets .cinema-booking .img {
+            position: absolute;
+            width: 37.24%;
+            height: 105.86%;
+            top: -5.86%;
+            left: 62.76%;
+        }
+
+        /* =====================================
+           FILTER BUTTONS
+        ===================================== */
+
+        .element-my-tickets .all-tickets-filter,
+        .element-my-tickets .active-filter,
+        .element-my-tickets .used-filter,
+        .element-my-tickets .cancelled-filter {
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .element-my-tickets .all-tickets-filter.selected-filter,
+        .element-my-tickets .active-filter.selected-filter,
+        .element-my-tickets .used-filter.selected-filter,
+        .element-my-tickets .cancelled-filter.selected-filter {
+            background: #d4af37;
+            border-color: #d4af37;
+        }
+
+        .element-my-tickets .all-tickets-filter.selected-filter .all-tickets,
+        .element-my-tickets .active-filter.selected-filter .active,
+        .element-my-tickets .used-filter.selected-filter .used,
+        .element-my-tickets .cancelled-filter.selected-filter .cancelled {
+            color: #101010;
+        }
+
+        /* =====================================
+           SEARCH
+        ===================================== */
+
+        .element-my-tickets .search-ticket-code {
+            z-index: 5;
+        }
+
+        .element-my-tickets .ticket-search-input {
+            width: 100%;
+            height: 100%;
+            padding: 0 14px;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #f7f5f0;
+            font-family: "Inter-Regular", Helvetica, sans-serif;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+
+        .element-my-tickets .ticket-search-input::placeholder {
+            color: #adadad;
+        }
+
+        /* =====================================
+           DYNAMIC TICKETS
+        ===================================== */
+
+        #liveTickets {
+            position: relative;
+            z-index: 2;
+            width: calc(100% - 128px);
+            margin: 0 64px;
+            padding-top: 56px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            box-sizing: border-box;
+        }
+
+        .live-ticket {
+            position: relative;
+            min-width: 0;
+            min-height: 265px;
+            padding: 22px;
+            background: #191919;
+            border: 1px solid #5d4f29;
+            border-radius: 14px;
+            color: #f7f5f0;
+            box-sizing: border-box;
+        }
+
+        .live-ticket h3 {
+            margin: 0 0 12px;
+            padding-right: 100px;
+            color: #f7f5f0;
+            font-family: "Inter-SemiBold", Helvetica, sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .live-ticket .ticket-status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .live-ticket .status-active {
+            color: #d4af37;
+            background: #352c17;
+        }
+
+        .live-ticket .status-used {
+            color: #b8b8b8;
+            background: #303030;
+        }
+
+        .live-ticket .status-cancelled {
+            color: #e7a4a4;
+            background: #351919;
+        }
+
+        .live-ticket .code-label,
+        .live-ticket .info-label {
+            margin-bottom: 6px;
+            color: #adadad;
+            font-family: "Inter-SemiBold", Helvetica, sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: .5px;
+        }
+
+        .live-ticket .ticket-code {
+            margin-bottom: 18px;
+            color: #d4af37;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            overflow-wrap: anywhere;
+        }
+
+        .live-ticket .ticket-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .live-ticket .info-value {
+            color: #f7f5f0;
+            font-family: "Inter-Medium", Helvetica, sans-serif;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .live-ticket .seat-value {
+            color: #d4af37;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .live-ticket .view-ticket-button {
+            width: 100%;
+            height: 38px;
+            margin-top: 20px;
+            background: #d4af37;
+            color: #101010;
+            border: none;
+            border-radius: 7px;
+            font-family: "Inter-SemiBold", Helvetica, sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .live-ticket .view-ticket-button:hover {
+            background: #f0ce55;
+        }
+
+        .ticket-message {
+            grid-column: 1 / -1;
+            padding: 30px;
+            background: #191919;
+            border: 1px solid #49401f;
+            border-radius: 12px;
+            color: #adadad;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .element-my-tickets .text-wrapper-26 {
+            position: relative;
+            top: auto;
+            left: auto;
+            margin: 28px 64px 0;
+            color: #adadad;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .element-my-tickets .account-footer {
+            position: relative;
+            width: 100%;
+            height: 96px;
+            flex-shrink: 0;
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 900px) {
+            #liveTickets {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            #liveTickets {
+                width: calc(100% - 32px);
+                margin: 0 16px;
+            }
+
+            .element-my-tickets .text-wrapper-26 {
+                margin-left: 16px;
+                margin-right: 16px;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
 <div class="element-my-tickets">
+
+    <!-- NAVBAR -->
 
     <div class="navbar">
 
         <div class="cinema-booking">
             <div class="group">
-                <span class="brand-icon">▣</span>
+                <img class="vector" src="img/Group-1.svg" alt="Cinema Booking Logo">
+                <img class="img" src="img/vector-4.svg" alt="">
             </div>
         </div>
 
@@ -25,6 +315,7 @@
         <a href="my-bookings.html" class="div">My Bookings</a>
 
         <div class="text-wrapper-2">My Tickets</div>
+
         <div class="active-navigation"></div>
 
         <div class="notifications">
@@ -36,7 +327,7 @@
         <div class="text-wrapper-3">Notifications</div>
 
         <div class="element-unread">
-            <div class="text-wrapper-4">2</div>
+            <div class="text-wrapper-4" id="notificationCount">0</div>
         </div>
 
         <div class="account-separator"></div>
@@ -59,6 +350,9 @@
 
     </div>
 
+
+    <!-- PAGE HEADING -->
+
     <div class="page-heading">
 
         <div class="text-wrapper-6">YOUR CINEMA ACCOUNT</div>
@@ -68,257 +362,74 @@
         <p class="p">Your cinema passes, all in one place.</p>
 
         <div class="ticket-count">
-            <div class="text-wrapper-8">4 tickets</div>
+            <div class="text-wrapper-8" id="ticketCount">0 tickets</div>
         </div>
 
     </div>
 
+
+    <!-- MAIN WORKSPACE -->
+
     <div class="main-workspace">
 
-        <div class="all-tickets-filter">
-            <div class="all-tickets">All tickets&nbsp;&nbsp;4</div>
+        <!-- FILTERS -->
+
+        <div class="all-tickets-filter selected-filter" id="allFilter">
+            <div class="all-tickets">All tickets 0</div>
         </div>
 
-        <div class="active-filter">
-            <div class="active">Active&nbsp;&nbsp;2</div>
+        <div class="active-filter" id="activeFilter">
+            <div class="active">Active 0</div>
         </div>
 
-        <div class="used-filter">
-            <div class="used">Used&nbsp;&nbsp;1</div>
+        <div class="used-filter" id="usedFilter">
+            <div class="used">Used 0</div>
         </div>
 
-        <div class="cancelled-filter">
-            <div class="cancelled">Cancelled&nbsp;&nbsp;1</div>
+        <div class="cancelled-filter" id="cancelledFilter">
+            <div class="cancelled">Cancelled 0</div>
         </div>
+
+
+        <!-- SEARCH -->
 
         <div class="search-ticket-code">
 
             <div class="search-tickets">
-                <img class="vector-6" src="img/vector-2.svg" />
-                <img class="vector-7" src="img/vector-7.svg" />
+                <img class="vector-6" src="img/vector-2.svg" alt="">
+                <img class="vector-7" src="img/vector-7.svg" alt="">
             </div>
 
-            <p class="text-wrapper-9">Search ticket code or movie</p>
+            <input
+                type="text"
+                id="ticketSearch"
+                class="ticket-search-input"
+                placeholder="Search ticket code or movie"
+            >
 
         </div>
 
-        <!-- Interstellar Ticket 1 -->
-        <div class="interstellar-ticket">
 
-            <div class="interstellar-poster"></div>
+        <!-- DYNAMIC TICKET LIST -->
 
-            <div class="ticket-perforation"></div>
-            <div class="ticket-perforation-2"></div>
-            <div class="ticket-perforation-3"></div>
-            <div class="ticket-perforation-4"></div>
-            <div class="ticket-perforation-5"></div>
-            <div class="ticket-perforation-6"></div>
-            <div class="ticket-perforation-7"></div>
-            <div class="ticket-perforation-8"></div>
-            <div class="ticket-perforation-9"></div>
-            <div class="ticket-perforation-10"></div>
-            <div class="ticket-perforation-11"></div>
-            <div class="ticket-perforation-12"></div>
-            <div class="ticket-perforation-13"></div>
-            <div class="ticket-perforation-14"></div>
-            <div class="ticket-perforation-15"></div>
-            <div class="ticket-perforation-16"></div>
-            <div class="ticket-perforation-17"></div>
-            <div class="ticket-perforation-18"></div>
-            <div class="ticket-perforation-19"></div>
-            <div class="ticket-perforation-20"></div>
+        <div id="liveTickets">
 
-            <div class="text-wrapper-10">Interstellar</div>
-            <div class="text-wrapper-11">TKT-0842-01</div>
-
-            <div class="ACTIVE-ticket-status">
-                <div class="text-wrapper-12">ACTIVE</div>
-            </div>
-
-            <div class="text-wrapper-13">TICKET CODE</div>
-            <div class="text-wrapper-14">CB-7K9M-4Q2X-E7</div>
-
-            <div class="text-wrapper-15">SEAT</div>
-            <div class="text-wrapper-16">E7</div>
-
-            <div class="text-wrapper-17">ISSUED DATE · MYT</div>
-            <div class="text-wrapper-18">29 Nov 2026, 14:33</div>
-
-            <div class="showtime-nov">
-                Showtime&nbsp;&nbsp;30 Nov 2026, 19:30
-            </div>
-
-            <div class="view-ticket-TKT">
-                <div class="text-wrapper-19">View Ticket</div>
-                <div class="text-wrapper-20">→</div>
+            <div class="ticket-message">
+                Loading your tickets...
             </div>
 
         </div>
 
-        <!-- Interstellar Ticket 2 -->
-        <div class="interstellar-ticket-2">
-
-            <div class="interstellar-poster-2"></div>
-
-            <div class="ticket-perforation"></div>
-            <div class="ticket-perforation-2"></div>
-            <div class="ticket-perforation-3"></div>
-            <div class="ticket-perforation-4"></div>
-            <div class="ticket-perforation-5"></div>
-            <div class="ticket-perforation-6"></div>
-            <div class="ticket-perforation-7"></div>
-            <div class="ticket-perforation-8"></div>
-            <div class="ticket-perforation-9"></div>
-            <div class="ticket-perforation-10"></div>
-            <div class="ticket-perforation-11"></div>
-            <div class="ticket-perforation-12"></div>
-            <div class="ticket-perforation-13"></div>
-            <div class="ticket-perforation-14"></div>
-            <div class="ticket-perforation-15"></div>
-            <div class="ticket-perforation-16"></div>
-            <div class="ticket-perforation-17"></div>
-            <div class="ticket-perforation-18"></div>
-            <div class="ticket-perforation-19"></div>
-            <div class="ticket-perforation-20"></div>
-
-            <div class="text-wrapper-10">Interstellar</div>
-            <div class="text-wrapper-11">TKT-0842-02</div>
-
-            <div class="ACTIVE-ticket-status">
-                <div class="text-wrapper-12">ACTIVE</div>
-            </div>
-
-            <div class="text-wrapper-13">TICKET CODE</div>
-            <div class="text-wrapper-14">CB-5N8P-2R6V-E8</div>
-
-            <div class="text-wrapper-15">SEAT</div>
-            <div class="text-wrapper-16">E8</div>
-
-            <div class="text-wrapper-17">ISSUED DATE · MYT</div>
-            <div class="text-wrapper-18">29 Nov 2026, 14:33</div>
-
-            <div class="showtime-nov">
-                Showtime&nbsp;&nbsp;30 Nov 2026, 19:30
-            </div>
-
-            <div class="view-ticket-TKT">
-                <div class="text-wrapper-19">View Ticket</div>
-                <div class="text-wrapper-20">→</div>
-            </div>
-
-        </div>
-
-        <!-- The Batman Ticket -->
-        <div class="the-batman-ticket">
-
-            <div class="the-batman-poster"></div>
-
-            <div class="ticket-perforation"></div>
-            <div class="ticket-perforation-2"></div>
-            <div class="ticket-perforation-3"></div>
-            <div class="ticket-perforation-4"></div>
-            <div class="ticket-perforation-5"></div>
-            <div class="ticket-perforation-6"></div>
-            <div class="ticket-perforation-7"></div>
-            <div class="ticket-perforation-8"></div>
-            <div class="ticket-perforation-9"></div>
-            <div class="ticket-perforation-10"></div>
-            <div class="ticket-perforation-11"></div>
-            <div class="ticket-perforation-12"></div>
-            <div class="ticket-perforation-13"></div>
-            <div class="ticket-perforation-14"></div>
-            <div class="ticket-perforation-15"></div>
-            <div class="ticket-perforation-16"></div>
-            <div class="ticket-perforation-17"></div>
-            <div class="ticket-perforation-18"></div>
-            <div class="ticket-perforation-19"></div>
-            <div class="ticket-perforation-20"></div>
-
-            <div class="text-wrapper-10">The Batman</div>
-            <div class="text-wrapper-11">TKT-0791-01</div>
-
-            <div class="USED-ticket-status">
-                <div class="text-wrapper-21">USED</div>
-            </div>
-
-            <div class="text-wrapper-13">TICKET CODE</div>
-            <div class="text-wrapper-14">CB-3D6F-9H2J-D4</div>
-
-            <div class="text-wrapper-15">SEAT</div>
-            <div class="text-wrapper-22">D4</div>
-
-            <div class="text-wrapper-17">ISSUED DATE · MYT</div>
-            <div class="text-wrapper-18">20 Nov 2026, 11:16</div>
-
-            <div class="showtime-nov">
-                Showtime&nbsp;&nbsp;22 Nov 2026, 18:15
-            </div>
-
-            <div class="view-ticket-TKT-2">
-                <div class="text-wrapper-23">View Ticket</div>
-                <div class="text-wrapper-24">→</div>
-            </div>
-
-        </div>
-
-        <!-- Dune Ticket -->
-        <div class="dune-part-two-ticket">
-
-            <div class="dune-part-two-poster"></div>
-
-            <div class="ticket-perforation"></div>
-            <div class="ticket-perforation-2"></div>
-            <div class="ticket-perforation-3"></div>
-            <div class="ticket-perforation-4"></div>
-            <div class="ticket-perforation-5"></div>
-            <div class="ticket-perforation-6"></div>
-            <div class="ticket-perforation-7"></div>
-            <div class="ticket-perforation-8"></div>
-            <div class="ticket-perforation-9"></div>
-            <div class="ticket-perforation-10"></div>
-            <div class="ticket-perforation-11"></div>
-            <div class="ticket-perforation-12"></div>
-            <div class="ticket-perforation-13"></div>
-            <div class="ticket-perforation-14"></div>
-            <div class="ticket-perforation-15"></div>
-            <div class="ticket-perforation-16"></div>
-            <div class="ticket-perforation-17"></div>
-            <div class="ticket-perforation-18"></div>
-            <div class="ticket-perforation-19"></div>
-            <div class="ticket-perforation-20"></div>
-
-            <div class="text-wrapper-10">Dune: Part Two</div>
-            <div class="text-wrapper-11">TKT-0816-01</div>
-
-            <div class="CANCELLED-ticket">
-                <div class="text-wrapper-25">CANCELLED</div>
-            </div>
-
-            <div class="text-wrapper-13">TICKET CODE</div>
-            <div class="text-wrapper-14">CB-8R2W-6Y4N-B9</div>
-
-            <div class="text-wrapper-15">SEAT</div>
-            <div class="text-wrapper-22">B9</div>
-
-            <div class="text-wrapper-17">ISSUED DATE · MYT</div>
-            <div class="text-wrapper-18">25 Nov 2026, 09:41</div>
-
-            <div class="showtime-nov">
-                Showtime&nbsp;&nbsp;28 Nov 2026, 21:00
-            </div>
-
-            <div class="view-ticket-TKT-2">
-                <div class="text-wrapper-23">View Ticket</div>
-                <div class="text-wrapper-24">→</div>
-            </div>
-
-        </div>
 
         <p class="text-wrapper-26">
-            Tickets are generated for confirmed bookings only. Used and cancelled tickets remain available for your records.
+            Tickets are generated for confirmed bookings only.
+            Used and cancelled tickets remain available for your records.
         </p>
 
     </div>
+
+
+    <!-- FOOTER -->
 
     <div class="account-footer">
 
@@ -326,130 +437,565 @@
 
         <div class="text-wrapper-27">Cinema Booking</div>
 
-        <div class="booking-ticket">Booking &amp; Ticket Management</div>
+        <div class="booking-ticket">
+            Booking &amp; Ticket Management
+        </div>
 
         <div class="help-support">Help &amp; support</div>
 
         <div class="text-wrapper-28">Privacy</div>
 
-        <div class="text-wrapper-29">© 2026 Cinema Booking</div>
+        <div class="text-wrapper-29">
+            © 2026 Cinema Booking
+        </div>
 
     </div>
 
 </div>
 
-<style>
-#live-tickets {
-    position: relative;
-    z-index: 5;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 16px;
-    margin: 14px 0;
-    color: #eee;
-}
 
-.live-ticket {
-    background: #191919;
-    border: 1px solid #49401f;
-    border-radius: 12px;
-    padding: 20px;
-    min-width: 0;
-}
-
-.live-ticket h3 {
-    margin: 0 0 12px;
-}
-
-.live-ticket .code {
-    font-size: 18px;
-    margin: 8px 0;
-    color: #eee;
-    overflow-wrap: anywhere;
-}
-
-.live-ticket .seat {
-    color: #d8b436;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-.live-ticket button {
-    width: 100%;
-    margin-top: 14px;
-    padding: 11px;
-    background: #d8b436;
-    border: 0;
-    border-radius: 7px;
-    cursor: pointer;
-}
-</style>
-
-<script src="api.js"></script>
+<!-- =====================================
+     API AND TICKET JAVASCRIPT
+===================================== -->
 
 <script>
-(async () => {
-    const root = document.querySelector('.main-workspace');
 
-    if (!root) return;
+const API_BASE = "http://localhost:8085/api";
 
-    const old = [...root.children];
+async function api(path) {
 
-    old.forEach(el => el.style.display = 'none');
+    const response = await fetch(API_BASE + path);
 
-    const live = document.createElement('div');
-    live.id = 'live-tickets';
+    if (!response.ok) {
+        throw new Error(
+            "API Error: " +
+            response.status +
+            " " +
+            response.statusText
+        );
+    }
 
-    root.prepend(live);
-    live.textContent = 'Loading tickets...';
+    return await response.json();
+}
 
-    try {
-        const tickets = await api('/tickets');
-        const bookings = await api('/bookings');
 
-        const byId = new Map(
-            bookings.map(b => [b.bookingId, b])
+(function () {
+
+    const ticketContainer =
+        document.getElementById("liveTickets");
+
+    const ticketCount =
+        document.getElementById("ticketCount");
+
+    const searchInput =
+        document.getElementById("ticketSearch");
+
+    let allTickets = [];
+
+    let currentFilter = "ALL";
+
+
+    function escapeHtml(value) {
+
+        return String(value ?? "").replace(
+            /[&<>"']/g,
+            function (character) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                }[character];
+
+            }
         );
 
-        live.innerHTML = tickets.length
-            ? tickets.map(t => {
-                const b = byId.get(t.bookingId) || {};
-
-                return `
-                    <article class="live-ticket">
-                        <h3>${escapeHtml(b.movieTitle || 'Cinema ticket')}</h3>
-
-                        <small>
-                            Ticket #${t.ticketId} · ${escapeHtml(t.ticketStatus)}
-                        </small>
-
-                        <div>TICKET CODE</div>
-
-                        <div class="code">
-                            ${escapeHtml(t.ticketCode)}
-                        </div>
-
-                        <div>SEAT</div>
-
-                        <div class="seat">
-                            ${escapeHtml(t.seatNumber)}
-                        </div>
-
-                        <p>Showtime: ${dateTime(b.showTime)}</p>
-
-                        <button onclick="location.href='digital-ticket.html?ticketId=${t.ticketId}'">
-                            View Ticket →
-                        </button>
-                    </article>
-                `;
-            }).join('')
-            : 'No tickets generated yet. Tickets appear after a booking is confirmed.';
-
-    } catch (e) {
-        live.textContent = 'Could not load tickets: ' + e.message;
     }
+
+
+    function formatDate(value) {
+
+        if (!value) {
+            return "Not available";
+        }
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Not available";
+        }
+
+        return date.toLocaleString("en-MY", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        });
+
+    }
+
+
+    function getStatusClass(status) {
+
+        switch (String(status).toUpperCase()) {
+
+            case "ACTIVE":
+                return "status-active";
+
+            case "USED":
+                return "status-used";
+
+            case "CANCELLED":
+                return "status-cancelled";
+
+            default:
+                return "status-active";
+
+        }
+
+    }
+
+
+    function updateFilterCounts() {
+
+        const activeCount = allTickets.filter(
+            item =>
+                String(item.ticket.ticketStatus).toUpperCase()
+                === "ACTIVE"
+        ).length;
+
+        const usedCount = allTickets.filter(
+            item =>
+                String(item.ticket.ticketStatus).toUpperCase()
+                === "USED"
+        ).length;
+
+        const cancelledCount = allTickets.filter(
+            item =>
+                String(item.ticket.ticketStatus).toUpperCase()
+                === "CANCELLED"
+        ).length;
+
+        document.getElementById("allFilter").querySelector(".all-tickets")
+            .textContent = "All tickets " + allTickets.length;
+
+        document.getElementById("activeFilter").querySelector(".active")
+            .textContent = "Active " + activeCount;
+
+        document.getElementById("usedFilter").querySelector(".used")
+            .textContent = "Used " + usedCount;
+
+        document.getElementById("cancelledFilter").querySelector(".cancelled")
+            .textContent = "Cancelled " + cancelledCount;
+
+        ticketCount.textContent = allTickets.length + " tickets";
+
+    }
+
+
+    function renderTickets() {
+
+        const keyword =
+            searchInput.value.trim().toLowerCase();
+
+        const filteredTickets = allTickets.filter(item => {
+
+            const ticket = item.ticket;
+
+            const booking = item.booking;
+
+            const status =
+                String(ticket.ticketStatus || "").toUpperCase();
+
+            const matchesStatus =
+                currentFilter === "ALL" ||
+                status === currentFilter;
+
+            const searchText = [
+
+                booking.movieTitle,
+
+                booking.bookingId,
+
+                booking.bookingReferences,
+
+                ticket.ticketId,
+
+                ticket.ticketCode,
+
+                ticket.seatNumber
+
+            ].join(" ").toLowerCase();
+
+            return matchesStatus &&
+                searchText.includes(keyword);
+
+        });
+
+
+        updateFilterCounts();
+
+
+        if (filteredTickets.length === 0) {
+
+            ticketContainer.innerHTML = `
+                <div class="ticket-message">
+                    No tickets found.
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        ticketContainer.innerHTML = filteredTickets.map(item => {
+
+            const ticket = item.ticket;
+
+            const booking = item.booking;
+
+            const movieTitle =
+                booking.movieTitle ||
+                "Movie #" + (booking.movieId || "Unknown");
+
+            const cinemaPlace =
+                booking.cinemaPlace ||
+                "Cinema not specified";
+
+            const bookingReference =
+                booking.bookingReferences ||
+                booking.bookingId;
+
+            const status =
+                String(ticket.ticketStatus || "ACTIVE").toUpperCase();
+
+            return `
+
+                <article class="live-ticket">
+
+                    <h3>
+                        ${escapeHtml(movieTitle)}
+                    </h3>
+
+                    <span class="ticket-status ${getStatusClass(status)}">
+                        ${escapeHtml(status)}
+                    </span>
+
+
+                    <div class="code-label">
+                        TICKET CODE
+                    </div>
+
+                    <div class="ticket-code">
+                        ${escapeHtml(ticket.ticketCode)}
+                    </div>
+
+
+                    <div class="ticket-info">
+
+                        <div>
+
+                            <div class="info-label">
+                                SEAT
+                            </div>
+
+                            <div class="seat-value">
+                                ${escapeHtml(ticket.seatNumber || "-")}
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="info-label">
+                                TICKET ID
+                            </div>
+
+                            <div class="info-value">
+                                ${escapeHtml(ticket.ticketId)}
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="info-label">
+                                BOOKING ID
+                            </div>
+
+                            <div class="info-value">
+                                ${escapeHtml(bookingReference)}
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="info-label">
+                                CINEMA
+                            </div>
+
+                            <div class="info-value">
+                                ${escapeHtml(cinemaPlace)}
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="info-label">
+                                SHOWTIME
+                            </div>
+
+                            <div class="info-value">
+                                ${escapeHtml(formatDate(booking.showTime))}
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="info-label">
+                                ISSUED DATE
+                            </div>
+
+                            <div class="info-value">
+                                ${escapeHtml(formatDate(ticket.issuedDate))}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="view-ticket-button"
+                        onclick="openDigitalTicket(${Number(ticket.ticketId)})"
+                    >
+                        View Ticket →
+                    </button>
+
+                </article>
+
+            `;
+
+        }).join("");
+
+    }
+
+
+    window.openDigitalTicket = function(ticketId) {
+
+        window.location.href =
+            "digital-ticket.html?ticketId=" +
+            encodeURIComponent(ticketId);
+
+    };
+
+
+    async function loadTickets() {
+
+        try {
+
+            ticketContainer.innerHTML = `
+                <div class="ticket-message">
+                    Loading your tickets...
+                </div>
+            `;
+
+
+            const results = await Promise.all([
+
+                api("/tickets"),
+
+                api("/bookings")
+
+            ]);
+
+
+            const tickets = results[0];
+
+            const bookings = results[1];
+
+
+            if (!Array.isArray(tickets)) {
+
+                throw new Error(
+                    "Ticket API did not return a list."
+                );
+
+            }
+
+
+            if (!Array.isArray(bookings)) {
+
+                throw new Error(
+                    "Booking API did not return a list."
+                );
+
+            }
+
+
+            const bookingMap = new Map(
+
+                bookings.map(booking => [
+
+                    Number(booking.bookingId),
+
+                    booking
+
+                ])
+
+            );
+
+
+            /*
+             * Match every ticket with its booking.
+             * Only confirmed bookings are displayed.
+             */
+
+            allTickets = tickets
+
+                .map(ticket => ({
+
+                    ticket: ticket,
+
+                    booking: bookingMap.get(
+                        Number(ticket.bookingId)
+                    )
+
+                }))
+
+                .filter(item => {
+
+                    if (!item.booking) {
+                        return false;
+                    }
+
+                    return String(
+                        item.booking.bookingStatus
+                    ).toUpperCase() === "CONFIRMED";
+
+                });
+
+
+            renderTickets();
+
+
+        } catch (error) {
+
+            console.error(
+                "Unable to load tickets:",
+                error
+            );
+
+
+            ticketContainer.innerHTML = `
+
+                <div class="ticket-message">
+
+                    Could not load your tickets.
+
+                    <br><br>
+
+                    ${escapeHtml(error.message)}
+
+                    <br><br>
+
+                    Please check that the Booking Ticket backend
+                    is running on port 8085.
+
+                </div>
+
+            `;
+
+            ticketCount.textContent = "0 tickets";
+
+        }
+
+    }
+
+
+    /* FILTER EVENTS */
+
+    function setFilter(filter) {
+
+        currentFilter = filter;
+
+        document.querySelectorAll(
+            ".all-tickets-filter, " +
+            ".active-filter, " +
+            ".used-filter, " +
+            ".cancelled-filter"
+        ).forEach(element => {
+
+            element.classList.remove("selected-filter");
+
+        });
+
+
+        const selected = {
+
+            ALL: "allFilter",
+
+            ACTIVE: "activeFilter",
+
+            USED: "usedFilter",
+
+            CANCELLED: "cancelledFilter"
+
+        };
+
+
+        document.getElementById(
+            selected[filter]
+        ).classList.add("selected-filter");
+
+
+        renderTickets();
+
+    }
+
+
+    document.getElementById("allFilter")
+        .addEventListener("click", () => setFilter("ALL"));
+
+    document.getElementById("activeFilter")
+        .addEventListener("click", () => setFilter("ACTIVE"));
+
+    document.getElementById("usedFilter")
+        .addEventListener("click", () => setFilter("USED"));
+
+    document.getElementById("cancelledFilter")
+        .addEventListener("click", () => setFilter("CANCELLED"));
+
+
+    /* SEARCH */
+
+    searchInput.addEventListener(
+        "input",
+        renderTickets
+    );
+
+
+    /* LOAD */
+
+    loadTickets();
+
 })();
+
 </script>
+
 
 <script src="notification.js"></script>
 

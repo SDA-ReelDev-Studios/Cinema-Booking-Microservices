@@ -15,47 +15,64 @@
 
     <!-- Navigation -->
     <nav class="navbar">
+
         <div class="brand">
             <img src="img/logo.svg" alt="Cinema Booking" class="logo">
             <span>Cinema Booking</span>
         </div>
 
         <div class="nav-links">
-<a href="http://localhost:8085/frontend/my-bookings.html"
-   id="myBookingsLink"
-   class="nav-link">
-    My Bookings
-</a>
 
-        <a href="http://localhost:8085/frontend/my-tickets.html"
-        class="nav-link">
-            My Tickets
-        </a>
-
-            <a href="#" class="nav-link active">
-                <img src="img/bell.svg" alt="" class="bell-icon">
-                Notifications
-                <span class="unread-count-badge" id="navUnreadBadge">0</span>
+            <a href="http://localhost:8085/frontend/my-bookings.html"
+               id="myBookingsLink"
+               class="nav-link">
+                My Bookings
             </a>
+
+            <a href="http://localhost:8085/frontend/my-tickets.html"
+               class="nav-link">
+                My Tickets
+            </a>
+
+            <!-- Current Notifications Page -->
+            <a href="http://127.0.0.1:5500/services/notification/src/main/resources/static/frontend/index.html"
+               class="nav-link active"
+               id="notificationsPageLink">
+
+                <img src="img/bell.svg" alt="" class="bell-icon">
+
+                Notifications
+
+                <span class="unread-count-badge" id="navUnreadBadge">
+                    0
+                </span>
+
+            </a>
+
         </div>
 
         <div class="profile">
             <span>Profile</span>
             <img src="img/dropdown.svg" alt="" class="dropdown-icon">
         </div>
+
     </nav>
 
     <!-- Page Header -->
     <header class="account-header">
+
         <div class="account-breadcrumb">
             YOUR CINEMA ACCOUNT / NOTIFICATIONS
         </div>
 
         <div class="heading-row">
+
             <h1 class="page-heading">Notifications</h1>
+
             <span class="unread-status-pill" id="unreadStatusText">
                 0 unread
             </span>
+
         </div>
 
         <p class="page-subtitle">
@@ -66,11 +83,14 @@
             <span>✓</span>
             Mark all as read
         </button>
+
     </header>
 
     <!-- Filters -->
     <section class="filter-section">
+
         <div class="filter-buttons">
+
             <button class="filter-button active" data-filter="ALL">
                 All
             </button>
@@ -86,62 +106,95 @@
             <button class="filter-button" data-filter="PROMOTIONS">
                 Promotions
             </button>
+
         </div>
 
         <p class="inbox-note">
             Manage your cinema updates in one place.
         </p>
+
     </section>
 
     <!-- Notification Feed -->
     <main class="notification-feed">
+
         <div class="feed-header">
+
             <h2 class="feed-title">ALL NOTIFICATIONS</h2>
+
             <span class="feed-count" id="feedCount">
                 Loading...
             </span>
+
         </div>
 
         <div class="notification-list" id="notificationList">
-            <p class="loading-message">Loading notifications...</p>
+
+            <p class="loading-message">
+                Loading notifications...
+            </p>
+
         </div>
+
     </main>
 
     <!-- Footer -->
     <footer class="footer">
+
         <div class="footer-divider"></div>
 
         <div class="footer-content">
+
             <div>
-                <div class="footer-brand">Cinema Booking</div>
+
+                <div class="footer-brand">
+                    Cinema Booking
+                </div>
+
                 <div class="footer-description">
                     Booking &amp; Ticket Management
                 </div>
+
             </div>
 
             <div class="footer-links">
                 <span>Help &amp; Support</span>
                 <span>Privacy</span>
             </div>
+
         </div>
 
         <div class="footer-bottom">
+
             <span>© 2026 Cinema Booking</span>
+
             <span>Your next great movie night starts here.</span>
+
         </div>
+
     </footer>
 
 </div>
 
 <script>
+
+    // =========================================
+    // NOTIFICATION NAVIGATION CONFIGURATION
+    // =========================================
+
+    const NOTIFICATIONS_PAGE =
+        "http://127.0.0.1:5500/services/notification/src/main/resources/static/frontend/index.html";
+
     // =========================================
     // Notification API Configuration
     // =========================================
 
     const API_URL = "http://localhost:8087/api/notifications";
+
     const USER_ID = 2;
 
     let notifications = [];
+
     let activeFilter = "ALL";
 
     const notificationList =
@@ -150,12 +203,15 @@
     const feedCount =
         document.getElementById("feedCount");
 
+
     // =========================================
     // Escape HTML
     // =========================================
 
     function escapeHTML(value) {
+
         return String(value ?? "").replace(/[&<>"']/g, character => {
+
             const entities = {
                 "&": "&amp;",
                 "<": "&lt;",
@@ -165,14 +221,18 @@
             };
 
             return entities[character];
+
         });
+
     }
+
 
     // =========================================
     // Format Date
     // =========================================
 
     function formatDate(value) {
+
         if (!value) return "";
 
         const date = new Date(value);
@@ -188,13 +248,16 @@
             hour: "2-digit",
             minute: "2-digit"
         });
+
     }
+
 
     // =========================================
     // Update Unread Count
     // =========================================
 
     function updateUnreadCount() {
+
         const unreadCount = notifications.filter(
             notification => notification.status === "UNREAD"
         ).length;
@@ -207,40 +270,55 @@
 
         document.getElementById("navUnreadBadge").style.display =
             unreadCount > 0 ? "inline-flex" : "none";
+
     }
+
 
     // =========================================
     // Filter Notifications
     // =========================================
 
     function getFilteredNotifications() {
+
         if (activeFilter === "UNREAD") {
+
             return notifications.filter(
                 notification => notification.status === "UNREAD"
             );
+
         }
 
         if (activeFilter === "BOOKING") {
+
             return notifications.filter(notification =>
+
                 String(notification.type || "").startsWith("BOOKING") ||
+
                 String(notification.type || "").startsWith("PAYMENT")
+
             );
+
         }
 
         if (activeFilter === "PROMOTIONS") {
+
             return notifications.filter(notification =>
                 notification.type === "NEW_MOVIE"
             );
+
         }
 
         return notifications;
+
     }
+
 
     // =========================================
     // Render Notification Cards
     // =========================================
 
     function renderNotifications() {
+
         const filteredNotifications =
             getFilteredNotifications();
 
@@ -248,14 +326,21 @@
             filteredNotifications.length + " notifications";
 
         if (filteredNotifications.length === 0) {
+
             notificationList.innerHTML = `
                 <div class="empty-state">
+
                     <div class="empty-icon">✓</div>
+
                     <h3>No notifications found</h3>
+
                     <p>You are all caught up!</p>
+
                 </div>
             `;
+
             return;
+
         }
 
         notificationList.innerHTML =
@@ -280,16 +365,20 @@
                     Number(notification.notificationId);
 
                 return `
+
                     <article class="notification-card
                         ${isUnread ? "unread-card" : "read-card"}">
 
                         <div class="status-icon-tile">
+
                             <span>
                                 ${getNotificationIcon(notification.type)}
                             </span>
+
                         </div>
 
                         <div class="notification-content">
+
                             <h3 class="notification-title">
                                 ${title}
                             </h3>
@@ -303,20 +392,25 @@
                             </div>
 
                             <div class="notification-status">
+
                                 ${
                                     isUnread
                                     ? '<span class="unread-dot"></span><span class="unread-label">Unread</span>'
                                     : '<span class="read-label">Read</span>'
                                 }
+
                             </div>
+
                         </div>
 
                         <div class="notification-right">
+
                             <span class="notification-date">
                                 ${date}
                             </span>
 
                             <div class="notification-actions">
+
                                 ${
                                     isUnread
                                     ? `<button class="action-button"
@@ -332,45 +426,61 @@
                                     data-id="${id}">
                                     Delete
                                 </button>
+
                             </div>
+
                         </div>
+
                     </article>
+
                 `;
 
             }).join("");
+
     }
+
 
     // =========================================
     // Notification Icon
     // =========================================
 
     function getNotificationIcon(type) {
+
         if (type === "BOOKING_CONFIRMED") return "✓";
+
         if (type === "BOOKING_CANCELLED") return "×";
+
         if (type === "PAYMENT_SUCCESSFUL") return "$";
+
         if (type === "NEW_MOVIE") return "★";
 
         return "●";
+
     }
+
 
     // =========================================
     // Load Notifications from Backend
     // =========================================
 
     async function loadNotifications() {
+
         notificationList.innerHTML =
             '<p class="loading-message">Loading notifications...</p>';
 
         try {
+
             const response = await fetch(
                 `${API_URL}/user/${USER_ID}`
             );
 
             if (!response.ok) {
+
                 throw new Error(
                     "Unable to retrieve notifications. HTTP " +
                     response.status
                 );
+
             }
 
             notifications = await response.json();
@@ -380,27 +490,38 @@
             );
 
             updateUnreadCount();
+
             renderNotifications();
 
         } catch (error) {
+
             console.error("Notification error:", error);
 
             notificationList.innerHTML = `
+
                 <div class="error-message">
+
                     Unable to load notifications.
+
                     Please make sure Notification Service is running.
+
                 </div>
+
             `;
 
             feedCount.textContent = "0 notifications";
+
         }
+
     }
+
 
     // =========================================
     // Mark One Notification as Read
     // =========================================
 
     async function markAsRead(id) {
+
         const response = await fetch(
             `${API_URL}/${id}/read`,
             {
@@ -409,15 +530,22 @@
         );
 
         if (!response.ok) {
-            throw new Error("Failed to mark notification as read");
+
+            throw new Error(
+                "Failed to mark notification as read"
+            );
+
         }
+
     }
+
 
     // =========================================
     // Delete Notification
     // =========================================
 
     async function deleteNotification(id) {
+
         const response = await fetch(
             `${API_URL}/${id}`,
             {
@@ -426,15 +554,22 @@
         );
 
         if (!response.ok) {
-            throw new Error("Failed to delete notification");
+
+            throw new Error(
+                "Failed to delete notification"
+            );
+
         }
+
     }
+
 
     // =========================================
     // Notification Action Buttons
     // =========================================
 
     notificationList.addEventListener("click", async event => {
+
         const button = event.target.closest(
             "button[data-action]"
         );
@@ -442,11 +577,13 @@
         if (!button) return;
 
         const id = button.dataset.id;
+
         const action = button.dataset.action;
 
         button.disabled = true;
 
         try {
+
             if (action === "read") {
                 await markAsRead(id);
             }
@@ -458,11 +595,17 @@
             await loadNotifications();
 
         } catch (error) {
+
             console.error(error);
+
             alert("Unable to complete this action.");
+
             button.disabled = false;
+
         }
+
     });
+
 
     // =========================================
     // Mark All as Read
@@ -487,6 +630,7 @@
             button.disabled = true;
 
             try {
+
                 await Promise.all(
                     unreadNotifications.map(notification =>
                         markAsRead(notification.notificationId)
@@ -496,13 +640,21 @@
                 await loadNotifications();
 
             } catch (error) {
+
                 console.error(error);
-                alert("Unable to mark all notifications as read.");
+
+                alert(
+                    "Unable to mark all notifications as read."
+                );
 
             } finally {
+
                 button.disabled = false;
+
             }
+
         });
+
 
     // =========================================
     // Filter Buttons
@@ -523,16 +675,21 @@
                 activeFilter = button.dataset.filter;
 
                 renderNotifications();
+
             });
+
         });
+
 
     // =========================================
     // Initial Load
     // =========================================
 
     loadNotifications();
+
 </script>
 
 <script src="navigation.js"></script>
+
 </body>
 </html>

@@ -4,71 +4,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Booking Confirmation | Cinema Booking</title>
-    
-<link rel="stylesheet" href="globals.css">
-<link rel="stylesheet" href="booking-confirmation.css">
+
+    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="booking-confirmation.css">
 </head>
 
 <body>
-
 <div class="element-booking">
 
-    <!-- Navigation -->
-    <div class="navbar">
+    <!-- NAVIGATION -->
+    <nav class="navbar">
 
-        <div class="cinema-booking">
-            <div class="group">
-                <img class="vector" src="img/vector-5.svg" alt="">
-                <img class="img" src="img/image.svg" alt="">
-            </div>
-        </div>
+        <a href="index.html" class="cinema-booking" aria-label="Cinema Booking Home">
+            <svg class="cinema-logo" viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M5 11L10 5H35V29H5V11Z" fill="none"
+                      stroke="#D4AF37" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M5 15H35M11 5L15 11M20 5L24 11M29 5L33 11"
+                      fill="none" stroke="#D4AF37" stroke-width="2.2"
+                      stroke-linecap="round"/>
+                <path d="M11 21H29M11 25H24" stroke="#F7F5F0"
+                      stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </a>
 
         <div class="text-wrapper">Cinema Booking</div>
 
         <a href="my-bookings.html" class="div">My Bookings</a>
-
         <div class="active-navigation"></div>
-
         <a href="my-tickets.html" class="text-wrapper-2">My Tickets</a>
 
-        <div class="notifications">
-            <div class="vector-wrapper">
-                <img class="vector-2" src="img/vector-4.svg" alt="">
-            </div>
-        </div>
+        <!-- Notifications -->
+        <a href="notifications.html" class="notifications" aria-label="Notifications">
+            <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 9A6 6 0 0 0 6 9C6 16 3 16 3 18H21C21 16 18 16 18 9Z"
+                      fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10 21H14" fill="none" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+        </a>
 
-        <div class="text-wrapper-3">Notifications</div>
+        <a href="notifications.html" class="text-wrapper-3">Notifications</a>
 
         <div class="element-unread">
-            <div class="text-wrapper-4">2</div>
+            <div class="text-wrapper-4" id="notificationCount">0</div>
         </div>
 
         <div class="account-separator"></div>
 
-        <div class="profile">
-            <div class="group-2">
-                <img class="vector-3" src="img/vector-2.svg" alt="">
-                <img class="vector-4" src="img/vector-3.svg" alt="">
-            </div>
-        </div>
+        <!-- Profile -->
+        <a href="profile.html" class="profile" aria-label="Profile">
+            <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"
+                        fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M4.5 21C4.5 16.9 7.8 14 12 14C16.2 14 19.5 16.9 19.5 21"
+                      fill="none" stroke="currentColor" stroke-width="1.8"
+                      stroke-linecap="round"/>
+            </svg>
+        </a>
 
         <div class="text-wrapper-5">Profile</div>
 
-        <div class="profile-options">
-            <div class="img-wrapper">
-                <img class="vector-5" src="img/vector-6.svg" alt="">
-            </div>
+        <div class="profile-options" aria-hidden="true">
+            <svg viewBox="0 0 12 12">
+                <path d="M2 4L6 8L10 4" fill="none"
+                      stroke="#ADADAD" stroke-width="1.5"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
         </div>
 
         <div class="navigation-border"></div>
+    </nav>
 
-    </div>
 
-
-    <!-- Page Heading -->
-    <div class="page-heading">
+    <!-- PAGE HEADING -->
+    <header class="page-heading">
 
         <div class="my-bookings">
             My Bookings&nbsp;&nbsp;/&nbsp;&nbsp;Confirmation
@@ -85,7 +96,6 @@
         </div>
 
         <div class="text-wrapper-8">Review</div>
-
         <div class="progress-connector"></div>
 
         <div class="confirmation">
@@ -93,7 +103,6 @@
         </div>
 
         <div class="text-wrapper-10">Confirmation</div>
-
         <div class="progress-connector-2"></div>
 
         <div class="ticket-progress">
@@ -101,19 +110,23 @@
         </div>
 
         <div class="text-wrapper-12">Ticket</div>
+    </header>
 
-    </div>
 
+    <!-- MAIN WORKSPACE -->
+    <main class="main-workspace">
 
-    <!-- Main Workspace -->
-    <div class="main-workspace">
+        <!-- BOOKING CONFIRMED BANNER -->
+        <section class="booking-confirmed">
 
-        <!-- Booking Confirmed Banner -->
-        <div class="booking-confirmed">
-
-            <div class="confirmed-checkmark">
-                <img class="vector-6" src="img/vector-7.svg" alt="">
-                <img class="vector-7" src="img/vector.svg" alt="">
+            <!-- Success checkmark beside confirmation message -->
+            <div class="confirmed-checkmark" aria-label="Booking successful">
+                <svg viewBox="0 0 52 52" aria-hidden="true">
+                    <circle cx="26" cy="26" r="24" fill="#D4AF37"/>
+                    <path d="M14 26.5L22 34L38 17"
+                          fill="none" stroke="#101010" stroke-width="4"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
             </div>
 
             <p class="text-wrapper-13">
@@ -127,102 +140,110 @@
             <div class="confirmed-booking">
                 <div class="CONFIRMED">✓&nbsp;&nbsp;CONFIRMED</div>
             </div>
+        </section>
 
-        </div>
 
-
-        <!-- Confirmed Booking Details -->
-        <div class="confirmed-booking-2">
+        <!-- BOOKING DETAILS CARD -->
+        <section class="confirmed-booking-2">
 
             <div class="text-wrapper-15">
                 YOUR CONFIRMED SCREENING
             </div>
 
-            <div class="interstellar">F1: The Movie</div>
+            <div class="interstellar" id="movieName">
+                Loading movie...
+            </div>
 
-            <div class="text-wrapper-16">GSC Gurney Plaza</div>
+            <div class="text-wrapper-16" id="cinemaName">
+                Loading cinema...
+            </div>
 
-            <p class="hall-english">
-                Hall 03&nbsp;&nbsp; ·&nbsp;&nbsp; English&nbsp;&nbsp; ·&nbsp;&nbsp; 2D
-            </p>
+            <div class="hall-english" id="screeningInfo">
+                Screening information
+            </div>
 
             <div class="two-seats-reserved">
-                <div class="text-wrapper-17">2 SEATS RESERVED</div>
+                <div class="text-wrapper-17" id="seatCount">
+                    0 SEATS RESERVED
+                </div>
             </div>
 
             <div class="booking-detail"></div>
 
             <div class="text-wrapper-18">BOOKING ID</div>
-
-            <div class="text-wrapper-19">CB-20261129-0842</div>
+            <div class="text-wrapper-19" id="bookingReference">-</div>
 
             <div class="text-wrapper-20">SHOWTIME</div>
-
-            <div class="text-wrapper-21">30 Nov 2026, 19:30</div>
+            <div class="text-wrapper-21" id="showtime">-</div>
 
             <div class="text-wrapper-22">SELECTED SEATS</div>
-
-            <div class="text-wrapper-23">E7, E8</div>
+            <div class="text-wrapper-23" id="selectedSeats">-</div>
 
             <div class="text-wrapper-24">BOOKING DATE</div>
+            <p class="text-wrapper-25" id="bookingDate">-</p>
 
-            <p class="text-wrapper-25">29 Nov 2026, 14:32 MYT</p>
-
-        </div>
+        </section>
 
 
-        <!-- Ticket Next Steps -->
-        <div class="ticket-next-steps">
+        <!-- TICKET NEXT STEPS -->
+        <section class="ticket-next-steps">
 
             <div class="text-wrapper-26">
                 Your tickets are ready
             </div>
 
-            <p class="two-seats-two">
-                Two seats, two individual tickets.<br>
-                Each ticket has its own unique code.
+            <p class="two-seats-two" id="ticketDescription">
+                Your seats are reserved. Each ticket has its own unique code.
             </p>
 
             <div class="next-step-divider"></div>
 
             <div class="text-wrapper-27">Booking total</div>
 
-            <div class="text-wrapper-28">RM 30.00</div>
+            <div class="text-wrapper-28" id="bookingTotal">
+                RM 0.00
+            </div>
 
             <p class="text-wrapper-29">
                 Keep your ticket handy when you arrive.
             </p>
 
-            <a href="digital-ticket.html" class="view-digital-ticket">
-
+            <a href="my-tickets.html" class="view-digital-ticket">
                 <div class="text-wrapper-30">View Ticket</div>
-
                 <div class="text-wrapper-31">→</div>
-
             </a>
 
             <a href="my-bookings.html" class="go-to-my-bookings">
                 <div class="text-wrapper-32">View My Bookings</div>
             </a>
+        </section>
 
-        </div>
 
-
-        <!-- Supporting Note -->
+        <!-- SUPPORTING NOTE -->
         <p class="text-wrapper-33">
-            A separate ticket is issued for E7 and E8.
-            Both are available in My Tickets.
+            A separate ticket is issued for each seat.
+            All available tickets can also be found in My Tickets.
         </p>
 
 
-        <!-- Movie Poster -->
-        <img class="image" src="img/image-3.svg" alt="Movie poster">
+        <!-- MOVIE POSTER: THIS REPLACES THE LARGE CHECKMARK -->
+        <div class="poster-frame">
+            <img
+                class="image"
+                id="moviePoster"
+                src=""
+                alt="Selected movie poster"
+            >
+            <div class="poster-fallback" id="posterFallback">
+                <span>  </span>
+            </div>
+        </div>
 
-    </div>
+    </main>
 
 
-    <!-- Footer -->
-    <div class="account-footer">
+    <!-- FOOTER -->
+    <footer class="account-footer">
 
         <div class="footer-divider"></div>
 
@@ -233,90 +254,562 @@
         </div>
 
         <div class="help-support">Help &amp; support</div>
-
         <div class="text-wrapper-35">Privacy</div>
 
         <div class="text-wrapper-36">
             © 2026 Cinema Booking
         </div>
-
-    </div>
+    </footer>
 
 </div>
 
 
-<!-- Booking and Ticket API -->
 <script src="api.js"></script>
 
 <script>
-(async () => {
+document.addEventListener("DOMContentLoaded", async function () {
 
-    const id =
-        new URLSearchParams(location.search).get('bookingId') ||
-        localStorage.getItem('lastBookingId');
+    const API_BASE = "http://localhost:8085/api";
 
-    if (!id) return;
+    const params = new URLSearchParams(window.location.search);
+
+    const bookingId =
+        params.get("bookingId") ||
+        localStorage.getItem("lastBookingId");
+
+    const viewTicketLink =
+        document.querySelector(".view-digital-ticket");
+
+
+    // -----------------------------------------
+    // TEXT HELPER
+    // -----------------------------------------
+
+    function setText(selector, value, fallback = "-") {
+        const element = document.querySelector(selector);
+        if (!element) return;
+
+        if (
+            value === null ||
+            value === undefined ||
+            String(value).trim() === ""
+        ) {
+            element.textContent = fallback;
+        } else {
+            element.textContent = value;
+        }
+    }
+
+
+    // -----------------------------------------
+    // DATE HELPER
+    // -----------------------------------------
+
+    function formatDate(value) {
+        if (!value) return "-";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return String(value);
+        }
+
+        return date.toLocaleString("en-MY", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        });
+    }
+
+
+    // -----------------------------------------
+    // PRICE HELPER
+    // -----------------------------------------
+
+    function formatMoney(value) {
+        if (
+            value === null ||
+            value === undefined ||
+            value === ""
+        ) {
+            return "RM 0.00";
+        }
+
+        const amount = Number(value);
+
+        if (!Number.isFinite(amount)) {
+            return "RM 0.00";
+        }
+
+        return "RM " + amount.toFixed(2);
+    }
+
+
+    // -----------------------------------------
+    // GET A VALUE FROM POSSIBLE FIELD NAMES
+    // -----------------------------------------
+
+    function firstValue(object, fieldNames) {
+        for (const field of fieldNames) {
+            const value = object ? object[field] : null;
+
+            if (
+                value !== null &&
+                value !== undefined &&
+                String(value).trim() !== ""
+            ) {
+                return value;
+            }
+        }
+
+        return null;
+    }
+
+
+    // -----------------------------------------
+    // GET SEAT NUMBERS
+    // -----------------------------------------
+
+    function getSeatNumbers(booking) {
+
+        let seats = firstValue(booking, [
+            "seatNumbers",
+            "seats",
+            "selectedSeats",
+            "seatNumber"
+        ]);
+
+        if (!seats) return [];
+
+        if (Array.isArray(seats)) {
+            return seats.map(function (seat) {
+                if (typeof seat === "object" && seat !== null) {
+                    return seat.seatNumber || seat.number || seat.name || "";
+                }
+                return String(seat);
+            }).filter(Boolean);
+        }
+
+        if (typeof seats === "string") {
+            return seats.split(",")
+                .map(seat => seat.trim())
+                .filter(Boolean);
+        }
+
+        return [String(seats)];
+    }
+
+
+    // -----------------------------------------
+    // GET API LIST
+    // -----------------------------------------
+
+    async function getList(endpoint) {
+
+        const response = await fetch(API_BASE + endpoint, {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "Unable to load " + endpoint +
+                ". HTTP " + response.status
+            );
+        }
+
+        const result = await response.json();
+
+        if (Array.isArray(result)) return result;
+        if (Array.isArray(result.content)) return result.content;
+        if (Array.isArray(result.data)) return result.data;
+        if (Array.isArray(result.value)) return result.value;
+
+        return [];
+    }
+
+
+    // -----------------------------------------
+    // ERROR MESSAGE
+    // -----------------------------------------
+
+    function showError(message) {
+
+        let error = document.querySelector(".confirmation-error");
+
+        if (!error) {
+            error = document.createElement("p");
+            error.className = "confirmation-error";
+
+            document.querySelector(".main-workspace")
+                .appendChild(error);
+        }
+
+        error.textContent = message;
+    }
+
+
+    // -----------------------------------------
+    // MOVIE POSTER
+    // -----------------------------------------
+
+    function getSavedMovieDetails() {
+
+        const possibleKeys = [
+            "selectedMovie",
+            "movieDetails",
+            "bookingMovie",
+            "selectedMovieDetails"
+        ];
+
+        for (const key of possibleKeys) {
+            try {
+                const value = localStorage.getItem(key);
+                if (!value) continue;
+
+                const parsed = JSON.parse(value);
+
+                if (parsed && typeof parsed === "object") {
+                    return parsed;
+                }
+            } catch (error) {
+                // Ignore values that are not JSON.
+            }
+        }
+
+        return {};
+    }
+
+
+    function displayMoviePoster(booking) {
+
+        const poster = document.getElementById("moviePoster");
+        const fallback = document.getElementById("posterFallback");
+
+        const savedMovie = getSavedMovieDetails();
+
+        const posterUrl =
+            firstValue(booking, [
+                "moviePosterUrl",
+                "posterUrl",
+                "posterImage",
+                "movieImage",
+                "imageUrl",
+                "poster"
+            ]) ||
+            firstValue(savedMovie, [
+                "moviePosterUrl",
+                "posterUrl",
+                "posterImage",
+                "movieImage",
+                "imageUrl",
+                "poster"
+            ]) ||
+            localStorage.getItem("selectedMoviePoster") ||
+            localStorage.getItem("moviePoster");
+
+        if (!posterUrl || typeof posterUrl !== "string") {
+            poster.style.display = "none";
+            fallback.style.display = "flex";
+            return;
+        }
+
+        poster.onload = function () {
+            poster.style.display = "block";
+            fallback.style.display = "none";
+        };
+
+        poster.onerror = function () {
+            poster.style.display = "none";
+            fallback.style.display = "flex";
+        };
+
+        poster.src = posterUrl;
+    }
+
+
+    // -----------------------------------------
+    // CHECK BOOKING ID
+    // -----------------------------------------
+
+    if (!bookingId) {
+        showError(
+            "Booking ID is missing. Please return to My Bookings."
+        );
+        return;
+    }
+
+
+    // -----------------------------------------
+    // LOAD BOOKING
+    // -----------------------------------------
 
     try {
 
-        const b = await api(`/bookings/${id}`);
+        const [bookings, allTickets] = await Promise.all([
+            getList("/bookings"),
+            getList("/tickets")
+        ]);
 
-        const tickets = await api(`/tickets/booking/${id}`);
+        const booking = bookings.find(function (item) {
+            return (
+                String(item.bookingId) === String(bookingId) ||
+                String(item.bookingReferences) === String(bookingId)
+            );
+        });
 
-        const set = (selector, value) => {
-            const el = document.querySelector(selector);
-
-            if (el) {
-                el.textContent = value;
-            }
-        };
-
-        set('.interstellar', b.movieTitle || 'Movie');
-
-        set(
-            '.text-wrapper-19',
-            b.bookingRef || b.bookingId
-        );
-
-        set(
-            '.text-wrapper-21',
-            dateTime(b.showTime)
-        );
-
-        set(
-            '.text-wrapper-23',
-            (b.seatNumbers || []).join(', ')
-        );
-
-        set(
-            '.text-wrapper-25',
-            dateTime(b.bookingTime)
-        );
-
-        set(
-            '.text-wrapper-28',
-            money(b.totalPrice)
-        );
-
-        set(
-            '.text-wrapper-17',
-            `${(b.seatNumbers || []).length} SEATS RESERVED`
-        );
-
-        const link = document.querySelector('.view-digital-ticket');
-
-        if (link && tickets && tickets.length) {
-            link.href =
-                `digital-ticket.html?ticketId=${tickets[0].ticketId}`;
+        if (!booking) {
+            throw new Error(
+                "Booking " + bookingId + " was not found."
+            );
         }
 
-    } catch (e) {
 
-        showError(e.message);
+        // -------------------------------------
+        // FIND RELATED TICKETS
+        // -------------------------------------
 
+        const bookingTickets = allTickets.filter(function (ticket) {
+            return String(ticket.bookingId) ===
+                   String(booking.bookingId);
+        });
+
+
+        // -------------------------------------
+        // MOVIE NAME
+        // -------------------------------------
+
+        const savedMovie = getSavedMovieDetails();
+
+        const movieName =
+            firstValue(booking, [
+                "movieTitle",
+                "movieName",
+                "title"
+            ]) ||
+            firstValue(savedMovie, [
+                "movieTitle",
+                "movieName",
+                "title",
+                "name"
+            ]);
+
+        setText(
+            "#movieName",
+            movieName,
+            "Movie information unavailable"
+        );
+
+
+        // -------------------------------------
+        // CINEMA
+        // -------------------------------------
+
+        setText(
+            "#cinemaName",
+            firstValue(booking, [
+                "cinemaPlace",
+                "cinemaName",
+                "cinema"
+            ]),
+            "Cinema information unavailable"
+        );
+
+
+        // -------------------------------------
+        // HALL / LANGUAGE / FORMAT
+        // -------------------------------------
+
+        const screeningParts = [];
+
+        const hall = firstValue(booking, [
+            "hallName",
+            "hallNumber",
+            "hall"
+        ]);
+
+        const language = firstValue(booking, [
+            "language",
+            "movieLanguage"
+        ]);
+
+        const format = firstValue(booking, [
+            "movieFormat",
+            "format",
+            "screeningType"
+        ]);
+
+        if (hall) {
+            screeningParts.push(
+                String(hall).toLowerCase().includes("hall")
+                    ? hall
+                    : "Hall " + hall
+            );
+        }
+
+        if (language) screeningParts.push(language);
+        if (format) screeningParts.push(format);
+
+        setText(
+            "#screeningInfo",
+            screeningParts.join(" · "),
+            "Screening information unavailable"
+        );
+
+
+        // -------------------------------------
+        // BOOKING ID
+        // -------------------------------------
+
+        setText(
+            "#bookingReference",
+            booking.bookingReferences || booking.bookingId
+        );
+
+
+        // -------------------------------------
+        // SHOWTIME
+        // -------------------------------------
+
+        setText(
+            "#showtime",
+            formatDate(firstValue(booking, [
+                "showTime",
+                "showtime",
+                "screeningTime"
+            ]))
+        );
+
+
+        // -------------------------------------
+        // SEATS
+        // -------------------------------------
+
+        const seats = getSeatNumbers(booking);
+
+        setText(
+            "#selectedSeats",
+            seats.length ? seats.join(", ") : "-"
+        );
+
+        setText(
+            "#seatCount",
+            seats.length +
+            (seats.length === 1 ? " SEAT RESERVED" : " SEATS RESERVED")
+        );
+
+
+        // -------------------------------------
+        // BOOKING DATE
+        // -------------------------------------
+
+        setText(
+            "#bookingDate",
+            formatDate(firstValue(booking, [
+                "bookingTime",
+                "bookingDate",
+                "createdAt"
+            ]))
+        );
+
+
+        // -------------------------------------
+        // TOTAL PRICE
+        // -------------------------------------
+
+        const totalPrice = firstValue(booking, [
+            "totalPrice",
+            "bookingTotal",
+            "totalAmount",
+            "amount",
+            "price"
+        ]);
+
+        setText(
+            "#bookingTotal",
+            formatMoney(totalPrice)
+        );
+
+
+        // -------------------------------------
+        // TICKET DESCRIPTION
+        // -------------------------------------
+
+        if (seats.length === 1) {
+            setText(
+                "#ticketDescription",
+                "One seat, one individual ticket. Your ticket has its own unique code."
+            );
+        } else if (seats.length > 1) {
+            setText(
+                "#ticketDescription",
+                seats.length + " seats, " + seats.length +
+                " individual tickets. Each ticket has its own unique code."
+            );
+        }
+
+
+        // -------------------------------------
+        // MOVIE POSTER
+        // -------------------------------------
+
+        displayMoviePoster(booking);
+
+
+        // -------------------------------------
+        // VIEW TICKET LINK
+        // -------------------------------------
+
+        if (viewTicketLink) {
+
+            const activeTicket = bookingTickets.find(function (ticket) {
+                return String(ticket.ticketStatus).toUpperCase() === "ACTIVE";
+            });
+
+            const selectedTicket =
+                activeTicket || bookingTickets[0];
+
+            if (selectedTicket) {
+
+                viewTicketLink.href =
+                    "digital-ticket.html?ticketId=" +
+                    encodeURIComponent(selectedTicket.ticketId);
+
+                viewTicketLink.onclick = null;
+
+            } else {
+
+                viewTicketLink.href = "my-tickets.html";
+
+                viewTicketLink.onclick = function (event) {
+                    event.preventDefault();
+
+                    alert(
+                        "No digital ticket is available for this booking yet."
+                    );
+                };
+            }
+        }
+
+
+        console.log("Booking loaded:", booking);
+        console.log("Tickets loaded:", bookingTickets);
+
+    } catch (error) {
+
+        console.error("Booking confirmation error:", error);
+
+        showError(
+            "Unable to load booking details: " + error.message
+        );
     }
 
-})();
+});
 </script>
 
 <script src="notification.js"></script>

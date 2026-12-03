@@ -1,4 +1,9 @@
 
+/* =========================================
+   CINEMA BOOKING - DIGITAL TICKET
+   Theme: Dark Black & Gold
+========================================= */
+
 * {
     box-sizing: border-box;
 }
@@ -21,7 +26,10 @@ a {
     flex-direction: column;
 }
 
-/* Navigation */
+
+/* =========================================
+   NAVIGATION
+========================================= */
 
 .navbar {
     min-height: 88px;
@@ -36,16 +44,50 @@ a {
 .brand {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 12px;
     font-size: 23px;
     font-weight: 700;
     white-space: nowrap;
 }
 
-.brand-icon,
-.ticket-icon {
-    color: #d4af37;
-    font-size: 27px;
+
+/* Original Cinema Booking SVG Logo */
+
+.logo-symbol {
+    position: relative;
+    display: inline-block;
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+}
+
+.logo-group {
+    position: absolute;
+    width: 75%;
+    height: 50%;
+    top: 25%;
+    left: 12.5%;
+}
+
+.logo-vector {
+    position: absolute;
+    width: 103.91%;
+    height: 105.86%;
+    top: -5.86%;
+    left: -3.91%;
+}
+
+.logo-img {
+    position: absolute;
+    width: 37.24%;
+    height: 105.86%;
+    top: -5.86%;
+    left: 62.76%;
+}
+
+.ticket-logo {
+    width: 27px;
+    height: 27px;
 }
 
 .nav-links {
@@ -90,7 +132,10 @@ a {
     white-space: nowrap;
 }
 
-/* Heading */
+
+/* =========================================
+   PAGE HEADING
+========================================= */
 
 .page-heading {
     position: relative;
@@ -120,7 +165,10 @@ a {
     margin: 0;
 }
 
-/* Progress */
+
+/* =========================================
+   PROGRESS
+========================================= */
 
 .progress {
     position: absolute;
@@ -165,7 +213,10 @@ a {
     background: #393939;
 }
 
-/* Main content */
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
 
 .main-content {
     width: min(1100px, 90%);
@@ -185,7 +236,10 @@ a {
     color: #f1d46c;
 }
 
-/* Ticket card */
+
+/* =========================================
+   TICKET CARD
+========================================= */
 
 .ticket-card {
     background: #f3f0e4;
@@ -195,6 +249,9 @@ a {
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
     border-top: 5px solid #d4af37;
 }
+
+
+/* Ticket Header */
 
 .ticket-top {
     min-height: 82px;
@@ -209,10 +266,6 @@ a {
     display: flex;
     align-items: center;
     gap: 12px;
-}
-
-.ticket-icon {
-    font-size: 25px;
 }
 
 .text-wrapper-13 {
@@ -257,7 +310,10 @@ a {
     margin: 0 35px;
 }
 
-/* Ticket details */
+
+/* =========================================
+   TICKET DETAILS
+========================================= */
 
 .ticket-body {
     display: grid;
@@ -285,13 +341,18 @@ a {
     line-height: 1.2;
     margin: 0 0 9px;
     color: #252525;
+    overflow-wrap: anywhere;
 }
 
 .GSC-gurney-plaza {
     margin: 0;
     color: #6e6a60;
     font-size: 15px;
+    overflow-wrap: anywhere;
 }
+
+
+/* Booking Details Grid */
 
 .ticket-details {
     display: grid;
@@ -319,7 +380,10 @@ a {
     font-weight: 800;
 }
 
-/* Ticket code */
+
+/* =========================================
+   TICKET CODE
+========================================= */
 
 .ticket-code-section {
     padding: 40px 30px;
@@ -346,32 +410,10 @@ a {
     overflow-wrap: anywhere;
 }
 
-.code-description {
-    margin: 16px 0 22px;
-    color: #777165;
-    font-size: 12px;
-    line-height: 1.7;
-}
 
-.admission-note {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #5b694d;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.admission-note span {
-    width: 21px;
-    height: 21px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #dce7d3;
-}
-
-/* Ticket bottom */
+/* =========================================
+   TICKET BOTTOM
+========================================= */
 
 .ticket-bottom {
     padding: 17px 35px;
@@ -385,48 +427,15 @@ a {
     letter-spacing: 1px;
 }
 
-/* Reminder */
-
-.ticket-reminder {
-    margin-top: 22px;
-    padding: 19px 22px;
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-    background: #191919;
-    border: 1px solid #303030;
-    border-radius: 10px;
-}
-
-.reminder-icon {
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #d4af37;
-    color: #101010;
-    font-weight: 800;
-}
-
-.ticket-reminder strong {
-    font-size: 13px;
-}
-
-.ticket-reminder p {
-    margin: 6px 0 0;
-    color: #adadad;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
 .ticket-error {
     padding: 15px 25px;
     color: #b52e2e;
 }
 
-/* Footer */
+
+/* =========================================
+   FOOTER
+========================================= */
 
 .account-footer {
     min-height: 75px;
@@ -449,9 +458,13 @@ a {
     margin-left: auto;
 }
 
-/* Responsive layout */
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
 
 @media (max-width: 850px) {
+
     .navbar {
         align-items: flex-start;
         flex-direction: column;
@@ -479,9 +492,12 @@ a {
         border-left: 0;
         border-top: 1px dashed #c6beaa;
     }
+
 }
 
+
 @media (max-width: 520px) {
+
     .page-heading h1 {
         font-size: 27px;
     }
@@ -537,4 +553,5 @@ a {
         width: 100%;
         margin-left: 0;
     }
+
 }

@@ -8,34 +8,305 @@
 
     <link rel="stylesheet" href="globals.css">
     <link rel="stylesheet" href="digital-ticket.css">
+
+    <!-- MY BOOKINGS NAVBAR STYLE -->
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .ticket-page .navbar {
+            position: relative;
+            align-self: stretch;
+            width: 100%;
+            height: 88px;
+            min-height: 88px;
+            background: #101010;
+            border-bottom: 1px solid #303030;
+        }
+
+        .ticket-page .cinema-booking {
+            position: absolute;
+            top: 31px;
+            left: 64px;
+            width: 29px;
+            height: 29px;
+        }
+
+        .ticket-page .group {
+            position: relative;
+            width: 75%;
+            height: 50%;
+            top: 25%;
+            left: 12.5%;
+        }
+
+        .ticket-page .vector {
+            position: absolute;
+            width: 103.91%;
+            height: 105.86%;
+            top: -5.86%;
+            left: -3.91%;
+        }
+
+        .ticket-page .img {
+            position: absolute;
+            width: 37.24%;
+            height: 105.86%;
+            top: -5.86%;
+            left: 62.76%;
+        }
+
+        .ticket-page .navbar .text-wrapper {
+            position: absolute;
+            top: 30px;
+            left: 105px;
+            font-family: "Inter", Arial, sans-serif;
+            font-weight: 600;
+            color: #f7f5f0;
+            font-size: 23px;
+            white-space: nowrap;
+        }
+
+        .ticket-page .navbar .div {
+            position: absolute;
+            top: 37px;
+            left: 638px;
+            font-family: "Inter", Arial, sans-serif;
+            font-weight: 500;
+            color: #d4af37;
+            font-size: 14px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .ticket-page .active-navigation {
+            position: absolute;
+            top: 84px;
+            left: 638px;
+            width: 88px;
+            height: 3px;
+            background: #d4af37;
+            border-radius: 1px;
+        }
+
+        .ticket-page .navbar .text-wrapper-2 {
+            position: absolute;
+            top: 37px;
+            left: 789px;
+            font-family: "Inter", Arial, sans-serif;
+            font-weight: 500;
+            color: #adadad;
+            font-size: 14px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .ticket-page .navbar .text-wrapper-2:hover,
+        .ticket-page .navbar .div:hover {
+            color: #d4af37;
+        }
+
+        .ticket-page .notifications {
+            position: absolute;
+            top: 32px;
+            left: 966px;
+            width: 21px;
+            height: 21px;
+        }
+
+        .ticket-page .vector-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 75%;
+            height: 79.17%;
+            top: 8.33%;
+            left: 12.5%;
+        }
+
+        .ticket-page .vector-2 {
+            font-family: Arial, sans-serif;
+            font-size: 19px;
+            line-height: 1;
+            color: #adadad;
+        }
+
+        .ticket-page .navbar .text-wrapper-3 {
+            position: absolute;
+            top: 37px;
+            left: 1000px;
+            font-family: "Inter", Arial, sans-serif;
+            font-weight: 500;
+            color: #adadad;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .ticket-page .element-unread {
+            position: absolute;
+            top: 26px;
+            left: 1094px;
+            display: flex;
+            width: 16px;
+            height: 16px;
+            background: #8b0000;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .ticket-page .text-wrapper-4 {
+            width: 6px;
+            height: 11px;
+            margin-top: 3px;
+            margin-left: 5px;
+            font-family: "Inter", Arial, sans-serif;
+            font-weight: 600;
+            color: #f7f5f0;
+            font-size: 9px;
+        }
+
+        .ticket-page .account-separator {
+            position: absolute;
+            top: 26px;
+            left: 1140px;
+            width: 1px;
+            height: 36px;
+            background: #303030;
+        }
+
+        .ticket-page .profile {
+            position: absolute;
+            top: 32px;
+            left: 1180px;
+            width: 22px;
+            height: 22px;
+        }
+
+        .ticket-page .group-2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ticket-page .vector-3 {
+            font-family: Arial, sans-serif;
+            font-size: 19px;
+            color: #f7f5f0;
+        }
+
+        .ticket-page .navbar .text-wrapper-5 {
+            position: absolute;
+            top: 37px;
+            left: 1215px;
+            font-family: "Inter", Arial, sans-serif;
+            font-weight: 500;
+            color: #f7f5f0;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .ticket-page .profile-options {
+            position: absolute;
+            top: 37px;
+            left: 1338px;
+            width: 15px;
+            height: 15px;
+        }
+
+        .ticket-page .img-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .ticket-page .vector-5 {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            color: #adadad;
+        }
+
+        .ticket-page .navigation-border {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .ticket-page .navbar {
+                min-width: 1440px;
+            }
+        }
+    </style>
 </head>
 
 <body>
+
 <div class="ticket-page">
 
-    <!-- Navigation -->
+    <!-- NAVBAR: SAME AS MY BOOKINGS -->
+
     <nav class="navbar">
-        <a href="index.html" class="brand">
-            <span class="brand-icon">▣</span>
-            <span>Cinema Booking</span>
+
+        <a href="index.html" class="cinema-booking" aria-label="Cinema Booking Home">
+            <div class="group">
+                <img class="vector" src="img/Group-1.svg" alt="Cinema logo">
+                <img class="img" src="img/vector-4.svg" alt="">
+            </div>
         </a>
 
-        <div class="nav-links">
-            <a href="my-bookings.html">My Bookings</a>
-            <a href="my-tickets.html" class="active">My Tickets</a>
+        <div class="text-wrapper">Cinema Booking</div>
 
-            <a href="#" class="notifications">
-                <span class="bell-icon">♧</span>
-                <span>Notifications</span>
-            </a>
+        <a href="my-bookings.html" class="div">
+            My Bookings
+        </a>
 
-            <span class="nav-divider"></span>
-            <a href="#" class="profile-link">♙ &nbsp; Profile</a>
+        <div class="active-navigation"></div>
+
+        <a href="my-tickets.html" class="text-wrapper-2">
+            My Tickets
+        </a>
+
+        <div class="notifications">
+            <div class="vector-wrapper">
+                <span class="vector-2">♧</span>
+            </div>
         </div>
+
+        <div class="text-wrapper-3">Notifications</div>
+
+        <div class="element-unread">
+            <div class="text-wrapper-4" id="notificationCount">0</div>
+        </div>
+
+        <div class="account-separator"></div>
+
+        <div class="profile">
+            <div class="group-2">
+                <span class="vector-3">♙</span>
+            </div>
+        </div>
+
+        <div class="text-wrapper-5">Profile</div>
+
+        <div class="profile-options">
+            <div class="img-wrapper">
+                <span class="vector-5">⌄</span>
+            </div>
+        </div>
+
+        <div class="navigation-border"></div>
+
     </nav>
 
-    <!-- Page heading -->
+
+    <!-- PAGE HEADING -->
+
     <header class="page-heading">
+
         <div class="breadcrumb">
             <a href="my-bookings.html">My Bookings</a>
             <span>/</span>
@@ -43,9 +314,11 @@
         </div>
 
         <h1>Your Digital Ticket</h1>
+
         <p>Everything you need for a smooth arrival at the cinema.</p>
 
         <div class="progress">
+
             <div class="progress-step completed">
                 <span>✓</span>
                 <small>Review</small>
@@ -64,40 +337,69 @@
                 <span>3</span>
                 <small>Ticket</small>
             </div>
+
         </div>
+
     </header>
 
-    <!-- Ticket content -->
+
+    <!-- MAIN CONTENT -->
+
     <main class="main-content">
 
         <a href="my-bookings.html" class="back-link">
             ← Back to My Bookings
         </a>
 
+
+        <!-- DIGITAL TICKET -->
+
         <section class="ticket-card">
 
             <div class="ticket-top">
+
                 <div class="ticket-brand">
-                    <span class="ticket-icon">▣</span>
-                    <span class="text-wrapper-13">CINEMA BOOKING</span>
+
+                    <span class="logo-symbol ticket-logo">
+                        <span class="logo-group">
+                            <img src="img/Group-1.svg" class="logo-vector" alt="Cinema Booking Logo">
+                            <img src="img/vector-4.svg" class="logo-img" alt="">
+                        </span>
+                    </span>
+
+                    <span class="text-wrapper-13">
+                        CINEMA BOOKING
+                    </span>
+
                 </div>
 
                 <span class="ticket-status">
                     <span class="status-dot"></span>
-                    CONFIRMED
+                    <span class="status-text">ACTIVE</span>
                 </span>
+
             </div>
 
+
             <div class="ticket-divider"></div>
+
 
             <div class="ticket-body">
 
                 <div class="ticket-main">
-                    <div class="ticket-label">YOUR MOVIE</div>
 
-                    <h2 class="interstellar">Movie Title</h2>
+                    <div class="ticket-label">
+                        YOUR MOVIE
+                    </div>
 
-                    <p class="GSC-gurney-plaza">Cinema Name</p>
+                    <h2 class="interstellar">
+                        Movie Title
+                    </h2>
+
+                    <p class="GSC-gurney-plaza">
+                        Cinema Name
+                    </p>
+
 
                     <div class="ticket-details">
 
@@ -127,114 +429,268 @@
                         </div>
 
                     </div>
+
                 </div>
 
+
                 <aside class="ticket-code-section">
-                    <div class="code-heading">YOUR TICKET CODE</div>
 
-                    <div class="ticket-code text-wrapper-27">-</div>
-
-                    <p class="code-description">
-                        Keep this unique code ready when you arrive at the cinema.
-                    </p>
-
-                    <div class="admission-note">
-                        <span>✓</span>
-                        Valid for one admission
+                    <div class="code-heading">
+                        YOUR TICKET CODE
                     </div>
+
+                    <div class="ticket-code text-wrapper-27">
+                        -
+                    </div>
+
                 </aside>
 
             </div>
 
+
             <div class="ticket-bottom">
-                <span> CINEMA BOOKING </span>
-                <span> DIGITAL ADMISSION TICKET </span>
+                <span>CINEMA BOOKING</span>
+                <span>DIGITAL ADMISSION TICKET</span>
             </div>
 
         </section>
 
-        <div class="ticket-reminder">
-            <div class="reminder-icon">!</div>
-            <div>
-                <strong>Keep your ticket safe</strong>
-                <p>
-                    Your unique ticket code is for one admission only.
-                    Please keep it private.
-                </p>
-            </div>
-        </div>
-
     </main>
 
-    <!-- Footer -->
+
+    <!-- FOOTER -->
+
     <footer class="account-footer">
-        <div class="footer-brand">Cinema Booking</div>
-        <div>Booking &amp; Ticket Management</div>
-        <div class="footer-copyright">© 2026 Cinema Booking</div>
+
+        <div class="footer-brand">
+            Cinema Booking
+        </div>
+
+        <div>
+            Booking &amp; Ticket Management
+        </div>
+
+        <div class="footer-copyright">
+            © 2026 Cinema Booking
+        </div>
+
     </footer>
 
 </div>
 
+
+<!-- KEEP EXISTING SCRIPTS -->
+
 <script src="api.js"></script>
 
 <script>
-(async () => {
-    const params = new URLSearchParams(location.search);
-    const id = params.get("ticketId");
+document.addEventListener("DOMContentLoaded", async function () {
 
-    if (!id) {
+    const API_BASE = "http://localhost:8085/api";
+
+    const params = new URLSearchParams(window.location.search);
+    const ticketId = params.get("ticketId");
+
+    const setText = function (selector, value) {
+        const element = document.querySelector(selector);
+
+        if (!element) return;
+
+        element.textContent =
+            value !== null && value !== undefined && value !== ""
+                ? value
+                : "-";
+    };
+
+    function formatDate(value) {
+
+        if (!value) return "-";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) {
+            return value;
+        }
+
+        return date.toLocaleString("en-MY", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+        });
+    }
+
+    async function getList(endpoint) {
+
+        const response = await fetch(API_BASE + endpoint, {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "Unable to load " + endpoint +
+                ". HTTP " + response.status
+            );
+        }
+
+        const result = await response.json();
+
+        if (Array.isArray(result)) return result;
+        if (Array.isArray(result.content)) return result.content;
+        if (Array.isArray(result.data)) return result.data;
+        if (Array.isArray(result.value)) return result.value;
+
+        return [];
+    }
+
+    function showError(message) {
+
+        const card = document.querySelector(".ticket-card");
+
+        if (!card) return;
+
+        const oldMessage = card.querySelector(".ticket-error");
+
+        if (oldMessage) oldMessage.remove();
+
+        const error = document.createElement("p");
+        error.className = "ticket-error";
+        error.textContent = message;
+
+        card.appendChild(error);
+    }
+
+    if (!ticketId) {
+        showError("Ticket ID is missing from the URL.");
         return;
     }
 
     try {
-        const ticket = await api(`/tickets/${id}`);
-        const booking = await api(`/bookings/${ticket.bookingId}`);
 
-        const setText = (selector, value) => {
-            const element = document.querySelector(selector);
-            if (element) {
-                element.textContent = value ?? "-";
-            }
-        };
+        // Load actual tickets and bookings
 
-        setText(".interstellar", booking.movieTitle || "Movie");
-        setText(".GSC-gurney-plaza", booking.cinemaPlace || "Cinema");
-        setText(".text-wrapper-16", dateTime(booking.showTime));
-        setText(".text-wrapper-18", ticket.seatNumber);
-        setText(".text-wrapper-20", booking.bookingRef || booking.bookingId);
-        setText(".text-wrapper-23", `TKT-${ticket.ticketId}`);
-        setText(".text-wrapper-27", ticket.ticketCode);
+        const [tickets, bookings] = await Promise.all([
+            getList("/tickets"),
+            getList("/bookings")
+        ]);
+
+        // Find selected ticket
+
+        const ticket = tickets.find(function (item) {
+            return String(item.ticketId) === String(ticketId);
+        });
+
+        if (!ticket) {
+            throw new Error("Ticket #" + ticketId + " was not found.");
+        }
+
+        // Find its related booking
+
+        const booking = bookings.find(function (item) {
+            return String(item.bookingId) === String(ticket.bookingId);
+        });
+
+        if (!booking) {
+            throw new Error("The booking related to this ticket was not found.");
+        }
+
+        // MOVIE INFORMATION
 
         setText(
-            ".text-wrapper-13",
-            `CINEMA BOOKING · ${(ticket.ticketStatus || "ACTIVE").toUpperCase()}`
+            ".interstellar",
+            booking.movieTitle || "Movie"
         );
+
+        setText(
+            ".GSC-gurney-plaza",
+            booking.cinemaPlace || "Cinema"
+        );
+
+        // SHOWTIME
+
+        setText(
+            ".text-wrapper-16",
+            formatDate(booking.showTime)
+        );
+
+        // SEAT
+
+        setText(
+            ".text-wrapper-18",
+            ticket.seatNumber ||
+            (Array.isArray(booking.seatNumbers)
+                ? booking.seatNumbers.join(", ")
+                : "-")
+        );
+
+        // BOOKING ID / REFERENCE
+
+        setText(
+            ".text-wrapper-20",
+            booking.bookingReferences || booking.bookingId
+        );
+
+        // TICKET ID
+
+        setText(
+            ".text-wrapper-23",
+            "TKT-" + ticket.ticketId
+        );
+
+        // ISSUED DATE
+        // Actual backend field is issuedDate, not issuedAt.
 
         setText(
             ".issued-date",
-            ticket.issuedAt ? dateTime(ticket.issuedAt) : "-"
+            formatDate(ticket.issuedDate)
         );
 
-        const status = document.querySelector(".ticket-status");
+        // TICKET CODE
 
-        if (status) {
-            const ticketStatus = (ticket.ticketStatus || "ACTIVE").toUpperCase();
-            status.innerHTML = `<span class="status-dot"></span>${ticketStatus}`;
-            status.classList.toggle("cancelled", ticketStatus === "CANCELLED");
+        setText(
+            ".text-wrapper-27",
+            ticket.ticketCode
+        );
+
+        // TICKET STATUS
+
+        const statusElement = document.querySelector(".ticket-status");
+
+        if (statusElement) {
+
+            const statusText = statusElement.querySelector(".status-text");
+
+            const status = String(
+                ticket.ticketStatus || "ACTIVE"
+            ).toUpperCase();
+
+            if (statusText) {
+                statusText.textContent = status;
+            }
+
+            statusElement.classList.toggle(
+                "cancelled",
+                status === "CANCELLED"
+            );
+
         }
 
     } catch (error) {
-        console.error("Unable to load ticket:", error);
 
-        const card = document.querySelector(".ticket-card");
-        if (card) {
-            const message = document.createElement("p");
-            message.className = "ticket-error";
-            message.textContent = "Unable to load ticket details. Please try again.";
-            card.appendChild(message);
-        }
+        console.error("Digital Ticket loading error:", error);
+
+        showError(
+            "Unable to load ticket details. " + error.message
+        );
+
     }
-})();
+
+});
 </script>
 
 <script src="notification.js"></script>
