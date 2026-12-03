@@ -29,9 +29,13 @@ public class NotificationEventListener {
 
         try {
             JsonNode event = objectMapper.readTree(message);
-            
-            // payment event does not contain userId, so we default to 1
-            Long userId = 1L; 
+            Long userId = getUserId(event);
+
+            if (userId == null) {
+                System.out.println(
+                        "Payment event has no userId. Notification skipped.");
+                return;
+            }
 
             String bookingRef = event.path("bookingRef").asText();
 

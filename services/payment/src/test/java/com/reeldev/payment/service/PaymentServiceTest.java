@@ -51,7 +51,8 @@ class PaymentServiceTest {
                 PaymentType.CARD,
                 "test@example.com",
                 "0123456789",
-                "1234"
+                "1234",
+                1L
         );
     }
 
@@ -153,7 +154,8 @@ class PaymentServiceTest {
                 PaymentType.CARD,
                 "test@example.com",
                 "0123456789",
-                "1234"
+                "1234",
+                1L
         );
 
         // Act & Assert
