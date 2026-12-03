@@ -155,6 +155,11 @@ public class BookingService {
                         ));
     }
 
+    // get booking by booking reference
+    public Booking getBookingByReference(String bookingReference) {
+    return bookingRepository.findByBookingReferences(bookingReference)
+            .orElseThrow(() -> new IllegalArgumentException("Booking not found: " + bookingReference));
+}
     // Update a booking
     @Transactional
     public Booking updateBooking(

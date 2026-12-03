@@ -6,8 +6,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,9 +28,17 @@ import com.reeldev.booking_ticket.service.BookingService;
 
 @RestController
 @RequestMapping("/api/bookings")
+@CrossOrigin(origins = {
+        "http://localhost:5500",
+        "http://127.0.0.1:5500"
+})
 public class BookingController {
 
     private final BookingService bookingService;
+
+    // Inject Seat Inventory URL
+    @Value("${seat.inventory.url:http://localhost:8084}")
+    private String seatInventoryUrl;
 
     public BookingController(BookingService bookingService) {
         this.bookingService = bookingService;
@@ -50,6 +60,7 @@ public class BookingController {
     @PostMapping
     public Booking createBooking(@RequestBody BookingRequest request) {
 
+        // Validate booking request
         if (request == null) {
             throw new IllegalArgumentException(
                     "Booking request cannot be empty");
@@ -97,16 +108,18 @@ public class BookingController {
 
         booking.setSeatNumbers(seats);
 
-        // RM15 per seat
+        // Automatically calculate ticket price: RM15 per seat
         BigDecimal pricePerSeat = new BigDecimal("15.00");
 
         BigDecimal totalPrice = pricePerSeat.multiply(
                 BigDecimal.valueOf(seats.size()));
 
         booking.setTotalPrice(totalPrice);
+
         booking.setBookingTime(LocalDateTime.now());
         booking.setBookingStatus(BookingStatus.PENDING);
 
+        // Booking Reference is generated inside BookingService
         return bookingService.createBooking(booking);
     }
 
@@ -120,7 +133,6 @@ public class BookingController {
     }
 
     // Cancel booking using PUT
-    // Used by the My Bookings frontend
     @PutMapping("/{bookingId}/cancel")
     public Booking cancelBooking(@PathVariable Long bookingId) {
         return bookingService.cancelBooking(bookingId);

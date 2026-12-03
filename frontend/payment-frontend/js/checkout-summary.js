@@ -3,13 +3,50 @@ window.App = window.App || {};
 App.summary = (function () {
   const $ = App.$;
 
-  function normalise(b) {
-    const seats = Array.isArray(b.seats) ? b.seats : [];
-    const subtotal = b.ticketSubtotal != null ? Number(b.ticketSubtotal) : seats.reduce((s, x) => s + Number(x.price || 0), 0);
+    function normalise(b) {
+    let seats = [];
+    if (Array.isArray(b.seats)) {
+      seats = b.seats; 
+    } else if (Array.isArray(b.seatNumbers)) {
+      seats = b.seatNumbers.map(s => {
+        const match = s.match(/([A-Za-z]+)(\d+)/);
+        return {
+          row: match ? match[1] : s,
+          number: match ? Number(match[2]) : 0,
+          category: 'Standard',
+          price: 15.00
+        };
+      });
+    }
+
+    const total = b.totalAmount != null ? Number(b.totalAmount) 
+                : b.total != null ? Number(b.total) 
+                : b.totalPrice != null ? Number(b.totalPrice) 
+                : 0;
+
+    const showTimeStr = b.showTime || '';
+    let showDate = b.showDate || '-';
+    let showTime = b.showTime || '-';
+    if (showTimeStr.includes('T')) {
+      const parts = showTimeStr.split('T');
+      showDate = parts[0];
+      showTime = parts[1].substring(0, 5); 
+    }
+
+    const subtotal = b.ticketSubtotal != null ? Number(b.ticketSubtotal) : total;
     const fee = Number(b.bookingFee || 0);
     const tax = Number(b.tax || 0);
-    const total = b.totalAmount != null ? Number(b.totalAmount) : b.total != null ? Number(b.total) : subtotal + fee + tax;
-    return Object.assign({}, b, { seats, subtotal, fee, tax, total });
+
+    return Object.assign({}, b, { 
+      seats, 
+      subtotal, 
+      fee, 
+      tax, 
+      total,
+      showDate,
+      showTime,
+      bookingReference: b.bookingReference || b.bookingReferences // 有些服務叫 bookingReferences
+    });
   }
 
   function seatLines(seats) {

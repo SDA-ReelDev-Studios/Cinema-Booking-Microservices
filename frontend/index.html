@@ -1,199 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>ReelDev Cinema Booking System</title>
-
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-        body {
-            background-color: #0B0B0E;
-            color: white;
-        }
-
-        .navbar {
-            background-color: #210D12;
-        }
-
-        .btn-cinema {
-            background-color: #B91C1C;
-            color: white;
-        }
-
-        .btn-cinema:hover {
-            background-color: #991B1B;
-            color: white;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in – Movie Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-dark">
-        <div class="container">
-            <a class="navbar-brand" href="#">
-                🎬 ReelDev Cinema
-            </a>
-        </div>
-    </nav>
-
-    <!-- Welcome Section -->
-    <div class="container text-center mt-5">
-        <h1>Welcome to ReelDev Cinema</h1>
-        <p>Discover movies and book your favourite seats.</p>
-        <a href="#movies" class="btn btn-cinema">
-            Explore Movies
-        </a>
-    </div>
-
-    <!-- Now Showing Section -->
-    <section class="container mt-5 mb-5" id="movies">
-
-        <h2 class="mb-4">Now Showing</h2>
-
-        <!-- Movie Search Bar -->
-        <div class="row mb-4">
-            <div class="col-md-8">
-                <input
-                    type="text"
-                    id="movieSearch"
-                    class="form-control"
-                    placeholder="Search movies by title..."
-                >
-            </div>
-        </div>
-
-        <!-- Movies from REST API -->
-        <div class="row g-4" id="movieList">
-            <p class="text-white">Loading movies...</p>
-        </div>
-
+  <main class="ticket">
+    <section class="stub" aria-labelledby="title">
+      <h1 id="title">Your seat is waiting</h1>
+      <p>Sign in to book tickets, or create an account in under a minute.</p>
     </section>
 
-    <script>
-        const movieSearch = document.getElementById("movieSearch");
-        const movieList = document.getElementById("movieList");
+    <section class="panel">
+      <!-- Signed-out view -->
+      <div id="auth-view">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="login-form">Sign in</button>
+          <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="register-form">Create account</button>
+        </div>
 
-        let allMovies = [];
+        <form id="login-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="email" required>
 
-        // Display movies as Bootstrap cards
-        function displayMovies(movies) {
-            movieList.innerHTML = "";
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
 
-            if (movies.length === 0) {
-                movieList.innerHTML = "<p>No movies found.</p>";
-                return;
-            }
+          <button type="submit" class="primary">Sign in</button>
+        </form>
 
-            movies.forEach(function (movie) {
+        <form id="register-form" role="tabpanel" aria-labelledby="tab-register" hidden novalidate>
+          <label for="reg-name">Full name</label>
+          <input id="reg-name" type="text" autocomplete="name" required>
 
-                const column = document.createElement("div");
-                column.className = "col-md-4";
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" autocomplete="email" required>
 
-                const card = document.createElement("div");
-                card.className = "card bg-dark text-white h-100";
+          <label for="reg-password">Password</label>
+          <input id="reg-password" type="password" autocomplete="new-password" minlength="8" required>
+          <small>At least 8 characters.</small>
 
-                // Movie Poster
-                const poster = document.createElement("img");
-                poster.src = "posters/" +
-                movie.title.toLowerCase().replace(/[^a-z0-9]/g, "") +
-                ".jpg";
-                poster.className = "card-img-top";
-                poster.alt = movie.title + " Poster";
-                poster.style.height = "350px";
-                poster.style.objectFit = "cover";
+          <label for="reg-confirm">Confirm password</label>
+          <input id="reg-confirm" type="password" autocomplete="new-password" required>
 
-                const body = document.createElement("div");
-                body.className = "card-body";
+          <button type="submit" class="primary">Create account</button>
+        </form>
 
-                // Movie Title
-                const title = document.createElement("h5");
-                title.className = "card-title";
-                title.textContent = movie.title;
+        <p id="message" role="alert" aria-live="polite"></p>
+      </div>
 
-                // Movie Genre
-                const genre = document.createElement("p");
-                genre.className = "card-text";
-                genre.textContent = "Genre: " + movie.genre;
+      <!-- Signed-in view -->
+      <div id="account-view" hidden>
+        <h2 id="welcome"></h2>
+        <p id="account-email"></p>
+        <button type="button" id="logout" class="primary">Sign out</button>
+      </div>
+    </section>
+  </main>
 
-                // Movie Status
-                const status = document.createElement("p");
-                status.className = "card-text";
-                status.textContent = "Status: " + movie.status;
-
-                // View Details Button
-                const button = document.createElement("button");
-                button.className = "btn btn-cinema";
-                button.textContent = "View Details";
-
-                // Display Movie Details
-                button.addEventListener("click", function () {
-                    alert(
-                        "Movie: " + movie.title +
-                        "\nGenre: " + movie.genre +
-                        "\nAge Rating: " + movie.ageRating +
-                        "\nDuration: " + movie.duration + " minutes" +
-                        "\nLanguage: " + movie.language +
-                        "\nRelease Date: " + movie.releaseDate +
-                        "\nDescription: " + movie.description
-                    );
-                });
-
-                body.append(title, genre, status, button);
-                card.appendChild(poster);
-                card.appendChild(body);
-                column.appendChild(card);
-                movieList.appendChild(column);
-            });
-        }
-
-        // Get movies from Spring Boot REST API
-        async function loadMovies() {
-            try {
-                const response = await fetch(
-                    "http://localhost:8082/api/movies"
-                );
-
-                if (!response.ok) {
-                    throw new Error("Failed to load movies");
-                }
-
-                allMovies = await response.json();
-
-                const activeMovies = allMovies.filter(
-                    movie => movie.status === "ACTIVE"
-                );
-
-                displayMovies(activeMovies);
-
-            } catch (error) {
-                console.error(error);
-                movieList.textContent =
-                    "Unable to load movies. Please check the backend connection.";
-            }
-        }
-
-        // Search ACTIVE movies by title
-        movieSearch.addEventListener("input", function () {
-            const searchText = movieSearch.value.toLowerCase();
-
-            const filteredMovies = allMovies.filter(function (movie) {
-                return movie.status === "ACTIVE" &&
-                    movie.title.toLowerCase().includes(searchText);
-            });
-
-            displayMovies(filteredMovies);
-        });
-
-        // Load movies when the page opens
-        loadMovies();
-
-    </script>
-
+  <script src="app.js"></script>
 </body>
 </html>

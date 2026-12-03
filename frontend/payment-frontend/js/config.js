@@ -1,6 +1,7 @@
-/* frontend only talks to the API Gateway. */
 window.APP_CONFIG = {
-  gatewayUrl: 'http://localhost:8086',
+  // As there is no Gateway now, leave it empty,
+  // directly specify the Port in the api below
+  gatewayUrl: '', 
   currency: 'RM',
   currencyCode: 'MYR',
   holdSeconds: 300,
@@ -14,12 +15,14 @@ window.APP_CONFIG = {
     login: 'login.html'
   },
   api: {
-    // no booking serice yet***
-    booking: (ref) => '/api/bookings/' + encodeURIComponent(ref), 
-    
-    // Payment
-    payments: '/api/payments',
-    paymentById: (id) => '/api/payments/' + encodeURIComponent(id),
-    paymentByBooking: (ref) => '/api/payments/booking/' + encodeURIComponent(ref)
+    // booking service (8085)
+    booking: (ref) => 'http://localhost:8085/api/bookings/ref/' + encodeURIComponent(ref),    
+    // showtime service (8081) and movie catalog (8082): used to fill in the order summary
+    showtime: (id) => 'http://localhost:8081/api/showtimes/' + encodeURIComponent(id),
+    movie: (id) => 'http://localhost:8082/api/movies/' + encodeURIComponent(id),
+    // payment Service (8086)
+    payments: 'http://localhost:8086/api/payments',
+    paymentById: (id) => 'http://localhost:8086/api/payments/' + encodeURIComponent(id),
+    paymentByBooking: (ref) => 'http://localhost:8086/api/payments/booking/' + encodeURIComponent(ref)
   }
 };
