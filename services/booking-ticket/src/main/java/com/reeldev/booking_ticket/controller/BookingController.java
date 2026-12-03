@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.reeldev.booking_ticket.dto.BookingRegisterRequest;
 import com.reeldev.booking_ticket.dto.BookingRequest;
 import com.reeldev.booking_ticket.dto.PaymentRequest;
 import com.reeldev.booking_ticket.model.Booking;
@@ -68,6 +69,16 @@ public class BookingController {
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
+    }
+
+    // Record a booking after the seat-selection page has locked the seats
+    @PostMapping("/register")
+    public ResponseEntity<Booking> registerBooking(
+            @RequestBody BookingRegisterRequest request) {
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(bookingService.registerSeatLockBooking(request));
     }
 
     // Create a booking

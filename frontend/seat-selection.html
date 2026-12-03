@@ -575,6 +575,8 @@
     <script>
         const SEAT_API_BASE = "http://localhost:8084/api/seats";
         const SHOWTIME_API_BASE = "http://localhost:8081/api/showtimes";
+        const BOOKING_API_BASE = "http://localhost:8085/api/bookings";
+        const MOVIE_API_BASE = "http://localhost:8082/api/movies";
         const MAX_SEATS = 8;
 
         function getCurrentUserId() {
@@ -589,6 +591,7 @@
         const urlParams = new URLSearchParams(window.location.search);
         let currentShowtimeId = Number(urlParams.get("showtimeId")) || 1;
         let ticketPrice = 18.00;
+        let currentShowtime = null;
         let allSeats = [];
         let selectedSeats = [];
 
@@ -614,6 +617,7 @@
                 const res = await fetch(`${SHOWTIME_API_BASE}/${showtimeId}`);
                 if (!res.ok) throw new Error("Showtime not found");
                 const showtime = await res.json();
+                currentShowtime = showtime;
 
                 ticketPrice = Number(showtime.ticketPrice) || 18.00;
                 document.getElementById("movieTitle").textContent = `Movie #${showtime.movieId}`;
@@ -635,6 +639,47 @@
             }
             document.getElementById("ticketPrice").textContent = `RM ${ticketPrice.toFixed(2)}`;
             updateSummary();
+        }
+
+        // Record the booking in the Booking service (Port 8085) so it can be confirmed after payment.
+        // The seats are already locked in Seat Inventory, so the Booking service does not lock them again.
+        async function registerBooking(bookingRef, seats) {
+            if (!currentShowtime) {
+                throw new Error("Showtime details could not be loaded. Please refresh and try again.");
+            }
+
+            let movieTitle = `Movie #${currentShowtime.movieId}`;
+            try {
+                const movieRes = await fetch(`${MOVIE_API_BASE}/${currentShowtime.movieId}`);
+                if (movieRes.ok) {
+                    const movie = await movieRes.json();
+                    if (movie.title) movieTitle = movie.title;
+                }
+            } catch (e) { /* keep the fallback title */ }
+
+            const response = await fetch(`${BOOKING_API_BASE}/register`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    bookingRef: bookingRef,
+                    userId: getCurrentUserId(),
+                    movieId: currentShowtime.movieId,
+                    movieTitle: movieTitle,
+                    showtimeId: currentShowtimeId,
+                    showTime: String(currentShowtime.startTime).substring(0, 19),
+                    cinemaPlace: "ReelDev Cinema",
+                    seatNumbers: seats,
+                    totalPrice: Number((seats.length * ticketPrice).toFixed(2))
+                })
+            });
+
+            if (!response.ok) {
+                // Give the seats back, otherwise they stay locked until the hold expires
+                try {
+                    await fetch(`${SEAT_API_BASE}/release/${encodeURIComponent(bookingRef)}`, { method: "POST" });
+                } catch (e) { /* the hold will expire on its own */ }
+                throw new Error("Could not create your booking. Please try again.");
+            }
         }
 
         // Load seats from Seat Inventory Service (Port 8084); auto-initialize 8x10 if empty
@@ -829,6 +874,8 @@
                 if (!response.ok) {
                     throw new Error(data.error || "Failed to lock selected seats.");
                 }
+
+                await registerBooking(data.bookingRef, selectedSeats);
 
                 sessionStorage.setItem("pendingBooking", JSON.stringify({
                     bookingRef: data.bookingRef,
