@@ -286,6 +286,17 @@
 </div>
 
 <script src="api.js"></script>
+<script>
+const API_BASE = "http://localhost:8085/api";
+function getCurrentUserId() {
+    try {
+        const user = JSON.parse(localStorage.getItem("movie_user"));
+        return user && user.id ? Number(user.id) : null;
+    } catch (e) {
+        return null;
+    }
+}
+</script>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -293,10 +304,10 @@ document.addEventListener("DOMContentLoaded", () => {
     /*
      * NOTIFICATIONS NAVIGATION
      * 8085 = Booking service
-     * 8087 = Notification service
+     * 8083 = Notification service
      */
     const notificationsPage =
-        "http://localhost:8087/frontend/index.html";
+        "../notification-frontend/index.html";
 
     function openNotifications() {
         window.location.href = notificationsPage;
@@ -361,8 +372,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error("Please select at least one seat.");
             }
 
+            const currentUserId = getCurrentUserId();
+
+            if (!currentUserId) {
+                throw new Error("Please sign in first, then try again.");
+            }
+
             const bookingData = {
-                userId: 1,
+                userId: currentUserId,
                 movieId: 1,
                 movieTitle: movieTitle,
                 showtimeId: 1,

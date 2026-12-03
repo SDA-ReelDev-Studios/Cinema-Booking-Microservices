@@ -1,12 +1,21 @@
 ﻿document.addEventListener("DOMContentLoaded", () => {
-    const API = "http://localhost:8087/api/notifications";
-    const USER_ID = 1;
+    const API = "http://localhost:8083/api/notifications";
+    function getCurrentUserId() {
+        try {
+            const user = JSON.parse(localStorage.getItem("movie_user"));
+            return user && user.id ? Number(user.id) : null;
+        } catch (e) {
+            return null;
+        }
+    }
+    const USER_ID = getCurrentUserId();
 
     const bell = document.querySelector(".notifications");
     const label = Array.from(document.querySelectorAll(".navbar *")).find(el => el.children.length === 0 && el.textContent.trim() === "Notifications");
     const badge = document.querySelector(".element-unread");
 
     if (!bell) return;
+    if (!USER_ID) return; // not signed in, so there is nothing to show
 
     bell.style.cursor = "pointer";
     if (label) label.style.cursor = "pointer";

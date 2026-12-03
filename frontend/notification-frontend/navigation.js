@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
         bookingLink.addEventListener("click", (event) => {
             event.preventDefault();
             window.location.href =
-                "http://localhost:8085/frontend/my-bookings.html";
+                "../booking-frontend/my-bookings.html";
         });
     }
 });

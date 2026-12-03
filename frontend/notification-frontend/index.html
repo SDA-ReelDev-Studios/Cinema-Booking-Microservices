@@ -23,19 +23,19 @@
 
         <div class="nav-links">
 
-            <a href="http://localhost:8085/frontend/my-bookings.html"
+            <a href="../booking-frontend/my-bookings.html"
                id="myBookingsLink"
                class="nav-link">
                 My Bookings
             </a>
 
-            <a href="http://localhost:8085/frontend/my-tickets.html"
+            <a href="../booking-frontend/my-tickets.html"
                class="nav-link">
                 My Tickets
             </a>
 
             <!-- Current Notifications Page -->
-            <a href="http://127.0.0.1:5500/services/notification/src/main/resources/static/frontend/index.html"
+            <a href="index.html"
                class="nav-link active"
                id="notificationsPageLink">
 
@@ -183,15 +183,29 @@
     // =========================================
 
     const NOTIFICATIONS_PAGE =
-        "http://127.0.0.1:5500/services/notification/src/main/resources/static/frontend/index.html";
+        "index.html";
 
     // =========================================
     // Notification API Configuration
     // =========================================
 
-    const API_URL = "http://localhost:8087/api/notifications";
+    const API_URL = "http://localhost:8083/api/notifications";
 
-    const USER_ID = 2;
+    function getCurrentUserId() {
+        try {
+            const user = JSON.parse(localStorage.getItem("movie_user"));
+            return user && user.id ? Number(user.id) : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    const USER_ID = getCurrentUserId();
+
+    if (!USER_ID) {
+        // not signed in, so send them to the login page
+        window.location.replace("../index.html");
+    }
 
     let notifications = [];
 
@@ -685,7 +699,7 @@
     // Initial Load
     // =========================================
 
-    loadNotifications();
+    if (USER_ID) loadNotifications();
 
 </script>
 
