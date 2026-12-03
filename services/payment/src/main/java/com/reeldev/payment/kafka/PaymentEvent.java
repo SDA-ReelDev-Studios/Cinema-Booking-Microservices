@@ -13,6 +13,7 @@ import java.time.Instant;
  */
 public record PaymentEvent(
         String bookingRef,
+        Long userId,
         String paymentId,
         BigDecimal amount,
         PaymentType paymentType,
@@ -26,6 +27,7 @@ public record PaymentEvent(
     public static PaymentEvent of(Payment payment, PaymentRequest request) {
         return new PaymentEvent(
                 payment.getBookingReference(),
+                request.userId(),
                 payment.getPaymentId(),
                 payment.getAmount(),
                 payment.getPaymentType(),

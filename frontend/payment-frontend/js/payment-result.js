@@ -47,9 +47,18 @@
 
     const ref = p.bookingReference || bookingRef || '';
     if (ok) {
-      const a = App.link(App.pageUrl('confirmation', { bookingRef: ref }), 'View booking confirmation');
+      // The confirmation page reads "bookingId" and accepts either the numeric id or the booking reference.
+      // Start with the reference, then swap in the real id once the Booking service tells us what it is.
+      const a = App.link(App.pageUrl('confirmation', { bookingId: ref }), 'View booking confirmation');
       a.className = 'btn-pay';
       actions([a]);
+      if (ref && !App.isDemo()) {
+        App.gateway(cfg.api.booking(ref)).then((r) => {
+          if (r.ok && r.data && r.data.bookingId) {
+            a.href = App.pageUrl('confirmation', { bookingId: r.data.bookingId });
+          }
+        }).catch(() => { /* keep the reference link */ });
+      }
     } else {
       const retry = App.link(App.pageUrl('checkout', { bookingRef: ref }), 'Try payment again');
       retry.className = 'btn-pay';

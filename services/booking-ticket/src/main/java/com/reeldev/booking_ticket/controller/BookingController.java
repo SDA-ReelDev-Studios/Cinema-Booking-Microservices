@@ -56,6 +56,20 @@ public class BookingController {
         return bookingService.getBookingById(bookingId);
     }
 
+    // Get booking by booking reference (used by the payment pages)
+    @GetMapping("/ref/{bookingReference}")
+    public ResponseEntity<Booking> getBookingByReference(
+            @PathVariable String bookingReference) {
+
+        try {
+            return ResponseEntity.ok(
+                    bookingService.getBookingByReference(bookingReference));
+
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+    }
+
     // Create a booking
     @PostMapping
     public Booking createBooking(@RequestBody BookingRequest request) {

@@ -11,8 +11,8 @@ window.APP_CONFIG = {
     result: 'payment-result.html',
     history: 'payment-history.html',
     admin: 'admin-payments.html',
-    confirmation: 'booking-confirmation.html',
-    login: 'login.html'
+    confirmation: '../booking-frontend/booking-confirmation.html',
+    login: '../index.html'
   },
   api: {
     // booking service (8085)

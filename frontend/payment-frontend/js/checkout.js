@@ -72,6 +72,11 @@ const demo = false; // disable demo mode, use real api
       customerEmail: $('email').value.trim(),
       customerPhone: $('phone').value.replace(/[\s\-()]/g, '')
     };
+    // Lets the notification service know whose payment this is.
+    try {
+      const user = JSON.parse(localStorage.getItem('movie_user'));
+      if (user && user.id) req.userId = Number(user.id);
+    } catch (e) { /* not signed in */ }
     // The full card number and CVC stay in the browser. Only the last four digits are sent.
     if (m === 'CARD') {
       req.cardholderName = $('cardName').value.trim();

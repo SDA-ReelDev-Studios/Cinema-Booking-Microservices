@@ -19,6 +19,7 @@ public record PaymentRequest(
         @NotNull PaymentType paymentType,
         @NotBlank @Email String customerEmail,
         @NotBlank @Pattern(regexp = "\\+?\\d{8,15}") String customerPhone,
-        @Pattern(regexp = "\\d{4}") String cardLast4
+        @Pattern(regexp = "\\d{4}") String cardLast4,
+        Long userId // optional: lets the notification service know who to notify
 ) {
 }
