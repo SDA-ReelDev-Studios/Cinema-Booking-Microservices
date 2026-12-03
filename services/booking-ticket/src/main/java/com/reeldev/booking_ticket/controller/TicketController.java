@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.reeldev.booking_ticket.model.Ticket;
 import com.reeldev.booking_ticket.service.TicketService;
@@ -24,10 +25,14 @@ public class TicketController {
         this.ticketService = ticketService;
     }
 
-    // Get all tickets
+    // Get all tickets, or only the tickets of one user when userId is given
     @GetMapping
-    public List<Ticket> getAllTickets() {
-        return ticketService.getAllTickets();
+    public List<Ticket> getAllTickets(
+            @RequestParam(required = false) Long userId) {
+
+        return userId == null
+                ? ticketService.getAllTickets()
+                : ticketService.getTicketsByUserId(userId);
     }
 
     // Get a ticket by ticket ID

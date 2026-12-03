@@ -223,6 +223,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const BOOKING_API = "http://localhost:8085/api/bookings";
 
+    // Only the signed-in user's bookings and tickets are requested
+    function userQuery() {
+        try {
+            const user = JSON.parse(localStorage.getItem("movie_user"));
+            return "?userId=" + (user && user.id ? Number(user.id) : -1);
+        } catch (e) {
+            return "?userId=-1";
+        }
+    }
+
+
     const tableContainer =
         document.getElementById("live-bookings");
 
@@ -626,7 +637,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
 
-            const response = await fetch(BOOKING_API, {
+            const response = await fetch(BOOKING_API + userQuery(), {
 
                 method: "GET",
 

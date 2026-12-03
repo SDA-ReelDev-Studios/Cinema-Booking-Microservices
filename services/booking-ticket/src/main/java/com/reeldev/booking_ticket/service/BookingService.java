@@ -64,6 +64,11 @@ public class BookingService {
         return bookingRepository.findAll();
     }
 
+    // Get the bookings of one user
+    public List<Booking> getBookingsByUserId(Long userId) {
+        return bookingRepository.findByUserId(userId);
+    }
+
     // Create a new booking
     @Transactional
     public Booking createBooking(Booking booking) {

@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.reeldev.booking_ticket.dto.BookingRegisterRequest;
@@ -45,10 +46,14 @@ public class BookingController {
         this.bookingService = bookingService;
     }
 
-    // Get all bookings
+    // Get all bookings, or only the bookings of one user when userId is given
     @GetMapping
-    public List<Booking> getAllBookings() {
-        return bookingService.getAllBookings();
+    public List<Booking> getAllBookings(
+            @RequestParam(required = false) Long userId) {
+
+        return userId == null
+                ? bookingService.getAllBookings()
+                : bookingService.getBookingsByUserId(userId);
     }
 
     // Get booking by ID

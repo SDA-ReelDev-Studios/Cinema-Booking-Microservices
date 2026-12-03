@@ -489,6 +489,17 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     const API_BASE = "http://localhost:8085/api";
 
+    // Only the signed-in user's bookings and tickets are requested
+    function userQuery() {
+        try {
+            const user = JSON.parse(localStorage.getItem("movie_user"));
+            return "?userId=" + (user && user.id ? Number(user.id) : -1);
+        } catch (e) {
+            return "?userId=-1";
+        }
+    }
+
+
     const params = new URLSearchParams(window.location.search);
     const ticketId = params.get("ticketId");
 
@@ -576,8 +587,8 @@ document.addEventListener("DOMContentLoaded", async function () {
         // Load actual tickets and bookings
 
         const [tickets, bookings] = await Promise.all([
-            getList("/tickets"),
-            getList("/bookings")
+            getList("/tickets" + userQuery()),
+            getList("/bookings" + userQuery())
         ]);
 
         // Find selected ticket

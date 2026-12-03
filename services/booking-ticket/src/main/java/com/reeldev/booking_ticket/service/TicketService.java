@@ -4,19 +4,37 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.reeldev.booking_ticket.model.Booking;
 import com.reeldev.booking_ticket.model.Ticket;
 import com.reeldev.booking_ticket.model.TicketStatus;
+import com.reeldev.booking_ticket.repository.BookingRepository;
 import com.reeldev.booking_ticket.repository.TicketRepository;
 
 @Service 
 public class TicketService {
     private final TicketRepository ticketRepository;
+    private final BookingRepository bookingRepository;
 
-    public TicketService(TicketRepository ticketRepository){
+    public TicketService(TicketRepository ticketRepository,
+                         BookingRepository bookingRepository){
         this.ticketRepository = ticketRepository;
+        this.bookingRepository = bookingRepository;
     }
     public List<Ticket> getAllTickets(){
         return ticketRepository.findAll();
+    }
+
+    // Tickets that belong to the bookings of one user
+    public List<Ticket> getTicketsByUserId(Long userId){
+        List<Long> bookingIds = bookingRepository.findByUserId(userId).stream()
+                .map(Booking::getBookingId)
+                .toList();
+
+        if (bookingIds.isEmpty()) {
+            return List.of();
+        }
+
+        return ticketRepository.findAllByBookingIdIn(bookingIds);
     }
    public List<Ticket> getTicketsByBookingId(Long bookingId) {
     return ticketRepository.findAllByBookingId(bookingId);

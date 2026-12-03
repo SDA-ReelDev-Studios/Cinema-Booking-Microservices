@@ -13,4 +13,6 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
     Optional<Ticket> findByBookingId(Long bookingId);
 
     List<Ticket> findAllByBookingId(Long bookingId);
+
+    List<Ticket> findAllByBookingIdIn(List<Long> bookingIds);
 }
