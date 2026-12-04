@@ -180,5 +180,6 @@ services:
             kafka:
                 condition: service_started
 volumes:
-    kafka-data:
-    mysql-data:
+  kafka-data:
+  mysql-data:
+    name: "${MYSQL_VOLUME_NAME:-cinema-booking-microservices_mysql-data}"
