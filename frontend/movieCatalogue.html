@@ -68,7 +68,26 @@
                 >
             </div>
         </div>
+        <!-- Movie Filters -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <select id="genreFilter" class="form-select">
+                    <option value="">All Genres</option>
+                    <option value="Action">Action</option>
+                    <option value="Animation">Animation</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Horror">Horror</option>
+                </select>
+            </div>
 
+            <div class="col-md-4">
+                <select id="statusFilter" class="form-select">
+                    <option value="">All Statuses</option>
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="INACTIVE">INACTIVE</option>
+                </select>
+            </div>
+        </div>
         <!-- Movies from REST API -->
         <div class="row g-4" id="movieList">
             <p class="text-white">Loading movies...</p>
@@ -258,17 +277,34 @@
             }
         }
 
-        // Search ACTIVE movies by title
-        movieSearch.addEventListener("input", function () {
+        // Search and filter movies
+        const genreFilter = document.getElementById("genreFilter");
+        const statusFilter = document.getElementById("statusFilter");
+
+        function filterMovies() {
             const searchText = movieSearch.value.toLowerCase();
+            const selectedGenre = genreFilter.value;
+            const selectedStatus = statusFilter.value;
 
             const filteredMovies = allMovies.filter(function (movie) {
-                return movie.title.toLowerCase().includes(searchText);
+                const matchesTitle = movie.title.toLowerCase()
+                    .includes(searchText);
+
+                const matchesGenre = selectedGenre === "" ||
+                    movie.genre === selectedGenre;
+
+                const matchesStatus = selectedStatus === "" ||
+                    movie.status === selectedStatus;
+
+                return matchesTitle && matchesGenre && matchesStatus;
             });
 
             displayMovies(filteredMovies);
-        });
+        }
 
+        movieSearch.addEventListener("input", filterMovies);
+        genreFilter.addEventListener("change", filterMovies);
+        statusFilter.addEventListener("change", filterMovies);
         // Load movies when the page opens
         loadMovies();
 
@@ -276,3 +312,4 @@
 
 </body>
 </html>
+                        
